@@ -1,0 +1,6 @@
+{
+  "name": "倉鼠奔跑",
+  "description": "手機專用的三車道俯視障礙閃避遊戲，觸控操作可愛倉鼠閃避仙人掌、吃葵花子拿高分。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

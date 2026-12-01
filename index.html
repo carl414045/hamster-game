@@ -1,0 +1,1827 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+  />
+  <title>倉鼠奔跑</title>
+  <meta
+    name="description"
+    content="手機專用的三車道俯視障礙閃避遊戲，觸控操作可愛倉鼠閃避仙人掌、吃葵花子拿高分。"
+  />
+  <meta property="og:title" content="倉鼠奔跑" />
+  <meta
+    property="og:description"
+    content="手機專用的三車道俯視障礙閃避遊戲，觸控操作可愛倉鼠閃避仙人掌、吃葵花子拿高分。"
+  />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    /* =========================================================
+       基礎版面與防誤觸設定（僅針對手機直式觸控最佳化）
+       ========================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: #F3E2B3;
+      font-family: "PingFang TC", "Hiragino Sans", "Microsoft JhengHei", "Noto Sans TC", "Rounded Mplus 1c", ui-rounded, system-ui, -apple-system, sans-serif;
+      color: #5A3E1B;
+      touch-action: none;
+      overscroll-behavior: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    #app {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      touch-action: none;
+      overscroll-behavior: none;
+    }
+
+    #game-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+
+    /* =========================================================
+       粗圓體描邊文字共用樣式（純色描邊，無模糊陰影）
+       ========================================================= */
+    .cartoon-text {
+      color: #5A3E1B;
+      font-weight: 900;
+      -webkit-text-stroke: 4px #FFF6DC;
+      paint-order: stroke fill;
+      text-shadow:
+        -2px -2px 0 #FFF6DC,
+         2px -2px 0 #FFF6DC,
+        -2px  2px 0 #FFF6DC,
+         2px  2px 0 #FFF6DC,
+         0px  2px 0 #FFF6DC,
+         0px -2px 0 #FFF6DC,
+         2px  0px 0 #FFF6DC,
+        -2px  0px 0 #FFF6DC;
+    }
+
+    .cartoon-text-lg {
+      color: #5A3E1B;
+      font-weight: 900;
+      -webkit-text-stroke: 7px #FFF6DC;
+      paint-order: stroke fill;
+      text-shadow:
+        -3px -3px 0 #FFF6DC,
+         3px -3px 0 #FFF6DC,
+        -3px  3px 0 #FFF6DC,
+         3px  3px 0 #FFF6DC,
+         0px  3px 0 #FFF6DC,
+         0px -3px 0 #FFF6DC,
+         3px  0px 0 #FFF6DC,
+        -3px  0px 0 #FFF6DC;
+    }
+
+    /* =========================================================
+       頂部計分列（避開手機瀏海與狀態列）
+       ========================================================= */
+    #hud {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      pointer-events: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-top: calc(env(safe-area-inset-top, 0px) + 14px);
+      padding-left: calc(env(safe-area-inset-left, 0px) + 20px);
+      padding-right: calc(env(safe-area-inset-right, 0px) + 20px);
+    }
+
+    .hud-block {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .hud-block.right {
+      align-items: flex-end;
+      text-align: right;
+    }
+
+    .hud-label {
+      font-size: 14px;
+      letter-spacing: 0.04em;
+    }
+
+    .hud-value {
+      font-size: 32px;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    /* =========================================================
+       全螢幕遮罩與各畫面狀態
+       ========================================================= */
+    .overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: calc(env(safe-area-inset-top, 0px) + 56px);
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 52px);
+      padding-left: 24px;
+      padding-right: 24px;
+      text-align: center;
+      touch-action: none;
+    }
+
+    .overlay.hidden {
+      display: none;
+    }
+
+    #start-screen {
+      background-color: rgba(243, 226, 179, 0.72);
+    }
+
+    #gameover-screen,
+    #pause-screen {
+      background-color: rgba(90, 62, 27, 0.45);
+    }
+
+    #countdown-screen {
+      background-color: rgba(90, 62, 27, 0.28);
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .overlay-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      max-width: 320px;
+      margin-top: 16px;
+    }
+
+    .overlay-bottom {
+      width: 100%;
+      max-width: 320px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .game-title {
+      font-size: 46px;
+      line-height: 1.15;
+      letter-spacing: 0.06em;
+    }
+
+    .subtitle-tip {
+      font-size: 17px;
+      line-height: 1.55;
+      max-width: 280px;
+    }
+
+    .best-banner {
+      font-size: 18px;
+      font-variant-numeric: tabular-nums;
+      margin-top: 4px;
+    }
+
+    /* 結束畫面分數面板（扁平卡通圓角純色） */
+    .score-panel {
+      width: 100%;
+      max-width: 280px;
+      background-color: #FFF6DC;
+      border: 4px solid #5A3E1B;
+      border-radius: 24px;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .score-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-weight: 900;
+      color: #5A3E1B;
+    }
+
+    .score-row-label {
+      font-size: 18px;
+    }
+
+    .score-row-value {
+      font-size: 30px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .score-divider {
+      height: 3px;
+      background-color: #E6CF94;
+      border-radius: 2px;
+    }
+
+    .gameover-title {
+      font-size: 42px;
+      letter-spacing: 0.04em;
+    }
+
+    .pause-title {
+      font-size: 38px;
+      letter-spacing: 0.06em;
+    }
+
+    .countdown-number {
+      font-size: 96px;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 大按鈕（置於下半部，單手拇指易點，至少 56x56px） */
+    .action-btn {
+      min-width: 220px;
+      min-height: 64px;
+      padding: 16px 36px;
+      border-radius: 22px;
+      border: 4px solid #5A3E1B;
+      background-color: #FFC93C;
+      color: #5A3E1B;
+      font-family: inherit;
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      touch-action: none;
+      box-shadow: 0 6px 0 #5A3E1B;
+      transform: translateY(0);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, opacity 0.15s ease;
+    }
+
+    .action-btn:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #5A3E1B;
+    }
+
+    .action-btn:disabled {
+      opacity: 0.52;
+      cursor: default;
+    }
+
+    .action-btn.resume-btn {
+      background-color: #6CBF7A;
+      color: #FFF6DC;
+      text-shadow: 0 2px 0 #3F8F4F;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <canvas id="game-canvas" aria-label="倉鼠奔跑遊戲畫面"></canvas>
+
+    <!-- 遊戲中頂部計分列 -->
+    <div id="hud">
+      <div class="hud-block">
+        <span class="hud-label cartoon-text">分數</span>
+        <span id="hud-score" class="hud-value cartoon-text">0</span>
+      </div>
+      <div class="hud-block right">
+        <span class="hud-label cartoon-text">最高分</span>
+        <span id="hud-best" class="hud-value cartoon-text">0</span>
+      </div>
+    </div>
+
+    <!-- 1. 開始畫面 -->
+    <div id="start-screen" class="overlay">
+      <div class="overlay-top">
+        <h1 class="game-title cartoon-text-lg">倉鼠奔跑</h1>
+        <p class="subtitle-tip cartoon-text">點擊左右兩側，或左右滑動來閃避仙人掌</p>
+        <p id="start-best" class="best-banner cartoon-text">最高分：0</p>
+      </div>
+      <div class="overlay-bottom">
+        <button id="btn-start" class="action-btn" type="button">開始遊戲</button>
+      </div>
+    </div>
+
+    <!-- 2. 暫停畫面（切背景返回後顯示） -->
+    <div id="pause-screen" class="overlay hidden">
+      <div class="overlay-top">
+        <h2 class="pause-title cartoon-text-lg">遊戲暫停</h2>
+        <p class="subtitle-tip cartoon-text">準備好再繼續奔跑吧！</p>
+      </div>
+      <div class="overlay-bottom">
+        <button id="btn-resume" class="action-btn resume-btn" type="button">點擊繼續</button>
+      </div>
+    </div>
+
+    <!-- 3. 恢復倒數畫面 -->
+    <div id="countdown-screen" class="overlay hidden">
+      <div id="countdown-value" class="countdown-number cartoon-text-lg">3</div>
+    </div>
+
+    <!-- 4. 結束畫面 -->
+    <div id="gameover-screen" class="overlay hidden">
+      <div class="overlay-top">
+        <h2 class="gameover-title cartoon-text-lg">Game Over</h2>
+        <div class="score-panel">
+          <div class="score-row">
+            <span class="score-row-label">本次分數</span>
+            <span id="final-score" class="score-row-value">0</span>
+          </div>
+          <div class="score-divider"></div>
+          <div class="score-row">
+            <span class="score-row-label">最高分</span>
+            <span id="final-best" class="score-row-value">0</span>
+          </div>
+        </div>
+      </div>
+      <div class="overlay-bottom">
+        <button id="btn-restart" class="action-btn" type="button" disabled>再玩一次</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================
+         1. CONFIG 常數（所有可調參數集中於此）
+         ========================================================= */
+      const CONFIG = {
+        // 邏輯畫布尺寸（固定比例，依實際螢幕等比縮放）
+        LOGICAL_WIDTH: 360,
+        LOGICAL_HEIGHT: 640,
+        MAX_DPR: 2,
+        MAX_DELTA_TIME: 0.05, // 單次 deltaTime 上限 50ms
+
+        // 車道設定
+        LANE_COUNT: 3,
+        TRACK_PADDING_X: 12,
+        LANE_WIDTH: 112, // (360 - 12 * 2) / 3 = 112
+
+        // 倉鼠設定
+        HAMSTER_Y_RATIO: 0.75, // 固定在畫面下方約 1/4 處（640 * 0.75 = 480）
+        HAMSTER_WIDTH: 48,
+        HAMSTER_HEIGHT: 58,
+        LANE_SWITCH_DURATION: 0.1, // 約 0.1 秒平滑切換動畫
+        BUMP_DURATION: 0.2, // 撞邊界輕微晃動時間
+        BUMP_OFFSET: 8, // 撞邊界晃動幅度（邏輯像素）
+
+        // 觸控滑動判定
+        SWIPE_THRESHOLD: 30, // 水平滑動超過 30px 才判定
+
+        // 速度與難度曲線
+        BASE_SPEED: 185, // 初始偏慢，讓新手前 10 秒熟悉操作（邏輯像素/秒）
+        SPEED_STEP_INTERVAL: 10, // 每 10 秒加速一級
+        SPEED_STEP_FACTOR: 0.15, // 每級增加 15% 初始速度
+        MAX_SPEED_MULTIPLIER: 2.5, // 最高為初始速度的 2.5 倍
+
+        // 生成節奏（秒）
+        BASE_SPAWN_INTERVAL: 1.38,
+        SPAWN_INTERVAL_STEP: 0.065,
+        MIN_SPAWN_INTERVAL: 0.74,
+        TWO_CACTUS_BASE_CHANCE: 0.32,
+        TWO_CACTUS_MAX_CHANCE: 0.66,
+
+        // 仙人掌設定（總寬不得超過車道寬度的 70%）
+        CACTUS_MAX_WIDTH_RATIO: 0.66, // 嚴格低於 70% 上限
+        CACTUS_BASE_HEIGHT: 52,
+
+        // 葵花子與開心狀態設定
+        SEED_WIDTH: 18,
+        SEED_HEIGHT: 24, // 約倉鼠身體的 1/3 大小
+        SEED_POINTS: 10,
+        SEED_SPAWN_IN_ROW_CHANCE: 0.42,
+        SEED_SPAWN_BETWEEN_CHANCE: 0.52,
+        HAPPY_DURATION: 3.0, // 開心狀態持續 3 秒
+
+        // 碰撞盒比例（略小於視覺大小，避免擦邊就死）
+        HITBOX_SCALE: 0.8,
+        SEED_PICKUP_SCALE: 1.05,
+
+        // 震動、粒子與延遲設定
+        SHAKE_DURATION: 0.34,
+        SHAKE_INTENSITY: 10,
+        VIBRATE_MS: 100,
+        MAX_PARTICLES: 30, // 粒子數量上限
+        GAMEOVER_BUTTON_DELAY: 0.5, // 結束按鈕延遲 0.5 秒才可點擊
+        RESUME_COUNTDOWN_SECONDS: 3, // 恢復前倒數 3 秒
+
+        // localStorage 鍵名
+        STORAGE_KEY: 'hamster_run_high_score_v1',
+
+        // 嚴格指定之扁平卡通色盤
+        COLORS: {
+          SAND_BG: '#F3E2B3',
+          SAND_DOT: '#E6CF94',
+          LANE_LINE: '#D9BF7F',
+
+          HAMSTER_BODY: '#E8B27A',
+          HAMSTER_BELLY: '#F7DDBF',
+          HAMSTER_NOSE: '#F29CA3',
+          HAMSTER_EYE: '#2B2B2B',
+
+          HAMSTER_HAPPY_BODY: '#FFC93C',
+          HAMSTER_BLUSH: '#FF8FA3',
+
+          CACTUS_MAIN: '#3F8F4F',
+          CACTUS_HIGHLIGHT: '#6CBF7A',
+          CACTUS_SPINE: '#F5F0DC',
+
+          SEED_DARK: '#2B2B2B',
+          SEED_LIGHT: '#F5F0DC',
+
+          UI_TEXT: '#5A3E1B',
+          UI_STROKE: '#FFF6DC'
+        }
+      };
+
+      // 預先計算各車道中心 X 座標（邏輯座標）
+      const LANE_CENTERS = [];
+      for (let i = 0; i < CONFIG.LANE_COUNT; i++) {
+        LANE_CENTERS.push(
+          CONFIG.TRACK_PADDING_X + CONFIG.LANE_WIDTH * (i + 0.5)
+        );
+      }
+      const HAMSTER_Y = CONFIG.LOGICAL_HEIGHT * CONFIG.HAMSTER_Y_RATIO;
+
+      /* =========================================================
+         2. DOM 參照與遊戲狀態
+         ========================================================= */
+      const canvas = document.getElementById('game-canvas');
+      const ctx = canvas.getContext('2d', { alpha: false });
+      const appEl = document.getElementById('app');
+
+      const hudScoreEl = document.getElementById('hud-score');
+      const hudBestEl = document.getElementById('hud-best');
+      const startBestEl = document.getElementById('start-best');
+      const finalScoreEl = document.getElementById('final-score');
+      const finalBestEl = document.getElementById('final-best');
+      const countdownValueEl = document.getElementById('countdown-value');
+
+      const startScreenEl = document.getElementById('start-screen');
+      const pauseScreenEl = document.getElementById('pause-screen');
+      const countdownScreenEl = document.getElementById('countdown-screen');
+      const gameoverScreenEl = document.getElementById('gameover-screen');
+
+      const btnStart = document.getElementById('btn-start');
+      const btnResume = document.getElementById('btn-resume');
+      const btnRestart = document.getElementById('btn-restart');
+
+      // 畫面視窗縮放資訊
+      const viewport = {
+        cssWidth: window.innerWidth,
+        cssHeight: window.innerHeight,
+        dpr: 1,
+        scale: 1,
+        offsetX: 0,
+        offsetY: 0,
+        visibleLeft: 0,
+        visibleRight: CONFIG.LOGICAL_WIDTH,
+        visibleTop: 0,
+        visibleBottom: CONFIG.LOGICAL_HEIGHT
+      };
+
+      // 遊戲主狀態機：'START' | 'PLAYING' | 'PAUSED' | 'COUNTDOWN' | 'GAMEOVER'
+      const state = {
+        phase: 'START',
+        elapsedTime: 0, // 本局存活秒數
+        totalTime: 0, // 總動畫計時（用於開始畫面跑步、葵花子浮動）
+        score: 0,
+        bonusScore: 0,
+        bestScore: 0,
+        lastDisplayedScore: -1,
+        lastDisplayedBest: -1,
+
+        // 速度與捲動
+        speed: CONFIG.BASE_SPEED,
+        roadScroll: 0,
+
+        // 生成控制
+        distanceSinceLastRow: 0,
+        nextRowDistance: 240,
+        lastSafeLane: 1,
+        midRowSeedSpawned: false,
+
+        // 震動與結束延遲
+        shakeTimer: 0,
+        gameoverTimer: 0,
+        restartEnabled: false,
+
+        // 恢復倒數
+        countdownTimer: 0,
+        lastCountdownShown: 0,
+
+        // 倉鼠物件
+        hamster: {
+          lane: 1,
+          x: LANE_CENTERS[1],
+          fromX: LANE_CENTERS[1],
+          targetX: LANE_CENTERS[1],
+          moveProgress: 1,
+          runPhase: 0,
+          bumpTimer: 0,
+          bumpDir: 0,
+          happyTimer: 0,
+          happySparkleTimer: 0
+        },
+
+        // 動態實體集合
+        cacti: [],
+        seeds: [],
+        particles: [],
+        floatingTexts: [],
+        sandDetails: []
+      };
+
+      /* =========================================================
+         3. 安全儲存工具（localStorage 容錯處理）
+         ========================================================= */
+      function loadBestScore() {
+        try {
+          const raw = window.localStorage.getItem(CONFIG.STORAGE_KEY);
+          if (raw !== null) {
+            const parsed = parseInt(raw, 10);
+            if (!Number.isNaN(parsed) && parsed >= 0) {
+              return parsed;
+            }
+          }
+        } catch (err) {
+          // 無痕模式或儲存停用時靜默忽略
+        }
+        return 0;
+      }
+
+      function saveBestScore(value) {
+        try {
+          window.localStorage.setItem(CONFIG.STORAGE_KEY, String(value));
+        } catch (err) {
+          // 無法寫入時不影響遊戲進行
+        }
+      }
+
+      function syncScoreUI() {
+        if (state.score !== state.lastDisplayedScore) {
+          state.lastDisplayedScore = state.score;
+          hudScoreEl.textContent = String(state.score);
+        }
+        if (state.bestScore !== state.lastDisplayedBest) {
+          state.lastDisplayedBest = state.bestScore;
+          hudBestEl.textContent = String(state.bestScore);
+          startBestEl.textContent = '最高分：' + state.bestScore;
+        }
+      }
+
+      /* =========================================================
+         4. Canvas 與版面縮放（100dvh + DPR 上限 2）
+         ========================================================= */
+      function initSandDetails() {
+        state.sandDetails.length = 0;
+        const left = viewport.visibleLeft - 20;
+        const right = viewport.visibleRight + 20;
+        const top = viewport.visibleTop - 40;
+        const bottom = viewport.visibleBottom + 40;
+        const spanW = right - left;
+        const spanH = bottom - top;
+        const count = 42;
+
+        for (let i = 0; i < count; i++) {
+          state.sandDetails.push(createSandDetail(
+            left + Math.random() * spanW,
+            top + Math.random() * spanH
+          ));
+        }
+      }
+
+      function createSandDetail(x, y) {
+        const isPebble = Math.random() < 0.35;
+        return {
+          x: x,
+          y: y,
+          isPebble: isPebble,
+          rx: isPebble ? 3.5 + Math.random() * 3.5 : 1.6 + Math.random() * 1.4,
+          ry: isPebble ? 2.2 + Math.random() * 2.2 : 1.6 + Math.random() * 1.4,
+          angle: Math.random() * Math.PI,
+          parallax: isPebble ? 0.85 : 0.72,
+          tone: Math.random() < 0.75 ? CONFIG.COLORS.SAND_DOT : CONFIG.COLORS.LANE_LINE
+        };
+      }
+
+      function resizeCanvas() {
+        const rect = appEl.getBoundingClientRect();
+        const cssW = Math.max(1, Math.round(rect.width || window.innerWidth));
+        const cssH = Math.max(1, Math.round(rect.height || window.innerHeight));
+        const dpr = Math.min(window.devicePixelRatio || 1, CONFIG.MAX_DPR);
+
+        viewport.cssWidth = cssW;
+        viewport.cssHeight = cssH;
+        viewport.dpr = dpr;
+
+        canvas.width = Math.round(cssW * dpr);
+        canvas.height = Math.round(cssH * dpr);
+
+        const scaleX = cssW / CONFIG.LOGICAL_WIDTH;
+        const scaleY = cssH / CONFIG.LOGICAL_HEIGHT;
+        viewport.scale = Math.min(scaleX, scaleY);
+        viewport.offsetX = (cssW - CONFIG.LOGICAL_WIDTH * viewport.scale) * 0.5;
+        viewport.offsetY = (cssH - CONFIG.LOGICAL_HEIGHT * viewport.scale) * 0.5;
+
+        viewport.visibleLeft = -viewport.offsetX / viewport.scale;
+        viewport.visibleRight = (cssW - viewport.offsetX) / viewport.scale;
+        viewport.visibleTop = -viewport.offsetY / viewport.scale;
+        viewport.visibleBottom = (cssH - viewport.offsetY) / viewport.scale;
+
+        if (state.sandDetails.length === 0) {
+          initSandDetails();
+        }
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      window.addEventListener('orientationchange', function () {
+        setTimeout(resizeCanvas, 80);
+      });
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', resizeCanvas);
+      }
+
+      /* =========================================================
+         5. 輸入處理（僅觸控、使用 Pointer Events，不使用 click）
+         ========================================================= */
+      const activePointer = {
+        id: null,
+        startX: 0,
+        startY: 0,
+        initialTapDir: 0,
+        laneBeforeDown: 1,
+        swipeHandled: false
+      };
+
+      function moveHamsterBy(dir) {
+        if (state.phase !== 'PLAYING') return;
+        const h = state.hamster;
+        const targetLane = h.lane + dir;
+
+        if (targetLane < 0 || targetLane >= CONFIG.LANE_COUNT) {
+          // 已在最左或最右車道，觸發輕微晃動回饋
+          h.bumpTimer = CONFIG.BUMP_DURATION;
+          h.bumpDir = dir;
+          return;
+        }
+
+        h.lane = targetLane;
+        h.fromX = h.x;
+        h.targetX = LANE_CENTERS[targetLane];
+        h.moveProgress = 0;
+        h.bumpTimer = 0;
+      }
+
+      function moveHamsterToLane(targetLane, fallbackDir) {
+        if (state.phase !== 'PLAYING') return;
+        const h = state.hamster;
+
+        if (targetLane < 0 || targetLane >= CONFIG.LANE_COUNT) {
+          // 先恢復回原本車道並晃動
+          const clamped = Math.max(0, Math.min(CONFIG.LANE_COUNT - 1, targetLane));
+          if (h.lane !== clamped) {
+            h.lane = clamped;
+            h.fromX = h.x;
+            h.targetX = LANE_CENTERS[clamped];
+            h.moveProgress = 0;
+          }
+          h.bumpTimer = CONFIG.BUMP_DURATION;
+          h.bumpDir = fallbackDir;
+          return;
+        }
+
+        h.lane = targetLane;
+        h.fromX = h.x;
+        h.targetX = LANE_CENTERS[targetLane];
+        h.moveProgress = 0;
+        h.bumpTimer = 0;
+      }
+
+      canvas.addEventListener('pointerdown', function (e) {
+        e.preventDefault();
+        if (state.phase !== 'PLAYING') return;
+
+        const halfWidth = viewport.cssWidth * 0.5;
+        const tapDir = e.clientX < halfWidth ? -1 : 1;
+
+        activePointer.id = e.pointerId;
+        activePointer.startX = e.clientX;
+        activePointer.startY = e.clientY;
+        activePointer.initialTapDir = tapDir;
+        activePointer.laneBeforeDown = state.hamster.lane;
+        activePointer.swipeHandled = false;
+
+        try {
+          canvas.setPointerCapture(e.pointerId);
+        } catch (err) {
+          // 某些瀏覽器若不支援 capture 則忽略
+        }
+
+        // 觸碰瞬間立即反應
+        moveHamsterBy(tapDir);
+      });
+
+      canvas.addEventListener('pointermove', function (e) {
+        if (state.phase !== 'PLAYING') return;
+        if (activePointer.id !== e.pointerId || activePointer.swipeHandled) return;
+
+        const dx = e.clientX - activePointer.startX;
+        if (Math.abs(dx) > CONFIG.SWIPE_THRESHOLD) {
+          activePointer.swipeHandled = true;
+          const swipeDir = dx > 0 ? 1 : -1;
+
+          // 若滑動方向與按下瞬間的左右半邊方向相反，改以滑動方向移動一格
+          // 若同方向，按下時已移動一格，不再重複移動
+          if (swipeDir !== activePointer.initialTapDir) {
+            moveHamsterToLane(activePointer.laneBeforeDown + swipeDir, swipeDir);
+          }
+        }
+      });
+
+      function clearPointer(e) {
+        if (activePointer.id === e.pointerId) {
+          activePointer.id = null;
+          activePointer.swipeHandled = false;
+        }
+      }
+
+      canvas.addEventListener('pointerup', clearPointer);
+      canvas.addEventListener('pointercancel', clearPointer);
+
+      // 防止手機下拉重新整理、雙擊放大、長按選取與手勢縮放
+      function preventTouchDefault(e) {
+        e.preventDefault();
+      }
+      canvas.addEventListener('touchstart', preventTouchDefault, { passive: false });
+      canvas.addEventListener('touchmove', preventTouchDefault, { passive: false });
+      canvas.addEventListener('touchend', preventTouchDefault, { passive: false });
+      canvas.addEventListener('touchcancel', preventTouchDefault, { passive: false });
+
+      appEl.addEventListener('touchmove', preventTouchDefault, { passive: false });
+      document.addEventListener('gesturestart', preventTouchDefault, { passive: false });
+      document.addEventListener('gesturechange', preventTouchDefault, { passive: false });
+      document.addEventListener('contextmenu', preventTouchDefault);
+
+      // 按鈕統一使用 pointerdown 立即回應（不使用 click）
+      btnStart.addEventListener('pointerdown', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (state.phase === 'START') {
+          startNewGame();
+        }
+      });
+
+      btnRestart.addEventListener('pointerdown', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (state.phase === 'GAMEOVER' && state.restartEnabled) {
+          startNewGame();
+        }
+      });
+
+      btnResume.addEventListener('pointerdown', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (state.phase === 'PAUSED') {
+          beginResumeCountdown();
+        }
+      });
+
+      // 分頁切背景或來電自動暫停
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) {
+          if (state.phase === 'PLAYING' || state.phase === 'COUNTDOWN') {
+            pauseGame();
+          }
+        }
+      });
+
+      /* =========================================================
+         6. 畫面流程與遊戲重置
+         ========================================================= */
+      function setOverlayVisibility() {
+        startScreenEl.classList.toggle('hidden', state.phase !== 'START');
+        pauseScreenEl.classList.toggle('hidden', state.phase !== 'PAUSED');
+        countdownScreenEl.classList.toggle('hidden', state.phase !== 'COUNTDOWN');
+        gameoverScreenEl.classList.toggle('hidden', state.phase !== 'GAMEOVER');
+      }
+
+      function startNewGame() {
+        state.phase = 'PLAYING';
+        state.elapsedTime = 0;
+        state.score = 0;
+        state.bonusScore = 0;
+        state.speed = CONFIG.BASE_SPEED;
+        state.distanceSinceLastRow = 0;
+        state.nextRowDistance = 170; // 開始後很快看到第一排，但速度慢好反應
+        state.lastSafeLane = 1;
+        state.midRowSeedSpawned = false;
+        state.shakeTimer = 0;
+        state.gameoverTimer = 0;
+        state.restartEnabled = false;
+
+        activePointer.id = null;
+        activePointer.swipeHandled = false;
+
+        const h = state.hamster;
+        h.lane = 1;
+        h.x = LANE_CENTERS[1];
+        h.fromX = LANE_CENTERS[1];
+        h.targetX = LANE_CENTERS[1];
+        h.moveProgress = 1;
+        h.bumpTimer = 0;
+        h.bumpDir = 0;
+        h.happyTimer = 0;
+        h.happySparkleTimer = 0;
+
+        state.cacti.length = 0;
+        state.seeds.length = 0;
+        state.particles.length = 0;
+        state.floatingTexts.length = 0;
+
+        syncScoreUI();
+        setOverlayVisibility();
+      }
+
+      function pauseGame() {
+        state.phase = 'PAUSED';
+        activePointer.id = null;
+        activePointer.swipeHandled = false;
+        setOverlayVisibility();
+      }
+
+      function beginResumeCountdown() {
+        state.phase = 'COUNTDOWN';
+        state.countdownTimer = CONFIG.RESUME_COUNTDOWN_SECONDS;
+        state.lastCountdownShown = CONFIG.RESUME_COUNTDOWN_SECONDS;
+        countdownValueEl.textContent = String(CONFIG.RESUME_COUNTDOWN_SECONDS);
+        setOverlayVisibility();
+      }
+
+      function triggerGameOver() {
+        state.phase = 'GAMEOVER';
+        state.shakeTimer = CONFIG.SHAKE_DURATION;
+        state.gameoverTimer = 0;
+        state.restartEnabled = false;
+        activePointer.id = null;
+        activePointer.swipeHandled = false;
+
+        if (state.score > state.bestScore) {
+          state.bestScore = state.score;
+          saveBestScore(state.bestScore);
+        }
+        syncScoreUI();
+
+        finalScoreEl.textContent = String(state.score);
+        finalBestEl.textContent = String(state.bestScore);
+        btnRestart.disabled = true;
+
+        // 若裝置支援震動，觸發 100ms 震動
+        if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+          try {
+            navigator.vibrate(CONFIG.VIBRATE_MS);
+          } catch (err) {
+            // 忽略裝置或權限限制
+          }
+        }
+
+        setOverlayVisibility();
+      }
+
+      /* =========================================================
+         7. 生成與更新邏輯
+         ========================================================= */
+      function getDifficultyLevel() {
+        return Math.floor(state.elapsedTime / CONFIG.SPEED_STEP_INTERVAL);
+      }
+
+      function getCurrentSpeed() {
+        const level = getDifficultyLevel();
+        const mult = Math.min(
+          1 + level * CONFIG.SPEED_STEP_FACTOR,
+          CONFIG.MAX_SPEED_MULTIPLIER
+        );
+        return CONFIG.BASE_SPEED * mult;
+      }
+
+      function getCurrentSpawnInterval() {
+        const level = getDifficultyLevel();
+        return Math.max(
+          CONFIG.MIN_SPAWN_INTERVAL,
+          CONFIG.BASE_SPAWN_INTERVAL - level * CONFIG.SPAWN_INTERVAL_STEP
+        );
+      }
+
+      function createCactus(lane, y) {
+        const maxTotalW = CONFIG.LANE_WIDTH * CONFIG.CACTUS_MAX_WIDTH_RATIO; // ~73.9px (<70%)
+        const scale = 0.88 + Math.random() * 0.2;
+        const trunkW = Math.round(24 * scale);
+        const height = Math.round(CONFIG.CACTUS_BASE_HEIGHT * scale);
+        const armCount = Math.random() < 0.55 ? 2 : 1;
+
+        let leftArm = null;
+        let rightArm = null;
+
+        const maxArmReach = Math.floor((maxTotalW - trunkW) * 0.5) - 2;
+        const armThick = Math.max(9, Math.round(11 * scale));
+
+        function makeArm() {
+          return {
+            reach: Math.min(maxArmReach, Math.round((13 + Math.random() * 5) * scale)),
+            thick: armThick,
+            upLen: Math.round((14 + Math.random() * 7) * scale),
+            yOffset: Math.round((-4 + Math.random() * 14) * scale) // 相對中心微調
+          };
+        }
+
+        if (armCount === 2) {
+          leftArm = makeArm();
+          rightArm = makeArm();
+          // 讓左右手臂高度錯開，更有卡通活力
+          if (Math.abs(leftArm.yOffset - rightArm.yOffset) < 6) {
+            rightArm.yOffset = leftArm.yOffset > 2 ? leftArm.yOffset - 9 : leftArm.yOffset + 9;
+          }
+        } else if (Math.random() < 0.5) {
+          leftArm = makeArm();
+        } else {
+          rightArm = makeArm();
+        }
+
+        const totalVisualWidth = Math.min(
+          maxTotalW,
+          trunkW + (leftArm ? leftArm.reach : 0) + (rightArm ? rightArm.reach : 0)
+        );
+
+        return {
+          lane: lane,
+          x: LANE_CENTERS[lane],
+          y: y,
+          trunkW: trunkW,
+          width: totalVisualWidth,
+          height: height,
+          leftArm: leftArm,
+          rightArm: rightArm
+        };
+      }
+
+      function createSeed(lane, y) {
+        return {
+          lane: lane,
+          x: LANE_CENTERS[lane],
+          y: y,
+          width: CONFIG.SEED_WIDTH,
+          height: CONFIG.SEED_HEIGHT,
+          bobPhase: Math.random() * Math.PI * 2
+        };
+      }
+
+      function spawnObstacleRow() {
+        const level = getDifficultyLevel();
+        const spawnInterval = getCurrentSpawnInterval();
+        const spawnY = Math.min(-60, viewport.visibleTop - 60);
+
+        // 決定安全車道，確保相鄰兩排必可於合理時間內切換抵達
+        const maxReachableStep = spawnInterval < 0.9 ? 1 : 2;
+        const candidateSafeLanes = [];
+        for (let lane = 0; lane < CONFIG.LANE_COUNT; lane++) {
+          if (Math.abs(lane - state.lastSafeLane) <= maxReachableStep) {
+            candidateSafeLanes.push(lane);
+          }
+        }
+
+        const chosenSafeLane =
+          candidateSafeLanes[Math.floor(Math.random() * candidateSafeLanes.length)];
+
+        // 決定此排生成 1 個或 2 個仙人掌（最多 2 個，必保留至少 1 條安全車道）
+        const twoChance = Math.min(
+          CONFIG.TWO_CACTUS_MAX_CHANCE,
+          CONFIG.TWO_CACTUS_BASE_CHANCE + level * 0.045
+        );
+        const cactusCount = Math.random() < twoChance ? 2 : 1;
+
+        const blockedLanes = [];
+        for (let lane = 0; lane < CONFIG.LANE_COUNT; lane++) {
+          if (lane !== chosenSafeLane) {
+            blockedLanes.push(lane);
+          }
+        }
+
+        if (cactusCount === 1) {
+          // 僅放 1 個仙人掌：隨機選一條非安全車道
+          const pick = blockedLanes[Math.floor(Math.random() * blockedLanes.length)];
+          state.cacti.push(createCactus(pick, spawnY));
+        } else {
+          // 放 2 個仙人掌：封鎖其餘兩條車道
+          for (let i = 0; i < blockedLanes.length; i++) {
+            state.cacti.push(createCactus(blockedLanes[i], spawnY));
+          }
+        }
+
+        // 有機會在安全車道上生成一顆葵花子（絕不與仙人掌重疊）
+        if (Math.random() < CONFIG.SEED_SPAWN_IN_ROW_CHANCE) {
+          state.seeds.push(createSeed(chosenSafeLane, spawnY));
+        }
+
+        // 若安全車道跨距為 2 格，額外給予緩衝間距確保操作餘裕
+        const laneDelta = Math.abs(chosenSafeLane - state.lastSafeLane);
+        const extraTime = laneDelta >= 2 ? 0.16 : 0;
+        const jitter = (Math.random() - 0.5) * 0.12;
+        state.nextRowDistance = Math.max(
+          215,
+          state.speed * (spawnInterval + extraTime + jitter)
+        );
+        state.lastSafeLane = chosenSafeLane;
+        state.distanceSinceLastRow = 0;
+        state.midRowSeedSpawned = false;
+      }
+
+      function trySpawnBetweenRowSeed() {
+        if (state.midRowSeedSpawned) return;
+        if (state.distanceSinceLastRow < state.nextRowDistance * 0.5) return;
+
+        state.midRowSeedSpawned = true;
+        if (Math.random() > CONFIG.SEED_SPAWN_BETWEEN_CHANCE) return;
+
+        const spawnY = Math.min(-50, viewport.visibleTop - 50);
+        const lane = Math.floor(Math.random() * CONFIG.LANE_COUNT);
+
+        // 確認同車道附近沒有仙人掌重疊
+        for (let i = 0; i < state.cacti.length; i++) {
+          const c = state.cacti[i];
+          if (c.lane === lane && Math.abs(c.y - spawnY) < 75) {
+            return;
+          }
+        }
+        state.seeds.push(createSeed(lane, spawnY));
+      }
+
+      function addParticle(p) {
+        if (state.particles.length >= CONFIG.MAX_PARTICLES) {
+          state.particles.shift();
+        }
+        state.particles.push(p);
+      }
+
+      function spawnStarBurst(x, y, count) {
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+          const speed = 55 + Math.random() * 85;
+          addParticle({
+            x: x + (Math.random() - 0.5) * 14,
+            y: y + (Math.random() - 0.5) * 14,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 25,
+            size: 5 + Math.random() * 4.5,
+            rotation: Math.random() * Math.PI,
+            rotSpeed: (Math.random() - 0.5) * 6,
+            life: 0,
+            maxLife: 0.48 + Math.random() * 0.24,
+            color: i % 2 === 0 ? CONFIG.COLORS.HAMSTER_HAPPY_BODY : CONFIG.COLORS.UI_STROKE
+          });
+        }
+      }
+
+      function spawnFloatingText(x, y, text) {
+        state.floatingTexts.push({
+          x: x,
+          y: y,
+          text: text,
+          life: 0,
+          maxLife: 0.78
+        });
+      }
+
+      function updateSandDetails(dt, speed) {
+        const left = viewport.visibleLeft - 20;
+        const right = viewport.visibleRight + 20;
+        const top = viewport.visibleTop - 25;
+        const bottom = viewport.visibleBottom + 25;
+        const spanW = right - left;
+
+        for (let i = 0; i < state.sandDetails.length; i++) {
+          const d = state.sandDetails[i];
+          d.y += speed * d.parallax * dt;
+          if (d.y > bottom) {
+            d.y = top - Math.random() * 20;
+            d.x = left + Math.random() * spanW;
+          }
+        }
+      }
+
+      function updateParticlesAndTexts(dt) {
+        for (let i = state.particles.length - 1; i >= 0; i--) {
+          const p = state.particles[i];
+          p.life += dt;
+          if (p.life >= p.maxLife) {
+            state.particles.splice(i, 1);
+            continue;
+          }
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.vy += 90 * dt;
+          p.rotation += p.rotSpeed * dt;
+        }
+
+        for (let i = state.floatingTexts.length - 1; i >= 0; i--) {
+          const ft = state.floatingTexts[i];
+          ft.life += dt;
+          if (ft.life >= ft.maxLife) {
+            state.floatingTexts.splice(i, 1);
+            continue;
+          }
+          ft.y -= 58 * dt;
+        }
+      }
+
+      function updateGame(dt) {
+        state.totalTime += dt;
+
+        // 震動計時衰減
+        if (state.shakeTimer > 0) {
+          state.shakeTimer = Math.max(0, state.shakeTimer - dt);
+        }
+
+        // 開始畫面：背景與倉鼠保持悠閒慢跑感
+        if (state.phase === 'START') {
+          const idleSpeed = CONFIG.BASE_SPEED * 0.45;
+          state.roadScroll = (state.roadScroll + idleSpeed * dt) % 30;
+          state.hamster.runPhase += dt * 11;
+          updateSandDetails(dt, idleSpeed);
+          return;
+        }
+
+        // 暫停中：世界完全靜止
+        if (state.phase === 'PAUSED') {
+          return;
+        }
+
+        // 恢復倒數中：倒數 3 秒後再恢復
+        if (state.phase === 'COUNTDOWN') {
+          state.countdownTimer -= dt;
+          if (state.countdownTimer <= 0) {
+            state.phase = 'PLAYING';
+            setOverlayVisibility();
+          } else {
+            const shown = Math.ceil(state.countdownTimer);
+            if (shown !== state.lastCountdownShown) {
+              state.lastCountdownShown = shown;
+              countdownValueEl.textContent = String(shown);
+            }
+          }
+          return;
+        }
+
+        // 結束畫面：更新粒子與 0.5 秒按鈕解鎖延遲
+        if (state.phase === 'GAMEOVER') {
+          updateParticlesAndTexts(dt);
+          if (!state.restartEnabled) {
+            state.gameoverTimer += dt;
+            if (state.gameoverTimer >= CONFIG.GAMEOVER_BUTTON_DELAY) {
+              state.restartEnabled = true;
+              btnRestart.disabled = false;
+            }
+          }
+          return;
+        }
+
+        // === PLAYING 狀態主更新 ===
+        state.elapsedTime += dt;
+        state.speed = getCurrentSpeed();
+
+        // 計分：每秒 +1 分，吃葵花子 +10 分
+        const survivalScore = Math.floor(state.elapsedTime);
+        state.score = survivalScore + state.bonusScore;
+        if (state.score > state.bestScore) {
+          state.bestScore = state.score;
+          saveBestScore(state.bestScore);
+        }
+        syncScoreUI();
+
+        // 捲動背景與車道虛線
+        const moveDist = state.speed * dt;
+        state.roadScroll = (state.roadScroll + moveDist) % 30;
+        updateSandDetails(dt, state.speed);
+
+        // 更新倉鼠平滑切換動畫與跑步腳步
+        const h = state.hamster;
+        const speedRatio = state.speed / CONFIG.BASE_SPEED;
+        h.runPhase += dt * (13 + speedRatio * 5);
+
+        if (h.moveProgress < 1) {
+          h.moveProgress = Math.min(1, h.moveProgress + dt / CONFIG.LANE_SWITCH_DURATION);
+          // 平滑減速曲線（ease-out cubic）
+          const eased = 1 - Math.pow(1 - h.moveProgress, 3);
+          h.x = h.fromX + (h.targetX - h.fromX) * eased;
+        } else {
+          h.x = h.targetX;
+        }
+
+        if (h.bumpTimer > 0) {
+          h.bumpTimer = Math.max(0, h.bumpTimer - dt);
+        }
+
+        // 開心狀態倒數與小星星點綴
+        if (h.happyTimer > 0) {
+          h.happyTimer = Math.max(0, h.happyTimer - dt);
+          h.happySparkleTimer += dt;
+          if (h.happySparkleTimer >= 0.24) {
+            h.happySparkleTimer = 0;
+            addParticle({
+              x: h.x + (Math.random() - 0.5) * 32,
+              y: HAMSTER_Y + 12 + (Math.random() - 0.5) * 14,
+              vx: (Math.random() - 0.5) * 26,
+              vy: 45 + Math.random() * 25,
+              size: 4 + Math.random() * 2.5,
+              rotation: Math.random() * Math.PI,
+              rotSpeed: (Math.random() - 0.5) * 5,
+              life: 0,
+              maxLife: 0.42,
+              color: CONFIG.COLORS.UI_STROKE
+            });
+          }
+        }
+
+        // 生成仙人掌與葵花子
+        state.distanceSinceLastRow += moveDist;
+        trySpawnBetweenRowSeed();
+        if (state.distanceSinceLastRow >= state.nextRowDistance) {
+          spawnObstacleRow();
+        }
+
+        // 移動並即時回收離開畫面的仙人掌與葵花子
+        const recycleY = Math.max(CONFIG.LOGICAL_HEIGHT + 80, viewport.visibleBottom + 80);
+
+        for (let i = state.cacti.length - 1; i >= 0; i--) {
+          const c = state.cacti[i];
+          c.y += moveDist;
+          if (c.y > recycleY) {
+            state.cacti.splice(i, 1);
+          }
+        }
+
+        for (let i = state.seeds.length - 1; i >= 0; i--) {
+          const s = state.seeds[i];
+          s.y += moveDist;
+          if (s.y > recycleY) {
+            state.seeds.splice(i, 1);
+          }
+        }
+
+        updateParticlesAndTexts(dt);
+
+        // 碰撞偵測
+        checkCollisions();
+      }
+
+      /* =========================================================
+         8. 碰撞偵測（80% 寬容碰撞盒）
+         ========================================================= */
+      function boxIntersects(ax, ay, aw, ah, bx, by, bw, bh) {
+        return (
+          Math.abs(ax - bx) < (aw + bw) * 0.5 &&
+          Math.abs(ay - by) < (ah + bh) * 0.5
+        );
+      }
+
+      function checkCollisions() {
+        const h = state.hamster;
+        const hx = h.x;
+        const hy = HAMSTER_Y;
+        const hw = CONFIG.HAMSTER_WIDTH * CONFIG.HITBOX_SCALE;
+        const hh = CONFIG.HAMSTER_HEIGHT * CONFIG.HITBOX_SCALE;
+
+        // 1. 檢查葵花子（吃到 +10 分並進入/重置 3 秒開心狀態）
+        for (let i = state.seeds.length - 1; i >= 0; i--) {
+          const s = state.seeds[i];
+          const sw = s.width * CONFIG.SEED_PICKUP_SCALE;
+          const sh = s.height * CONFIG.SEED_PICKUP_SCALE;
+          if (boxIntersects(hx, hy, hw, hh, s.x, s.y, sw, sh)) {
+            state.seeds.splice(i, 1);
+            state.bonusScore += CONFIG.SEED_POINTS;
+            state.score = Math.floor(state.elapsedTime) + state.bonusScore;
+            if (state.score > state.bestScore) {
+              state.bestScore = state.score;
+              saveBestScore(state.bestScore);
+            }
+            syncScoreUI();
+
+            // 進入或重新計算 3 秒開心狀態
+            h.happyTimer = CONFIG.HAPPY_DURATION;
+            spawnStarBurst(hx, hy - 8, 9);
+            spawnFloatingText(hx, hy - 34, '+' + CONFIG.SEED_POINTS);
+          }
+        }
+
+        // 2. 檢查仙人掌（80% 碰撞盒，撞到立即 Game Over）
+        for (let i = 0; i < state.cacti.length; i++) {
+          const c = state.cacti[i];
+          const cw = c.width * CONFIG.HITBOX_SCALE;
+          const ch = c.height * CONFIG.HITBOX_SCALE;
+          if (boxIntersects(hx, hy, hw, hh, c.x, c.y, cw, ch)) {
+            triggerGameOver();
+            return;
+          }
+        }
+      }
+
+      /* =========================================================
+         9. 繪圖系統（扁平卡通向量風：純色、圓潤、無漸層、無黑描邊）
+         ========================================================= */
+      function fillRoundedRect(x, y, w, h, r) {
+        const radius = Math.min(r, w * 0.5, h * 0.5);
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.lineTo(x + w - radius, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
+        ctx.lineTo(x + w, y + h - radius);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
+        ctx.lineTo(x + radius, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - radius);
+        ctx.lineTo(x, y + radius);
+        ctx.quadraticCurveTo(x, y, x + radius, y);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function drawBackground() {
+        const left = viewport.visibleLeft - 24;
+        const top = viewport.visibleTop - 24;
+        const width = viewport.visibleRight - viewport.visibleLeft + 48;
+        const height = viewport.visibleBottom - viewport.visibleTop + 48;
+
+        // 沙地底色（延伸填滿整個可視區域）
+        ctx.fillStyle = CONFIG.COLORS.SAND_BG;
+        ctx.fillRect(left, top, width, height);
+
+        // 捲動的沙地小點與小石頭（視覺低調，不搶戲）
+        for (let i = 0; i < state.sandDetails.length; i++) {
+          const d = state.sandDetails[i];
+          ctx.fillStyle = d.tone;
+          ctx.beginPath();
+          if (d.isPebble) {
+            ctx.ellipse(d.x, d.y, d.rx, d.ry, d.angle, 0, Math.PI * 2);
+          } else {
+            ctx.arc(d.x, d.y, d.rx, 0, Math.PI * 2);
+          }
+          ctx.fill();
+        }
+
+        // 車道分隔線（淡色虛線，向下捲動營造前進感）
+        ctx.save();
+        ctx.strokeStyle = CONFIG.COLORS.LANE_LINE;
+        ctx.lineWidth = 3;
+        ctx.lineCap = 'round';
+        ctx.setLineDash([14, 16]);
+        ctx.lineDashOffset = -state.roadScroll;
+
+        const lineTop = viewport.visibleTop - 30;
+        const lineBottom = viewport.visibleBottom + 30;
+
+        for (let i = 1; i < CONFIG.LANE_COUNT; i++) {
+          const lineX = CONFIG.TRACK_PADDING_X + CONFIG.LANE_WIDTH * i;
+          ctx.beginPath();
+          ctx.moveTo(lineX, lineTop);
+          ctx.lineTo(lineX, lineBottom);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function drawCactusArm(trunkHalfW, arm, side) {
+        // side: -1 左側，+1 右側
+        const r = arm.thick * 0.5;
+        const elbowCenterX = side * (trunkHalfW + arm.reach - r);
+        const horizY = arm.yOffset;
+        const topY = horizY - arm.upLen;
+
+        // 手臂橫向段
+        ctx.fillStyle = CONFIG.COLORS.CACTUS_MAIN;
+        if (side === -1) {
+          fillRoundedRect(elbowCenterX - r, horizY - r, arm.reach + 4, arm.thick, r);
+        } else {
+          fillRoundedRect(trunkHalfW - 4, horizY - r, arm.reach + 4, arm.thick, r);
+        }
+
+        // 手臂向上段
+        fillRoundedRect(elbowCenterX - r, topY, arm.thick, arm.upLen + r, r);
+
+        // 手臂高光條
+        ctx.fillStyle = CONFIG.COLORS.CACTUS_HIGHLIGHT;
+        const hlW = Math.max(2.5, arm.thick * 0.28);
+        fillRoundedRect(
+          elbowCenterX - r + 2.2,
+          topY + 3,
+          hlW,
+          Math.max(4, arm.upLen - 4),
+          hlW * 0.5
+        );
+
+        // 手臂小刺
+        ctx.strokeStyle = CONFIG.COLORS.CACTUS_SPINE;
+        ctx.lineWidth = 1.6;
+        ctx.lineCap = 'round';
+        const outerX = elbowCenterX + side * r;
+        const tipMidY = topY + arm.upLen * 0.42;
+        ctx.beginPath();
+        ctx.moveTo(outerX, tipMidY);
+        ctx.lineTo(outerX + side * 3.5, tipMidY - 2);
+        ctx.moveTo(elbowCenterX, topY);
+        ctx.lineTo(elbowCenterX, topY - 3.2);
+        ctx.stroke();
+      }
+
+      function drawCactus(c) {
+        ctx.save();
+        ctx.translate(c.x, c.y);
+
+        const halfW = c.trunkW * 0.5;
+        const halfH = c.height * 0.5;
+
+        // 地面扁平圓形接地點（純沙地深色，無模糊）
+        ctx.fillStyle = CONFIG.COLORS.SAND_DOT;
+        ctx.beginPath();
+        ctx.ellipse(0, halfH - 2, halfW + 7, 6, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 先畫左右手臂
+        if (c.leftArm) drawCactusArm(halfW, c.leftArm, -1);
+        if (c.rightArm) drawCactusArm(halfW, c.rightArm, 1);
+
+        // 主幹（圓角長條）
+        ctx.fillStyle = CONFIG.COLORS.CACTUS_MAIN;
+        fillRoundedRect(-halfW, -halfH, c.trunkW, c.height, halfW);
+
+        // 主幹高光（純色塊，無漸層）
+        const hlW = Math.max(4, c.trunkW * 0.25);
+        ctx.fillStyle = CONFIG.COLORS.CACTUS_HIGHLIGHT;
+        fillRoundedRect(-halfW + 3.5, -halfH + 6, hlW, c.height - 13, hlW * 0.5);
+
+        // 主幹小刺（左右與頂部整齊點綴）
+        ctx.strokeStyle = CONFIG.COLORS.CACTUS_SPINE;
+        ctx.lineWidth = 1.7;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        // 左側刺
+        ctx.moveTo(-halfW, -halfH * 0.45);
+        ctx.lineTo(-halfW - 3.6, -halfH * 0.45 - 2);
+        ctx.moveTo(-halfW, halfH * 0.32);
+        ctx.lineTo(-halfW - 3.6, halfH * 0.32 - 1.5);
+        // 右側刺
+        ctx.moveTo(halfW, -halfH * 0.2);
+        ctx.lineTo(halfW + 3.6, -halfH * 0.2 - 2);
+        ctx.moveTo(halfW, halfH * 0.42);
+        ctx.lineTo(halfW + 3.6, halfH * 0.42 - 1.5);
+        // 頂部小刺
+        ctx.moveTo(-3, -halfH + 1);
+        ctx.lineTo(-5, -halfH - 3);
+        ctx.moveTo(3, -halfH + 1);
+        ctx.lineTo(5, -halfH - 3);
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      function drawSunflowerSeed(s) {
+        const bobOffset = Math.sin(state.totalTime * 5.2 + s.bobPhase) * 3.5;
+
+        ctx.save();
+        ctx.translate(s.x, s.y + bobOffset);
+
+        const rx = s.width * 0.5;
+        const ry = s.height * 0.5;
+
+        // 地面小圓點投影（隨上下浮動微微縮放）
+        const shadowScale = 1 - (bobOffset + 3.5) * 0.03;
+        ctx.fillStyle = CONFIG.COLORS.SAND_DOT;
+        ctx.beginPath();
+        ctx.ellipse(0, ry + 5 - bobOffset * 0.4, rx * 0.8 * shadowScale, 3.2 * shadowScale, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 水滴形輪廓路徑（上尖下圓）
+        ctx.beginPath();
+        ctx.moveTo(0, -ry);
+        ctx.bezierCurveTo(rx * 1.15, -ry * 0.22, rx * 1.12, ry * 0.92, 0, ry);
+        ctx.bezierCurveTo(-rx * 1.12, ry * 0.92, -rx * 1.15, -ry * 0.22, 0, -ry);
+        ctx.closePath();
+
+        // 黑色基底
+        ctx.fillStyle = CONFIG.COLORS.SEED_DARK;
+        ctx.fill();
+
+        // 裁切水滴區域，繪製黑白交錯條紋
+        ctx.save();
+        ctx.clip();
+
+        ctx.strokeStyle = CONFIG.COLORS.SEED_LIGHT;
+        ctx.lineWidth = 2.6;
+        ctx.lineCap = 'round';
+
+        // 中央白色條紋
+        ctx.beginPath();
+        ctx.moveTo(0, -ry + 1);
+        ctx.lineTo(0, ry - 1);
+        ctx.stroke();
+
+        // 左側白色弧線條紋
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(-1, -ry + 1);
+        ctx.quadraticCurveTo(-rx * 0.8, 0, -rx * 0.48, ry);
+        ctx.stroke();
+
+        // 右側白色弧線條紋
+        ctx.beginPath();
+        ctx.moveTo(1, -ry + 1);
+        ctx.quadraticCurveTo(rx * 0.8, 0, rx * 0.48, ry);
+        ctx.stroke();
+
+        ctx.restore();
+        ctx.restore();
+      }
+
+      function drawHamster() {
+        const h = state.hamster;
+        const isHappy = h.happyTimer > 0;
+
+        // 邊界晃動偏移與微幅傾斜
+        let bumpX = 0;
+        let tilt = 0;
+        if (h.bumpTimer > 0) {
+          const p = 1 - h.bumpTimer / CONFIG.BUMP_DURATION;
+          bumpX = Math.sin(p * Math.PI * 3) * CONFIG.BUMP_OFFSET * (1 - p) * h.bumpDir;
+          tilt = Math.sin(p * Math.PI * 3) * 0.14 * (1 - p) * h.bumpDir;
+        } else if (h.moveProgress < 1) {
+          const moveDir = h.targetX > h.fromX ? 1 : -1;
+          tilt = Math.sin(h.moveProgress * Math.PI) * 0.16 * moveDir;
+        }
+
+        // 跑步輕微律動
+        const runSin = Math.sin(h.runPhase);
+        const bobY = Math.abs(runSin) * -2.5;
+        const pawSwing = runSin * 6.5;
+
+        const bodyColor = isHappy
+          ? CONFIG.COLORS.HAMSTER_HAPPY_BODY
+          : CONFIG.COLORS.HAMSTER_BODY;
+
+        ctx.save();
+        ctx.translate(h.x + bumpX, HAMSTER_Y + bobY);
+        ctx.rotate(tilt);
+
+        // 地面扁平投影（純色無模糊）
+        ctx.fillStyle = CONFIG.COLORS.SAND_DOT;
+        ctx.beginPath();
+        ctx.ellipse(0, 24 - bobY * 0.5, 21, 7, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 四隻小腳（俯視跑步交替擺動）
+        ctx.fillStyle = CONFIG.COLORS.HAMSTER_BELLY;
+        // 左前腳
+        ctx.beginPath();
+        ctx.ellipse(-18, -8 + pawSwing, 6.2, 4.6, -0.35, 0, Math.PI * 2);
+        ctx.fill();
+        // 右前腳
+        ctx.beginPath();
+        ctx.ellipse(18, -8 - pawSwing, 6.2, 4.6, 0.35, 0, Math.PI * 2);
+        ctx.fill();
+        // 左後腳
+        ctx.beginPath();
+        ctx.ellipse(-16, 16 - pawSwing, 6.8, 5, 0.25, 0, Math.PI * 2);
+        ctx.fill();
+        // 右後腳
+        ctx.beginPath();
+        ctx.ellipse(16, 16 + pawSwing, 6.8, 5, -0.25, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 圓潤橢圓身體（不顯示尾巴）
+        ctx.fillStyle = bodyColor;
+        ctx.beginPath();
+        ctx.ellipse(0, 2, 21.5, 26.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 頭部兩側可愛小圓耳（外耳同身色自然融合輪廓，耳內淺色清晰可見）
+        const earSides = [-1, 1];
+        for (let i = 0; i < earSides.length; i++) {
+          const s = earSides[i];
+          ctx.fillStyle = bodyColor;
+          ctx.beginPath();
+          ctx.arc(s * 18.5, -15.5, 7.0, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = CONFIG.COLORS.HAMSTER_BELLY;
+          ctx.beginPath();
+          ctx.arc(s * 19.2, -15.5, 3.7, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // 淺色肚子色塊（俯視略帶斜角，呈現圓呼呼質感）
+        ctx.fillStyle = CONFIG.COLORS.HAMSTER_BELLY;
+        ctx.beginPath();
+        ctx.ellipse(0, 9.5, 13.5, 14, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 眼睛（一般狀態：黑色小圓點；開心狀態：彎月形笑眼 + 臉頰腮紅）
+        if (isHappy) {
+          // 粉紅腮紅
+          ctx.fillStyle = CONFIG.COLORS.HAMSTER_BLUSH;
+          ctx.beginPath();
+          ctx.ellipse(-12.2, -10.5, 4.4, 2.8, 0, 0, Math.PI * 2);
+          ctx.ellipse(12.2, -10.5, 4.4, 2.8, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          // 彎月形笑眼
+          ctx.strokeStyle = CONFIG.COLORS.HAMSTER_EYE;
+          ctx.lineWidth = 2.6;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.arc(-7.2, -14.8, 3.7, Math.PI * 1.12, Math.PI * 1.88);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(7.2, -14.8, 3.7, Math.PI * 1.12, Math.PI * 1.88);
+          ctx.stroke();
+        } else {
+          // 黑色小圓點眼睛
+          ctx.fillStyle = CONFIG.COLORS.HAMSTER_EYE;
+          ctx.beginPath();
+          ctx.arc(-7.2, -15.5, 3.1, 0, Math.PI * 2);
+          ctx.arc(7.2, -15.5, 3.1, 0, Math.PI * 2);
+          ctx.fill();
+
+          // 小巧反光亮點
+          ctx.fillStyle = CONFIG.COLORS.UI_STROKE;
+          ctx.beginPath();
+          ctx.arc(-8.1, -16.5, 1.0, 0, Math.PI * 2);
+          ctx.arc(6.3, -16.5, 1.0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // 粉紅小鼻子（位於頭頂最前端）
+        ctx.fillStyle = CONFIG.COLORS.HAMSTER_NOSE;
+        ctx.beginPath();
+        ctx.ellipse(0, -22.5, 3.6, 2.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      function drawStar(x, y, radius, rotation, color, alpha) {
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.translate(x, y);
+        ctx.rotate(rotation);
+        ctx.fillStyle = color;
+
+        const inner = radius * 0.45;
+        ctx.beginPath();
+        for (let i = 0; i < 8; i++) {
+          const r = i % 2 === 0 ? radius : inner;
+          const a = (i * Math.PI) / 4;
+          const px = Math.cos(a) * r;
+          const py = Math.sin(a) * r;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawParticlesAndTexts() {
+        // 小星星粒子（數量上限 30）
+        for (let i = 0; i < state.particles.length; i++) {
+          const p = state.particles[i];
+          const progress = p.life / p.maxLife;
+          const alpha = Math.max(0, 1 - progress);
+          const scale = 1 - progress * 0.35;
+          drawStar(p.x, p.y, p.size * scale, p.rotation, p.color, alpha);
+        }
+
+        // 浮動「+10」文字
+        if (state.floatingTexts.length > 0) {
+          ctx.save();
+          ctx.font = '900 24px "PingFang TC", "Hiragino Sans", "Microsoft JhengHei", ui-rounded, system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.lineJoin = 'round';
+          ctx.lineWidth = 5;
+          ctx.strokeStyle = CONFIG.COLORS.UI_STROKE;
+          ctx.fillStyle = CONFIG.COLORS.UI_TEXT;
+
+          for (let i = 0; i < state.floatingTexts.length; i++) {
+            const ft = state.floatingTexts[i];
+            const progress = ft.life / ft.maxLife;
+            ctx.globalAlpha = Math.max(0, 1 - Math.pow(progress, 2));
+            ctx.strokeText(ft.text, ft.x, ft.y);
+            ctx.fillText(ft.text, ft.x, ft.y);
+          }
+          ctx.restore();
+        }
+      }
+
+      function render() {
+        ctx.save();
+        ctx.setTransform(viewport.dpr, 0, 0, viewport.dpr, 0, 0);
+
+        // 撞擊仙人掌時的短暫畫面震動
+        let shakeX = 0;
+        let shakeY = 0;
+        if (state.shakeTimer > 0) {
+          const intensity =
+            CONFIG.SHAKE_INTENSITY * (state.shakeTimer / CONFIG.SHAKE_DURATION);
+          shakeX = (Math.random() * 2 - 1) * intensity;
+          shakeY = (Math.random() * 2 - 1) * intensity;
+        }
+
+        // 套用邏輯座標等比縮放與置中偏移
+        ctx.translate(
+          viewport.offsetX + shakeX * viewport.scale,
+          viewport.offsetY + shakeY * viewport.scale
+        );
+        ctx.scale(viewport.scale, viewport.scale);
+
+        // 1. 沙地與車道
+        drawBackground();
+
+        // 2. 葵花子
+        for (let i = 0; i < state.seeds.length; i++) {
+          drawSunflowerSeed(state.seeds[i]);
+        }
+
+        // 3. 仙人掌
+        for (let i = 0; i < state.cacti.length; i++) {
+          drawCactus(state.cacti[i]);
+        }
+
+        // 4. 倉鼠
+        drawHamster();
+
+        // 5. 小星星粒子與「+10」浮動文字
+        drawParticlesAndTexts();
+
+        ctx.restore();
+      }
+
+      /* =========================================================
+         10. 主迴圈與啟動初始化
+         ========================================================= */
+      let lastFrameTime = 0;
+
+      function gameLoop(timestamp) {
+        if (lastFrameTime === 0) {
+          lastFrameTime = timestamp;
+        }
+        // 計算 deltaTime，限制單次上限為 50ms，避免切分頁回來瞬間位移
+        const rawDt = (timestamp - lastFrameTime) * 0.001;
+        lastFrameTime = timestamp;
+        const dt = Math.min(Math.max(rawDt, 0), CONFIG.MAX_DELTA_TIME);
+
+        updateGame(dt);
+        render();
+
+        window.requestAnimationFrame(gameLoop);
+      }
+
+      function init() {
+        state.bestScore = loadBestScore();
+        resizeCanvas();
+        syncScoreUI();
+        setOverlayVisibility();
+        window.requestAnimationFrame(gameLoop);
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
