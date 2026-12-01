@@ -799,22 +799,26 @@
       };
 
       const COLORS = {
-        // 低對比清新草原地面與車道（確保深飽和樹木障礙物一眼可辨）
-        GROUND_TOP: '#C6DFB8',
-        GROUND_MID: '#B6D4A6',
-        GROUND_BOTTOM: '#A4C793',
-        TRACK_TINT: 'rgba(244, 250, 232, 0.22)',
-        LANE_LINE: 'rgba(246, 252, 238, 0.72)',
-        GROUND_DETAIL: 'rgba(134, 168, 118, 0.34)',
-        GROUND_SHADOW_INNER: 'rgba(34, 62, 38, 0.34)',
-        GROUND_SHADOW_MID: 'rgba(34, 62, 38, 0.14)',
-        GROUND_SHADOW_OUTER: 'rgba(34, 62, 38, 0)',
+        // 清新草原兩側 + 柔和土色小徑三車道（低對比背景，凸顯角色、障礙物與得分物）
+        GROUND_TOP: '#A8CB94',
+        GROUND_MID: '#96BD82',
+        GROUND_BOTTOM: '#87AE74',
+        PATH_TOP: '#E2D2B4',
+        PATH_MID: '#D7C4A3',
+        PATH_BOTTOM: '#CBB692',
+        PATH_EDGE: 'rgba(130, 166, 112, 0.46)',
+        LANE_LINE: 'rgba(255, 250, 238, 0.72)',
+        GROUND_DETAIL: 'rgba(166, 144, 108, 0.34)',
+        GROUND_SHADOW_INNER: 'rgba(42, 34, 24, 0.38)',
+        GROUND_SHADOW_MID: 'rgba(42, 34, 24, 0.16)',
+        GROUND_SHADOW_OUTER: 'rgba(42, 34, 24, 0)',
 
-        // 草原兩側低對比裝飾（僅灌木叢、草叢、小野花、小石頭，不出現樹木）
-        MEADOW_BUSH_LIGHT: '#A4C994',
-        MEADOW_BUSH_MID: '#94BA84',
-        MEADOW_BUSH_DARK: '#86AC76',
-        MEADOW_GRASS: '#8DB37E',
+        // 草原小徑外側低對比裝飾（灌木叢、低對比小樹、草叢、小野花、小石頭）
+        MEADOW_BUSH_LIGHT: '#93B882',
+        MEADOW_BUSH_MID: '#85AB74',
+        MEADOW_BUSH_DARK: '#789E67',
+        MEADOW_DECO_TRUNK: '#9C8A70',
+        MEADOW_GRASS: '#80A670',
         MEADOW_FLOWER_PETALS: ['#EEF4DC', '#F4E8BD', '#F0D8DD'],
         MEADOW_FLOWER_CENTER: '#E6CF8A',
         MEADOW_PEBBLE_LIGHT: '#A9BC9F',
@@ -845,7 +849,7 @@
         PANDA_WHITE_SHADE: '#DADDE3',
         PANDA_BLACK: '#2B2B33',
         PANDA_BLACK_HIGHLIGHT: '#4A4A5A',
-        PANDA_BLACK_RIM: 'rgba(236, 248, 232, 0.72)',
+        PANDA_BLACK_RIM: 'rgba(255, 250, 238, 0.72)',
         PANDA_CHEEK_EAR: '#F6B5B0',
 
         // 小白熊色盤
@@ -867,9 +871,9 @@
         // 軟質 3D 柔光與邊緣光
         HIGHLIGHT_SOFT: 'rgba(255, 255, 255, 0.45)',
         HIGHLIGHT_FAINT: 'rgba(255, 255, 255, 0)',
-        RIM_LIGHT: 'rgba(255, 250, 236, 0.65)',
+        RIM_LIGHT: 'rgba(255, 250, 236, 0.68)',
         PLUSH_EDGE_NORMAL: 'rgba(255, 243, 224, 0.30)',
-        PLUSH_EDGE_WHITE: 'rgba(255, 255, 255, 0.34)',
+        PLUSH_EDGE_WHITE: 'rgba(255, 255, 255, 0.36)',
         PLUSH_EDGE_HAPPY: 'rgba(255, 233, 168, 0.40)',
 
         // 仙人掌（倉鼠障礙物）
@@ -889,16 +893,21 @@
         BAMBOO_DARK: '#3B7A45',
         BAMBOO_NODE_HIGHLIGHT: 'rgba(225, 252, 218, 0.5)',
 
-        // 樹木（小白熊障礙物：比草原背景更深更飽和，附清楚邊緣微光）
-        TREE_CANOPY_LIGHT: '#5FBF5A',
-        TREE_CANOPY_MID: '#3E9B45',
-        TREE_CANOPY_DARK: '#2B6F34',
-        TREE_TRUNK_LIGHT: '#A46F3B',
-        TREE_TRUNK: '#8A5A2B',
-        TREE_TRUNK_DARK: '#6A4220',
-        TREE_BERRY: '#E8504E',
-        TREE_BERRY_LIGHT: '#FF9896',
-        TREE_RIM_LIGHT: 'rgba(234, 255, 226, 0.82)',
+        // 壯漢（小白熊障礙物：經典藍色背心固定造型，加強邊緣微光與陰影對比）
+        STRONGMAN_HAIR: '#3A2A20',
+        STRONGMAN_HAIR_HIGHLIGHT: '#5E4739',
+        STRONGMAN_SKIN: '#E0A878',
+        STRONGMAN_SKIN_LIGHT: '#F5CCA3',
+        STRONGMAN_SKIN_SHADE: '#BC8152',
+        STRONGMAN_TANK: '#3B6FB6',
+        STRONGMAN_TANK_LIGHT: '#6193D8',
+        STRONGMAN_TANK_DARK: '#2F5A96',
+        STRONGMAN_SHORTS: '#444A5A',
+        STRONGMAN_SHORTS_DARK: '#2E3340',
+        STRONGMAN_SHOE: '#F5F0DC',
+        STRONGMAN_SHOE_SHADE: '#D6CEB4',
+        STRONGMAN_BLUSH: 'rgba(246, 152, 160, 0.45)',
+        STRONGMAN_RIM: 'rgba(255, 252, 240, 0.84)',
 
         // 葵花子（倉鼠得分物）
         SEED_DARK: '#2B2B2B',
@@ -912,31 +921,39 @@
         SHOOT_TIP: '#B5D98A',
         SHOOT_TIP_DARK: '#86B55D',
 
-        // 檸檬塔（小白熊得分物）
-        TART_CRUST: '#D9A15B',
-        TART_CRUST_LIGHT: '#ECC082',
-        TART_CRUST_DARK: '#B07A3A',
-        TART_FILL: '#FFE04A',
-        TART_FILL_HIGHLIGHT: '#FFF3A0',
-        TART_LEMON: '#FFD84A',
-        TART_MINT: '#5FBF5A',
-        TART_MINT_DARK: '#3A8B40',
+        // 小女孩（小白熊常態得分物：黃色圓點洋裝、肩長直髮、紅色蝴蝶結）
+        GIRL_SKIN: '#F5CBA7',
+        GIRL_SKIN_LIGHT: '#FFE3C9',
+        GIRL_SKIN_SHADE: '#D8A47B',
+        GIRL_HAIR: '#3A2A20',
+        GIRL_HAIR_LIGHT: '#60493B',
+        GIRL_BOW: '#E8504E',
+        GIRL_BOW_LIGHT: '#FF8A88',
+        GIRL_BOW_DARK: '#BC3230',
+        GIRL_DRESS: '#FFD84A',
+        GIRL_DRESS_LIGHT: '#FFEE94',
+        GIRL_DRESS_DARK: '#DFA918',
+        GIRL_DOT: '#FFFFFF',
+        GIRL_SHOE: '#8A4B2A',
+        GIRL_SHOE_DARK: '#633319',
+        GIRL_RIM: 'rgba(255, 253, 242, 0.88)',
 
-        // 金色得分物共用漸層與彩帶色盤（+30）
+        // 金色得分物共用漸層與彩帶色盤（+30：金色葵花子／金色竹筍／金色檸檬塔）
         GOLD_LIGHT: '#FFF0A0',
         GOLD_MAIN: '#FFC93C',
         GOLD_DARK: '#D99A12',
-        GOLD_STROKE: '#8F5A08',
+        GOLD_STROKE: '#8A5A00',
         CONFETTI_COLORS: ['#FF7B93', '#FFD84A', '#6BD4FF', '#79DB7A', '#C39BFF'],
 
         // 介面文字與各類粒子
         UI_TEXT: '#FFFFFF',
         UI_STROKE: '#34563B',
         STAR_GOLD: '#FFE9A8',
-        STAR_LEMON: '#FFE04A',
         STAR_ORANGE: '#FFB347',
         LEAF_LIGHT: '#B5D98A',
-        LEAF_DARK: '#6FB86B'
+        LEAF_DARK: '#6FB86B',
+        HEART_PINK: '#FF7B9C',
+        HEART_LIGHT: '#FFC4D4'
       };
 
       const CONFIG = {
@@ -986,9 +1003,9 @@
         COLLECTIBLE_BOX_HEIGHT: 24,
         COLLECTIBLE_POINTS: 10,
         GOLDEN_COLLECTIBLE_POINTS: 30,
-        GOLDEN_COLLECTIBLE_CHANCE: 0.16,
-        GOLDEN_MIN_TIME: 3.0, // 開局至少 3 秒後才可能出現金色得分物
-        GOLDEN_MIN_INTERVAL: 8.0, // 兩次金色得分物間隔至少 8 秒
+        GOLDEN_COLLECTIBLE_CHANCE: 0.12, // 每次生成得分物時 12% 機率改為金色得分物
+        GOLDEN_MIN_TIME: 10.0, // 遊戲開始後前 10 秒不出現金色得分物
+        GOLDEN_MIN_INTERVAL: 15.0, // 兩個金色得分物之間至少間隔 15 秒
         COLLECTIBLE_SPAWN_IN_ROW_CHANCE: 0.42,
         COLLECTIBLE_SPAWN_BETWEEN_CHANCE: 0.52,
         HAPPY_DURATION: 3.0, // 開心狀態持續 3 秒
@@ -1038,8 +1055,10 @@
             collectible: {
               type: 'seed',
               name: '葵花子',
+              goldenType: 'goldenSeed',
               goldenName: '金色葵花子',
-              spin: true
+              spin: true,
+              celebrateHop: false
             },
             particleType: 'star'
           },
@@ -1065,8 +1084,10 @@
             collectible: {
               type: 'shoot',
               name: '竹筍',
+              goldenType: 'goldenShoot',
               goldenName: '金色竹筍',
-              spin: false
+              spin: false,
+              celebrateHop: false
             },
             particleType: 'leaf'
           },
@@ -1085,17 +1106,19 @@
               pawStyle: 'polarBear'
             },
             obstacle: {
-              type: 'tree',
-              name: '樹木',
+              type: 'strongman',
+              name: '壯漢',
               variantCount: 3
             },
             collectible: {
-              type: 'lemonTart',
-              name: '檸檬塔',
+              type: 'girl',
+              name: '小女孩',
+              goldenType: 'goldenLemonTart',
               goldenName: '金色檸檬塔',
-              spin: false
+              spin: false,
+              celebrateHop: true
             },
-            particleType: 'lemonStar'
+            particleType: 'heart'
           }
         ]
       };
@@ -1220,6 +1243,7 @@
         obstacles: [],
         collectibles: [],
         collectFlashes: [], // 吃到得分物時的短暫閃光消失效果
+        girlCelebrateEffects: [], // 小女孩開心跳躍揮手並帶星光淡出動畫
         particles: [],
         floatingTexts: [],
         groundDetails: []
@@ -1240,20 +1264,23 @@
         collectFlash: null,
         characters: {}, // id -> { normal, happy, pawNormal, pawHappy, previewUrl }
         obstacles: {}, // type -> [variantCache, ...]
-        collectibles: {}, // type -> spriteCache（一般 +10）
-        goldenCollectibles: {}, // type -> spriteCache（金色 +30）
+        collectibles: {}, // type -> spriteCache（常態 +10）
+        goldenCollectibles: {}, // goldenType -> spriteCache（金色 +30）
+        collectibleAlt: {}, // 'girlWave' -> spriteCache
         meadowDeco: {
           bush: null,
+          smallTree: null,
           grass: null,
           flowers: [],
           pebble: null
         },
         particles: {
           starGold: null,
-          starLemon: null,
           starWhite: null,
           leafLight: null,
           leafDark: null,
+          heartPink: null,
+          heartLight: null,
           confetti0: null,
           confetti1: null,
           confetti2: null,
@@ -1287,24 +1314,36 @@
         g.closePath();
       }
 
-      // 3-1. 低對比清新草原背景漸層快取（僅初始化與 resize 重建）
+      // 3-1. 低對比草原兩側 + 土色小徑三車道背景快取（僅初始化與 resize 重建）
       function rebuildBackgroundCache() {
         const c = document.createElement('canvas');
         c.width = Math.max(1, canvas.width);
         c.height = Math.max(1, canvas.height);
         const g = c.getContext('2d', { alpha: false });
-        const grad = g.createLinearGradient(0, 0, 0, c.height);
-        grad.addColorStop(0, COLORS.GROUND_TOP);
-        grad.addColorStop(0.5, COLORS.GROUND_MID);
-        grad.addColorStop(1, COLORS.GROUND_BOTTOM);
-        g.fillStyle = grad;
+
+        // 外側清新低對比草原漸層
+        const grassGrad = g.createLinearGradient(0, 0, 0, c.height);
+        grassGrad.addColorStop(0, COLORS.GROUND_TOP);
+        grassGrad.addColorStop(0.5, COLORS.GROUND_MID);
+        grassGrad.addColorStop(1, COLORS.GROUND_BOTTOM);
+        g.fillStyle = grassGrad;
         g.fillRect(0, 0, c.width, c.height);
 
-        // 中央三車道淺柔和草地路徑微亮層（讓兩側草叢裝飾與跑道自然區隔）
+        // 中央三車道柔和土色小徑（左右邊緣柔順銜接草地）
         const trackLeft = (viewport.offsetX + CONFIG.TRACK_PADDING_X * viewport.scale) * viewport.dpr;
         const trackWidth = (CONFIG.LANE_WIDTH * CONFIG.LANE_COUNT * viewport.scale) * viewport.dpr;
-        g.fillStyle = COLORS.TRACK_TINT;
+        const pathGrad = g.createLinearGradient(0, 0, 0, c.height);
+        pathGrad.addColorStop(0, COLORS.PATH_TOP);
+        pathGrad.addColorStop(0.5, COLORS.PATH_MID);
+        pathGrad.addColorStop(1, COLORS.PATH_BOTTOM);
+        g.fillStyle = pathGrad;
         g.fillRect(trackLeft, 0, trackWidth, c.height);
+
+        // 小徑左右邊界柔色草緣
+        const edgeW = Math.max(2, 3 * viewport.scale * viewport.dpr);
+        g.fillStyle = COLORS.PATH_EDGE;
+        g.fillRect(trackLeft - edgeW * 0.5, 0, edgeW, c.height);
+        g.fillRect(trackLeft + trackWidth - edgeW * 0.5, 0, edgeW, c.height);
 
         sprites.bgCanvas = c;
       }
@@ -2285,130 +2324,230 @@
         return configs.map(buildBambooVariant);
       }
 
-      // 3-6C. 預渲染障礙物「樹木」（小白熊專屬：3 種款式 矮樹／標準樹／高樹，寬度嚴格 < 70% 車道）
-      function buildTreeVariant(spec) {
-        const off = createOffscreen(84, 84);
+      // 3-6C. 預渲染障礙物「壯漢（經典背心型）」（小白熊專屬：固定藍色背心配色，3 種尺寸 S／M／L，寬度嚴格 < 70% 車道）
+      function buildStrongmanVariant(spec) {
+        const off = createOffscreen(86, 82);
         const g = off.ctx;
-        const cx = 42;
-        const cy = 48;
+        const cx = 43;
+        const cy = 46;
+
+        const sx = spec.widthScale;
+        const sy = spec.heightScale;
+        const armBoost = spec.armBoost;
+        const tilt = spec.armTilt;
 
         g.save();
         g.translate(cx, cy);
+        g.scale(sx, sy);
 
-        // 1. 粗短棕色樹幹（#8A5A2B 受光面 + #6A4220 暗部，柔和立體）
-        const tw = spec.trunkW;
-        const th = spec.trunkH;
-        const trunkTopY = spec.trunkTopY;
-        const trunkGrad = g.createLinearGradient(-tw * 0.65, trunkTopY, tw * 0.65, trunkTopY + th);
-        trunkGrad.addColorStop(0, COLORS.TREE_TRUNK_LIGHT);
-        trunkGrad.addColorStop(0.42, COLORS.TREE_TRUNK);
-        trunkGrad.addColorStop(1, COLORS.TREE_TRUNK_DARK);
-        g.fillStyle = trunkGrad;
-
+        // 先繪製柔和外圈邊緣微光（rim light），確保壯漢在綠色草原與土色小徑上清晰立體
+        g.fillStyle = COLORS.STRONGMAN_RIM;
         g.beginPath();
-        g.moveTo(-tw * 0.44, trunkTopY);
-        g.lineTo(tw * 0.44, trunkTopY);
-        g.quadraticCurveTo(tw * 0.56, trunkTopY + th * 0.65, tw * 0.62, trunkTopY + th);
-        g.quadraticCurveTo(0, trunkTopY + th + 3.5, -tw * 0.62, trunkTopY + th);
-        g.quadraticCurveTo(-tw * 0.56, trunkTopY + th * 0.65, -tw * 0.44, trunkTopY);
+        g.ellipse(-18.5 * armBoost, -1.5, 11.4 * armBoost, 10.2, -0.22, 0, Math.PI * 2);
+        g.ellipse(18.5 * armBoost, -1.5, 11.4 * armBoost, 10.2, 0.22, 0, Math.PI * 2);
+        g.ellipse(0, -17.5, 11.8, 11.0, 0, 0, Math.PI * 2);
+        g.fill();
+
+        // 1. 穩重雙腿與白色運動鞋（#F5F0DC）
+        const legGrad = g.createLinearGradient(-12, 14, 12, 26);
+        legGrad.addColorStop(0, COLORS.STRONGMAN_SKIN_LIGHT);
+        legGrad.addColorStop(0.5, COLORS.STRONGMAN_SKIN);
+        legGrad.addColorStop(1, COLORS.STRONGMAN_SKIN_SHADE);
+        g.fillStyle = legGrad;
+        traceRoundedRect(g, -11.5, 15, 8.2, 10.5, 4);
+        g.fill();
+        traceRoundedRect(g, 3.3, 15, 8.2, 10.5, 4);
+        g.fill();
+
+        const shoeGrad = g.createLinearGradient(0, 22, 0, 29);
+        shoeGrad.addColorStop(0, COLORS.STRONGMAN_SHOE);
+        shoeGrad.addColorStop(1, COLORS.STRONGMAN_SHOE_SHADE);
+        g.fillStyle = shoeGrad;
+        g.beginPath();
+        g.ellipse(-7.5, 25.5, 5.8, 3.4, 0, 0, Math.PI * 2);
+        g.ellipse(7.5, 25.5, 5.8, 3.4, 0, 0, Math.PI * 2);
+        g.fill();
+        // 運動鞋受光亮點
+        g.fillStyle = 'rgba(255, 255, 255, 0.7)';
+        g.beginPath();
+        g.ellipse(-8.8, 24.5, 2.2, 1.0, -0.2, 0, Math.PI * 2);
+        g.ellipse(6.2, 24.5, 2.2, 1.0, -0.2, 0, Math.PI * 2);
+        g.fill();
+
+        // 2. 短褲（#444A5A 軟質立體漸層）
+        const shortGrad = g.createLinearGradient(-14, 9, 14, 19);
+        shortGrad.addColorStop(0, '#5A6175');
+        shortGrad.addColorStop(0.55, COLORS.STRONGMAN_SHORTS);
+        shortGrad.addColorStop(1, COLORS.STRONGMAN_SHORTS_DARK);
+        g.fillStyle = shortGrad;
+        traceRoundedRect(g, -13.2, 8.5, 26.4, 10.5, 4.5);
+        g.fill();
+
+        // 3. 圓潤寬肩與粗壯雙臂（膚色 #E0A878）
+        const shoulderGradL = g.createRadialGradient(-20 * armBoost, -4, 2, -18 * armBoost, -2, 13 * armBoost);
+        shoulderGradL.addColorStop(0, COLORS.STRONGMAN_SKIN_LIGHT);
+        shoulderGradL.addColorStop(0.5, COLORS.STRONGMAN_SKIN);
+        shoulderGradL.addColorStop(1, COLORS.STRONGMAN_SKIN_SHADE);
+        g.fillStyle = shoulderGradL;
+        g.beginPath();
+        g.ellipse(-18.5 * armBoost, -1.5, 10.2 * armBoost, 9.2, -0.24, 0, Math.PI * 2);
+        g.fill();
+
+        const shoulderGradR = g.createRadialGradient(15 * armBoost, -4, 2, 18.5 * armBoost, -1, 13 * armBoost);
+        shoulderGradR.addColorStop(0, COLORS.STRONGMAN_SKIN_LIGHT);
+        shoulderGradR.addColorStop(0.5, COLORS.STRONGMAN_SKIN);
+        shoulderGradR.addColorStop(1, COLORS.STRONGMAN_SKIN_SHADE);
+        g.fillStyle = shoulderGradR;
+        g.beginPath();
+        g.ellipse(18.5 * armBoost, -1.5, 10.2 * armBoost, 9.2, 0.24, 0, Math.PI * 2);
+        g.fill();
+
+        // 4. 經典藍色無袖背心（#3B6FB6，暗部 #2F5A96，上寬下窄倒梯形）
+        const torsoGrad = g.createLinearGradient(-19, -11, 19, 11);
+        torsoGrad.addColorStop(0, COLORS.STRONGMAN_TANK_LIGHT);
+        torsoGrad.addColorStop(0.5, COLORS.STRONGMAN_TANK);
+        torsoGrad.addColorStop(1, COLORS.STRONGMAN_TANK_DARK);
+        g.fillStyle = torsoGrad;
+        g.beginPath();
+        g.moveTo(-18.8 * armBoost, -10.5);
+        g.quadraticCurveTo(0, -13.5, 18.8 * armBoost, -10.5);
+        g.lineTo(13.8, 11);
+        g.quadraticCurveTo(0, 13, -13.8, 11);
         g.closePath();
         g.fill();
 
-        // 樹幹受光微光與細微樹皮弧線
-        g.strokeStyle = 'rgba(255, 240, 214, 0.34)';
-        g.lineWidth = 1.4;
+        // 無袖領口
+        g.fillStyle = COLORS.STRONGMAN_SKIN;
+        g.beginPath();
+        g.arc(0, -10.8, 7.0, 0, Math.PI);
+        g.fill();
+
+        // 背心柔和受光高光
+        g.fillStyle = 'rgba(255, 255, 255, 0.22)';
+        g.beginPath();
+        g.ellipse(-6.5, -5.5, 5.2, 3.0, -0.2, 0, Math.PI * 2);
+        g.fill();
+
+        // 5. 雙手交叉抱胸前臂（一上一下交疊）
+        const armGrad = g.createLinearGradient(-22, -2, 18, 8);
+        armGrad.addColorStop(0, COLORS.STRONGMAN_SKIN_LIGHT);
+        armGrad.addColorStop(0.52, COLORS.STRONGMAN_SKIN);
+        armGrad.addColorStop(1, COLORS.STRONGMAN_SKIN_SHADE);
+        g.fillStyle = armGrad;
+
+        // 下層前臂
+        g.save();
+        g.translate(1.2, 3.2);
+        g.rotate(-0.15 - tilt);
+        traceRoundedRect(g, -19.5 * armBoost, -4.7, 38 * armBoost, 9.4, 4.7);
+        g.fill();
+        g.restore();
+
+        // 上層前臂（壓在上方形成清楚交疊立體感）
+        g.save();
+        g.translate(-1.2, 1.8);
+        g.rotate(0.15 + tilt);
+        // 微暗交疊投射影
+        g.fillStyle = 'rgba(130, 82, 46, 0.24)';
+        traceRoundedRect(g, -19 * armBoost, -3.2, 38 * armBoost, 9.8, 4.8);
+        g.fill();
+        g.fillStyle = armGrad;
+        traceRoundedRect(g, -19.5 * armBoost, -4.8, 38 * armBoost, 9.6, 4.8);
+        g.fill();
+        // 前臂受光高光
+        g.fillStyle = 'rgba(255, 255, 255, 0.30)';
+        g.beginPath();
+        g.ellipse(-6, -1.8, 8.8, 2.1, 0, 0, Math.PI * 2);
+        g.fill();
+        g.restore();
+
+        // 6. 圓潤頭部（固定可愛得意臉部）
+        const headGrad = g.createRadialGradient(-3.4, -20, 2, 0, -17, 12.5);
+        headGrad.addColorStop(0, COLORS.STRONGMAN_SKIN_LIGHT);
+        headGrad.addColorStop(0.56, COLORS.STRONGMAN_SKIN);
+        headGrad.addColorStop(1, COLORS.STRONGMAN_SKIN_SHADE);
+        g.fillStyle = headGrad;
+        g.beginPath();
+        g.ellipse(0, -17.5, 10.4, 9.6, 0, 0, Math.PI * 2);
+        g.fill();
+
+        // 可愛小耳朵
+        g.fillStyle = COLORS.STRONGMAN_SKIN;
+        g.beginPath();
+        g.arc(-10.2, -17.2, 2.7, 0, Math.PI * 2);
+        g.arc(10.2, -17.2, 2.7, 0, Math.PI * 2);
+        g.fill();
+
+        // 固定深棕黑短髮（#3A2A20）
+        const hairGrad = g.createLinearGradient(-10, -28, 10, -20);
+        hairGrad.addColorStop(0, COLORS.STRONGMAN_HAIR_HIGHLIGHT);
+        hairGrad.addColorStop(0.55, COLORS.STRONGMAN_HAIR);
+        hairGrad.addColorStop(1, '#261A13');
+        g.fillStyle = hairGrad;
+        g.beginPath();
+        g.arc(0, -20.6, 10.5, Math.PI * 1.04, Math.PI * 1.96);
+        g.quadraticCurveTo(5.5, -24.5, 0, -23.6);
+        g.quadraticCurveTo(-5.5, -24.5, -10.4, -21.8);
+        g.closePath();
+        g.fill();
+
+        // 短髮上方小翹毛與受光點
+        g.beginPath();
+        g.ellipse(-1.5, -26.8, 5.2, 2.6, -0.15, 0, Math.PI * 2);
+        g.fill();
+        g.fillStyle = 'rgba(255, 255, 255, 0.24)';
+        g.beginPath();
+        g.ellipse(-3.5, -25.2, 3.2, 1.3, -0.25, 0, Math.PI * 2);
+        g.fill();
+
+        // 淡粉腮紅
+        g.fillStyle = COLORS.STRONGMAN_BLUSH;
+        g.beginPath();
+        g.ellipse(-6.2, -15.4, 2.4, 1.4, 0, 0, Math.PI * 2);
+        g.ellipse(6.2, -15.4, 2.4, 1.4, 0, 0, Math.PI * 2);
+        g.fill();
+
+        // 兩道粗眉微微下壓
+        g.strokeStyle = COLORS.STRONGMAN_HAIR;
+        g.lineWidth = 2.1;
         g.lineCap = 'round';
         g.beginPath();
-        g.moveTo(-tw * 0.3, trunkTopY + 3);
-        g.quadraticCurveTo(-tw * 0.36, trunkTopY + th * 0.55, -tw * 0.4, trunkTopY + th - 2);
+        g.moveTo(-6.8, -20.8);
+        g.lineTo(-2.5, -19.8);
+        g.moveTo(2.5, -19.8);
+        g.lineTo(6.8, -20.8);
         g.stroke();
 
-        // 2. 樹冠背光底影層（2~3 團蓬鬆圓形，較深較飽和以與草原背景明顯區分）
-        function drawPuff(px, py, r, isFront) {
-          const grad = g.createRadialGradient(
-            px - r * 0.34,
-            py - r * 0.34,
-            r * 0.12,
-            px + r * 0.14,
-            py + r * 0.18,
-            r * 1.15
-          );
-          if (isFront) {
-            grad.addColorStop(0, COLORS.TREE_CANOPY_LIGHT);
-            grad.addColorStop(0.54, COLORS.TREE_CANOPY_MID);
-            grad.addColorStop(1, COLORS.TREE_CANOPY_DARK);
-          } else {
-            grad.addColorStop(0, COLORS.TREE_CANOPY_MID);
-            grad.addColorStop(0.62, COLORS.TREE_CANOPY_DARK);
-            grad.addColorStop(1, '#1F5627');
-          }
-          g.fillStyle = grad;
-          g.beginPath();
-          g.arc(px, py, r, 0, Math.PI * 2);
-          g.fill();
+        // 黑色圓點眼睛 + 白色小亮點
+        g.fillStyle = '#231F20';
+        g.beginPath();
+        g.arc(-4.1, -17.8, 1.75, 0, Math.PI * 2);
+        g.arc(4.1, -17.8, 1.75, 0, Math.PI * 2);
+        g.fill();
 
-          // 柔和受光面高光
-          const hi = g.createRadialGradient(
-            px - r * 0.32,
-            py - r * 0.36,
-            0.5,
-            px - r * 0.28,
-            py - r * 0.32,
-            r * 0.58
-          );
-          hi.addColorStop(0, 'rgba(220, 255, 206, 0.36)');
-          hi.addColorStop(1, 'rgba(220, 255, 206, 0)');
-          g.fillStyle = hi;
-          g.beginPath();
-          g.arc(px - r * 0.25, py - r * 0.28, r * 0.54, 0, Math.PI * 2);
-          g.fill();
-        }
+        g.fillStyle = '#FFFFFF';
+        g.beginPath();
+        g.arc(-4.6, -18.4, 0.62, 0, Math.PI * 2);
+        g.arc(3.6, -18.4, 0.62, 0, Math.PI * 2);
+        g.fill();
 
-        // 先繪製外圈清楚的邊緣微光（rim light），確保樹冠輪廓從草原背景俐落跳出
-        g.fillStyle = COLORS.TREE_RIM_LIGHT;
-        for (let i = 0; i < spec.puffs.length; i++) {
-          const pf = spec.puffs[i];
-          g.beginPath();
-          g.arc(pf.x, pf.y, pf.r + 1.8, 0, Math.PI * 2);
-          g.fill();
-        }
+        // 露出白牙的得意笑容
+        g.fillStyle = '#FFFFFF';
+        g.beginPath();
+        g.arc(0, -14.5, 4.5, 0.08 * Math.PI, 0.92 * Math.PI);
+        g.closePath();
+        g.fill();
+        g.strokeStyle = 'rgba(130, 74, 44, 0.45)';
+        g.lineWidth = 0.85;
+        g.stroke();
 
-        // 繪製各團蓬鬆樹冠
-        for (let i = 0; i < spec.puffs.length; i++) {
-          const pf = spec.puffs[i];
-          drawPuff(pf.x, pf.y, pf.r, pf.front !== false);
-        }
-
-        // 樹冠上方受光邊緣柔亮描弧（強化 rim light）
-        g.strokeStyle = COLORS.TREE_RIM_LIGHT;
-        g.lineWidth = 1.6;
+        // 受光肩部與頭頂邊緣微光（rim light）
+        g.strokeStyle = COLORS.STRONGMAN_RIM;
+        g.lineWidth = 1.5;
         g.lineCap = 'round';
-        for (let i = 0; i < spec.puffs.length; i++) {
-          const pf = spec.puffs[i];
-          if (pf.rimArc) {
-            g.beginPath();
-            g.arc(pf.x, pf.y, pf.r - 0.6, pf.rimArc[0], pf.rimArc[1]);
-            g.stroke();
-          }
-        }
-
-        // 3. 隨機點綴 1~2 顆紅色小果子（#E8504E）
-        for (let i = 0; i < spec.berries.length; i++) {
-          const b = spec.berries[i];
-          const bGrad = g.createRadialGradient(b.x - 1, b.y - 1, 0.4, b.x, b.y, 3.6);
-          bGrad.addColorStop(0, COLORS.TREE_BERRY_LIGHT);
-          bGrad.addColorStop(0.45, COLORS.TREE_BERRY);
-          bGrad.addColorStop(1, '#B82E2D');
-          g.fillStyle = bGrad;
-          g.beginPath();
-          g.arc(b.x, b.y, 3.3, 0, Math.PI * 2);
-          g.fill();
-
-          g.fillStyle = 'rgba(255, 255, 255, 0.65)';
-          g.beginPath();
-          g.arc(b.x - 1.1, b.y - 1.1, 0.9, 0, Math.PI * 2);
-          g.fill();
-        }
+        g.beginPath();
+        g.arc(-18.5 * armBoost, -1.5, 9.6 * armBoost, Math.PI * 0.95, Math.PI * 1.52);
+        g.stroke();
 
         g.restore();
 
@@ -2423,56 +2562,17 @@
         };
       }
 
-      function buildAllTreeSprites() {
-        // 3 種變化款式：矮樹、標準樹、高樹（寬度約 58~68px，嚴格低於車道寬度 70% = 78.4px）
+      function buildAllStrongmanSprites() {
+        // 3 種變化款式（固定配色與臉部，僅變化體型與抱胸姿勢，寬度嚴格 < 70% 車道 = 78.4px）
         const specs = [
-          // 0: 矮樹（圓胖可愛、2 團蓬鬆大樹冠、1 顆紅果子）
-          {
-            trunkW: 15,
-            trunkH: 18,
-            trunkTopY: 4,
-            shadowW: 60,
-            shadowYOffset: 24,
-            puffs: [
-              { x: -11, y: -4, r: 17.5, front: false, rimArc: [Math.PI * 0.95, Math.PI * 1.5] },
-              { x: 11, y: -3.5, r: 17, front: true, rimArc: [Math.PI * 1.45, Math.PI * 1.95] },
-              { x: 0, y: -11.5, r: 18.5, front: true, rimArc: [Math.PI * 1.12, Math.PI * 1.82] }
-            ],
-            berries: [{ x: 8.5, y: -7.5 }]
-          },
-          // 1: 標準樹（經典 3 團圓形蓬鬆樹冠、2 顆紅果子）
-          {
-            trunkW: 14,
-            trunkH: 22,
-            trunkTopY: 1,
-            shadowW: 62,
-            shadowYOffset: 25,
-            puffs: [
-              { x: -12.5, y: -8, r: 16.8, front: false, rimArc: [Math.PI * 0.95, Math.PI * 1.45] },
-              { x: 12.5, y: -7.5, r: 16.4, front: true, rimArc: [Math.PI * 1.5, Math.PI * 1.98] },
-              { x: 0, y: -18, r: 19, front: true, rimArc: [Math.PI * 1.1, Math.PI * 1.85] }
-            ],
-            berries: [
-              { x: -9.5, y: -10.5 },
-              { x: 10.5, y: -5.5 }
-            ]
-          },
-          // 2: 高樹（修長挺拔 3 團層次樹冠、無果子或 1 顆果子變化）
-          {
-            trunkW: 13.5,
-            trunkH: 25,
-            trunkTopY: -1,
-            shadowW: 58,
-            shadowYOffset: 25,
-            puffs: [
-              { x: -11, y: -11, r: 15.8, front: false, rimArc: [Math.PI * 0.98, Math.PI * 1.48] },
-              { x: 11, y: -11, r: 15.6, front: true, rimArc: [Math.PI * 1.5, Math.PI * 1.98] },
-              { x: 0, y: -23.5, r: 17.5, front: true, rimArc: [Math.PI * 1.1, Math.PI * 1.86] }
-            ],
-            berries: [{ x: -5.5, y: -20.5 }]
-          }
+          // S：略矮壯，抱胸姿勢
+          { sizeKey: 'S', widthScale: 0.90, heightScale: 0.88, armBoost: 0.96, armTilt: -0.04, shadowW: 54, shadowYOffset: 24 },
+          // M：標準站姿，抱胸
+          { sizeKey: 'M', widthScale: 1.00, heightScale: 1.00, armBoost: 1.00, armTilt: 0.00, shadowW: 60, shadowYOffset: 26 },
+          // L：特大號，肩膀更寬、手臂更粗
+          { sizeKey: 'L', widthScale: 1.08, heightScale: 1.06, armBoost: 1.12, armTilt: 0.04, shadowW: 68, shadowYOffset: 27 }
         ];
-        return specs.map(buildTreeVariant);
+        return specs.map(buildStrongmanVariant);
       }
 
       // 3-7A. 預渲染得分物「葵花子」／「金色葵花子」（倉鼠專屬）
@@ -2660,8 +2760,207 @@
         return off;
       }
 
-      // 3-7C. 預渲染得分物「檸檬塔」／「金色檸檬塔」（小白熊專屬，視覺大小與葵花子相近）
-      function buildLemonTartSprite(isGolden) {
+      // 3-7C. 預渲染小白熊常態得分物「小女孩」（黃色圓點洋裝、肩長直髮、紅色蝴蝶結，外框與葵花子相近）
+      function buildGirlSprite(isWavePose) {
+        const off = createOffscreen(36, 40);
+        const g = off.ctx;
+        const cx = 18;
+        const cy = 20;
+
+        g.save();
+        g.translate(cx, cy);
+
+        // 柔亮邊緣微光底襯，讓黃色洋裝在土色小徑上更立體清晰
+        g.fillStyle = COLORS.GIRL_RIM;
+        g.beginPath();
+        g.arc(0, -6.2, 9.0, 0, Math.PI * 2);
+        g.ellipse(0, 6.2, 9.6, 8.2, 0, 0, Math.PI * 2);
+        g.fill();
+
+        // 1. 肩長直髮後層（深棕黑 #3A2A20，髮尾落於肩線並微向內收）
+        const backHairGrad = g.createLinearGradient(-9, -14, 9, 4);
+        backHairGrad.addColorStop(0, COLORS.GIRL_HAIR_LIGHT);
+        backHairGrad.addColorStop(0.55, COLORS.GIRL_HAIR);
+        backHairGrad.addColorStop(1, '#261A13');
+        g.fillStyle = backHairGrad;
+        g.beginPath();
+        g.moveTo(-8.4, -8.2);
+        g.quadraticCurveTo(-9.6, -1.2, -7.8, 3.2);
+        g.quadraticCurveTo(-5.8, 4.4, -4.6, 2.6);
+        g.lineTo(4.6, 2.6);
+        g.quadraticCurveTo(5.8, 4.4, 7.8, 3.2);
+        g.quadraticCurveTo(9.6, -1.2, 8.4, -8.2);
+        g.arc(0, -8.2, 8.4, 0, Math.PI, true);
+        g.closePath();
+        g.fill();
+
+        // 2. 高舉揮手的可愛雙臂（膚色 #F5CBA7）
+        g.strokeStyle = COLORS.GIRL_SKIN;
+        g.lineWidth = 3.1;
+        g.lineCap = 'round';
+        const armLift = isWavePose ? -11.8 : -9.4;
+        const armOut = isWavePose ? 11.4 : 10.2;
+        g.beginPath();
+        g.moveTo(-4.8, 2.2);
+        g.quadraticCurveTo(-9.6, -2.4, -armOut, armLift);
+        g.moveTo(4.8, 2.2);
+        g.quadraticCurveTo(9.6, -2.4, armOut, armLift);
+        g.stroke();
+
+        // 3. 棕色小鞋（#8A4B2A）
+        g.fillStyle = COLORS.GIRL_SHOE;
+        g.beginPath();
+        g.ellipse(-3.1, 13.6, 2.4, 1.7, 0, 0, Math.PI * 2);
+        g.ellipse(3.1, 13.6, 2.4, 1.7, 0, 0, Math.PI * 2);
+        g.fill();
+        g.fillStyle = 'rgba(255, 255, 255, 0.35)';
+        g.beginPath();
+        g.ellipse(-3.6, 13.0, 0.9, 0.5, 0, 0, Math.PI * 2);
+        g.ellipse(2.6, 13.0, 0.9, 0.5, 0, 0, Math.PI * 2);
+        g.fill();
+
+        // 4. 飽和亮黃色連身洋裝（#FFD84A）+ 可愛白色圓點
+        function traceDress() {
+          g.beginPath();
+          g.moveTo(-4.6, 0.4);
+          g.lineTo(4.6, 0.4);
+          g.lineTo(8.8, 11.6);
+          g.quadraticCurveTo(0, 14.2, -8.8, 11.6);
+          g.closePath();
+        }
+        const dressGrad = g.createLinearGradient(-8, 0, 8, 13);
+        dressGrad.addColorStop(0, COLORS.GIRL_DRESS_LIGHT);
+        dressGrad.addColorStop(0.52, COLORS.GIRL_DRESS);
+        dressGrad.addColorStop(1, COLORS.GIRL_DRESS_DARK);
+        g.fillStyle = dressGrad;
+        traceDress();
+        g.fill();
+
+        // 裁切洋裝內部加上白色圓點（#FFFFFF）
+        g.save();
+        traceDress();
+        g.clip();
+        g.fillStyle = COLORS.GIRL_DOT;
+        const dots = [
+          [-2.8, 3.8, 1.15],
+          [2.4, 3.4, 1.15],
+          [0, 6.8, 1.25],
+          [-4.8, 8.6, 1.2],
+          [4.8, 8.6, 1.2],
+          [-1.8, 10.8, 1.15],
+          [2.2, 10.6, 1.15]
+        ];
+        for (let i = 0; i < dots.length; i++) {
+          g.beginPath();
+          g.arc(dots[i][0], dots[i][1], dots[i][2], 0, Math.PI * 2);
+          g.fill();
+        }
+        g.restore();
+
+        // 洋裝柔和受光微光
+        g.strokeStyle = COLORS.GIRL_RIM;
+        g.lineWidth = 1.05;
+        traceDress();
+        g.stroke();
+
+        // 5. 圓臉（膚色 #F5CBA7）
+        const faceGrad = g.createRadialGradient(-2, -8, 1, 0, -5.8, 8.2);
+        faceGrad.addColorStop(0, COLORS.GIRL_SKIN_LIGHT);
+        faceGrad.addColorStop(0.62, COLORS.GIRL_SKIN);
+        faceGrad.addColorStop(1, COLORS.GIRL_SKIN_SHADE);
+        g.fillStyle = faceGrad;
+        g.beginPath();
+        g.arc(0, -6.2, 7.3, 0, Math.PI * 2);
+        g.fill();
+
+        // 6. 齊瀏海與肩長前側髮絲（深棕黑 #3A2A20，略向內收包覆臉頰）
+        const bangGrad = g.createLinearGradient(-7, -14, 7, -6);
+        bangGrad.addColorStop(0, COLORS.GIRL_HAIR_LIGHT);
+        bangGrad.addColorStop(1, COLORS.GIRL_HAIR);
+        g.fillStyle = bangGrad;
+        g.beginPath();
+        g.arc(0, -7.2, 7.7, Math.PI * 1.02, Math.PI * 1.98);
+        g.quadraticCurveTo(3.2, -8.4, 0, -9.2);
+        g.quadraticCurveTo(-3.2, -8.4, -7.6, -7.6);
+        g.closePath();
+        g.fill();
+
+        // 髮絲受光柔亮弧
+        g.strokeStyle = 'rgba(255, 248, 240, 0.34)';
+        g.lineWidth = 1.2;
+        g.lineCap = 'round';
+        g.beginPath();
+        g.arc(0, -7.2, 6.2, Math.PI * 1.15, Math.PI * 1.52);
+        g.stroke();
+
+        // 7. 頭側紅色蝴蝶結（#E8504E）
+        g.save();
+        g.translate(5.8, -12.0);
+        g.rotate(0.32);
+        const bowGrad = g.createRadialGradient(-1, -1, 0.5, 0, 0, 5.2);
+        bowGrad.addColorStop(0, COLORS.GIRL_BOW_LIGHT);
+        bowGrad.addColorStop(0.55, COLORS.GIRL_BOW);
+        bowGrad.addColorStop(1, COLORS.GIRL_BOW_DARK);
+        g.fillStyle = bowGrad;
+        g.beginPath();
+        g.ellipse(-2.6, 0, 2.8, 1.9, -0.2, 0, Math.PI * 2);
+        g.ellipse(2.6, 0, 2.8, 1.9, 0.2, 0, Math.PI * 2);
+        g.fill();
+        g.fillStyle = COLORS.GIRL_BOW_DARK;
+        g.beginPath();
+        g.arc(0, 0, 1.35, 0, Math.PI * 2);
+        g.fill();
+        g.restore();
+
+        // 8. 粉色腮紅 + 大眼睛帶白色小高光 + 親切微笑
+        g.fillStyle = COLORS.HAMSTER_BLUSH;
+        g.globalAlpha = 0.52;
+        g.beginPath();
+        g.ellipse(-4.5, -4.3, 1.9, 1.2, 0, 0, Math.PI * 2);
+        g.ellipse(4.5, -4.3, 1.9, 1.2, 0, 0, Math.PI * 2);
+        g.fill();
+        g.globalAlpha = 1;
+
+        if (isWavePose) {
+          // 開心跳躍揮手時的彎彎笑眼
+          g.strokeStyle = '#2A1E1B';
+          g.lineWidth = 1.45;
+          g.lineCap = 'round';
+          g.beginPath();
+          g.arc(-2.8, -5.8, 1.5, Math.PI * 1.12, Math.PI * 1.88);
+          g.stroke();
+          g.beginPath();
+          g.arc(2.8, -5.8, 1.5, Math.PI * 1.12, Math.PI * 1.88);
+          g.stroke();
+        } else {
+          // 圓圓大眼睛帶白色小高光
+          g.fillStyle = '#2A1E1B';
+          g.beginPath();
+          g.arc(-2.8, -5.9, 1.65, 0, Math.PI * 2);
+          g.arc(2.8, -5.9, 1.65, 0, Math.PI * 2);
+          g.fill();
+
+          g.fillStyle = '#FFFFFF';
+          g.beginPath();
+          g.arc(-3.3, -6.5, 0.65, 0, Math.PI * 2);
+          g.arc(2.3, -6.5, 0.65, 0, Math.PI * 2);
+          g.fill();
+        }
+
+        // 開心微笑
+        g.strokeStyle = '#C8556E';
+        g.lineWidth = 1.35;
+        g.lineCap = 'round';
+        g.beginPath();
+        g.arc(0, -3.6, 2.0, 0.12 * Math.PI, 0.88 * Math.PI);
+        g.stroke();
+
+        g.restore();
+        return off;
+      }
+
+      // 3-7D. 預渲染小白熊專屬金色得分物「金色檸檬塔」（外框不超過小女孩 115%，純金色漸層）
+      function buildGoldenLemonTartSprite() {
         const off = createOffscreen(34, 36);
         const g = off.ctx;
         const cx = 17;
@@ -2670,143 +2969,115 @@
         g.save();
         g.translate(cx, cy);
 
-        // 1. 塔皮底座側面（側上方視角，呈現立體厚度與受光漸層）
+        // 1. 塔皮底座側面（側上方視角，金色漸層 #FFF0A0 -> #FFC93C -> #D99A12）
         const sideGrad = g.createLinearGradient(-11, 0, 11, 10);
-        if (isGolden) {
-          sideGrad.addColorStop(0, COLORS.GOLD_LIGHT);
-          sideGrad.addColorStop(0.5, COLORS.GOLD_MAIN);
-          sideGrad.addColorStop(1, COLORS.GOLD_DARK);
-        } else {
-          sideGrad.addColorStop(0, COLORS.TART_CRUST_LIGHT);
-          sideGrad.addColorStop(0.52, COLORS.TART_CRUST);
-          sideGrad.addColorStop(1, COLORS.TART_CRUST_DARK);
-        }
+        sideGrad.addColorStop(0, COLORS.GOLD_LIGHT);
+        sideGrad.addColorStop(0.5, COLORS.GOLD_MAIN);
+        sideGrad.addColorStop(1, COLORS.GOLD_DARK);
         g.fillStyle = sideGrad;
         g.beginPath();
-        g.moveTo(-11.2, 0.8);
-        g.lineTo(-9.4, 7.2);
-        g.quadraticCurveTo(0, 12.2, 9.4, 7.2);
-        g.lineTo(11.2, 0.8);
+        g.moveTo(-11.0, 0.8);
+        g.lineTo(-9.2, 7.2);
+        g.quadraticCurveTo(0, 12.0, 9.2, 7.2);
+        g.lineTo(11.0, 0.8);
         g.closePath();
         g.fill();
 
         // 塔皮側邊波浪摺紋
-        g.strokeStyle = isGolden ? 'rgba(176, 116, 10, 0.35)' : 'rgba(130, 82, 32, 0.35)';
+        g.strokeStyle = 'rgba(154, 98, 6, 0.38)';
         g.lineWidth = 1.1;
         for (let i = -3; i <= 3; i++) {
           const sx = i * 2.8;
           g.beginPath();
           g.moveTo(sx, 3.0);
-          g.lineTo(sx * 0.88, 8.2);
+          g.lineTo(sx * 0.88, 8.0);
           g.stroke();
         }
 
-        // 2. 波浪邊塔皮上緣（12 瓣可愛波浪圓邊）
-        const rimGrad = g.createRadialGradient(-3.5, -2.8, 1.5, 0, 0.5, 12.5);
-        if (isGolden) {
-          rimGrad.addColorStop(0, COLORS.GOLD_LIGHT);
-          rimGrad.addColorStop(0.65, COLORS.GOLD_MAIN);
-          rimGrad.addColorStop(1, COLORS.GOLD_DARK);
-        } else {
-          rimGrad.addColorStop(0, COLORS.TART_CRUST_LIGHT);
-          rimGrad.addColorStop(0.62, COLORS.TART_CRUST);
-          rimGrad.addColorStop(1, COLORS.TART_CRUST_DARK);
-        }
+        // 2. 波浪邊塔皮上緣
+        const rimGrad = g.createRadialGradient(-3.5, -2.8, 1.5, 0, 0.5, 12.2);
+        rimGrad.addColorStop(0, COLORS.GOLD_LIGHT);
+        rimGrad.addColorStop(0.65, COLORS.GOLD_MAIN);
+        rimGrad.addColorStop(1, COLORS.GOLD_DARK);
         g.fillStyle = rimGrad;
         const lobes = 12;
         for (let i = 0; i < lobes; i++) {
           const a = (Math.PI * 2 * i) / lobes;
-          const lx = Math.cos(a) * 9.5;
-          const ly = Math.sin(a) * 6.2 - 0.5;
+          const lx = Math.cos(a) * 9.4;
+          const ly = Math.sin(a) * 6.1 - 0.5;
           g.beginPath();
-          g.arc(lx, ly, 2.55, 0, Math.PI * 2);
+          g.arc(lx, ly, 2.5, 0, Math.PI * 2);
           g.fill();
         }
         g.beginPath();
-        g.ellipse(0, -0.5, 10.6, 7.1, 0, 0, Math.PI * 2);
+        g.ellipse(0, -0.5, 10.4, 7.0, 0, 0, Math.PI * 2);
         g.fill();
 
-        // 3. 明亮檸檬黃內餡（#FFE04A，金色版使用金色漸層）
-        const fillGrad = g.createRadialGradient(-2.8, -2.4, 0.8, 0, -0.5, 9.8);
-        if (isGolden) {
-          fillGrad.addColorStop(0, '#FFF8C8');
-          fillGrad.addColorStop(0.55, COLORS.GOLD_LIGHT);
-          fillGrad.addColorStop(1, COLORS.GOLD_MAIN);
-        } else {
-          fillGrad.addColorStop(0, COLORS.TART_FILL_HIGHLIGHT);
-          fillGrad.addColorStop(0.55, COLORS.TART_FILL);
-          fillGrad.addColorStop(1, '#EFC226');
-        }
+        // 3. 金色檸檬內餡 + 表面白色高光
+        const fillGrad = g.createRadialGradient(-2.8, -2.4, 0.8, 0, -0.5, 9.6);
+        fillGrad.addColorStop(0, '#FFF9CC');
+        fillGrad.addColorStop(0.52, COLORS.GOLD_LIGHT);
+        fillGrad.addColorStop(1, COLORS.GOLD_MAIN);
         g.fillStyle = fillGrad;
         g.beginPath();
-        g.ellipse(0, -0.8, 8.6, 5.4, 0, 0, Math.PI * 2);
+        g.ellipse(0, -0.8, 8.5, 5.3, 0, 0, Math.PI * 2);
         g.fill();
 
-        // 內餡表面一道柔和白色高光
-        g.strokeStyle = 'rgba(255, 255, 255, 0.78)';
+        g.strokeStyle = 'rgba(255, 255, 255, 0.86)';
         g.lineWidth = 1.6;
         g.lineCap = 'round';
         g.beginPath();
-        g.arc(0, -0.8, 6.2, Math.PI * 1.08, Math.PI * 1.48);
+        g.arc(0, -0.8, 6.0, Math.PI * 1.08, Math.PI * 1.48);
         g.stroke();
 
-        // 4. 頂部小片檸檬切片（#FFD84A）+ 小綠薄荷葉（#5FBF5A）
-        // 小綠薄荷葉（偏右上）
+        // 4. 頂部一小片金色小薄荷葉與小檸檬切片
         g.save();
-        g.translate(3.6, -4.6);
+        g.translate(3.5, -4.5);
         g.rotate(-0.45);
         const leafGrad = g.createLinearGradient(-4, -2, 4, 2);
-        if (isGolden) {
-          leafGrad.addColorStop(0, COLORS.GOLD_LIGHT);
-          leafGrad.addColorStop(1, COLORS.GOLD_DARK);
-        } else {
-          leafGrad.addColorStop(0, COLORS.TART_MINT);
-          leafGrad.addColorStop(1, COLORS.TART_MINT_DARK);
-        }
+        leafGrad.addColorStop(0, COLORS.GOLD_LIGHT);
+        leafGrad.addColorStop(1, COLORS.GOLD_DARK);
         g.fillStyle = leafGrad;
         g.beginPath();
-        g.moveTo(-4.2, 0);
-        g.quadraticCurveTo(0, -3.2, 4.2, 0);
-        g.quadraticCurveTo(0, 3.2, -4.2, 0);
+        g.moveTo(-4.0, 0);
+        g.quadraticCurveTo(0, -3.0, 4.0, 0);
+        g.quadraticCurveTo(0, 3.0, -4.0, 0);
         g.closePath();
         g.fill();
         g.restore();
 
-        // 半月形小檸檬切片（斜插在中央偏左）
         g.save();
         g.translate(-1.2, -3.2);
         g.rotate(-0.28);
-        // 外皮
-        g.fillStyle = isGolden ? COLORS.GOLD_MAIN : COLORS.TART_LEMON;
+        g.fillStyle = COLORS.GOLD_MAIN;
         g.beginPath();
-        g.arc(0, 0, 4.4, Math.PI, 0);
+        g.arc(0, 0, 4.3, Math.PI, 0);
         g.closePath();
         g.fill();
-        // 內層白色果皮邊 + 果肉
-        g.fillStyle = isGolden ? COLORS.GOLD_LIGHT : COLORS.TART_FILL_HIGHLIGHT;
+        g.fillStyle = COLORS.GOLD_LIGHT;
         g.beginPath();
-        g.arc(0, -0.2, 3.5, Math.PI, 0);
+        g.arc(0, -0.2, 3.3, Math.PI, 0);
         g.closePath();
         g.fill();
-        g.fillStyle = isGolden ? COLORS.GOLD_MAIN : COLORS.TART_FILL;
+        g.fillStyle = COLORS.GOLD_MAIN;
         g.beginPath();
-        g.arc(0, -0.2, 2.7, Math.PI, 0);
+        g.arc(0, -0.2, 2.4, Math.PI, 0);
         g.closePath();
         g.fill();
         g.restore();
 
-        // 外緣柔和邊緣微光
-        g.strokeStyle = isGolden ? 'rgba(255, 250, 210, 0.85)' : 'rgba(255, 252, 236, 0.52)';
-        g.lineWidth = isGolden ? 1.3 : 1.0;
+        // 外緣金色邊緣微光
+        g.strokeStyle = 'rgba(255, 252, 220, 0.88)';
+        g.lineWidth = 1.3;
         g.beginPath();
-        g.ellipse(0, -0.5, 10.8, 7.2, 0, Math.PI * 1.02, Math.PI * 1.98);
+        g.ellipse(0, -0.5, 10.6, 7.1, 0, Math.PI * 1.02, Math.PI * 1.98);
         g.stroke();
 
         g.restore();
         return off;
       }
 
-      // 3-8. 預渲染各角色專屬粒子、金色閃光、彩帶與低對比草原裝飾快取（皆無 shadowBlur）
+      // 3-8. 預渲染各角色專屬粒子、金色閃光、彩帶與低對比草原外側裝飾快取（皆無 shadowBlur）
       function buildStarSprite(mainColor) {
         const off = createOffscreen(24, 24);
         const g = off.ctx;
@@ -2869,6 +3140,42 @@
         return off;
       }
 
+      function buildHeartParticleSprite(mainColor, lightColor) {
+        const off = createOffscreen(24, 24);
+        const g = off.ctx;
+        g.save();
+        g.translate(12, 12);
+
+        const glow = g.createRadialGradient(0, 0, 1, 0, 0, 11);
+        glow.addColorStop(0, 'rgba(255, 196, 212, 0.5)');
+        glow.addColorStop(1, 'rgba(255, 196, 212, 0)');
+        g.fillStyle = glow;
+        g.beginPath();
+        g.arc(0, 0, 11, 0, Math.PI * 2);
+        g.fill();
+
+        const grad = g.createRadialGradient(-2.2, -2.2, 1, 0, 1, 9);
+        grad.addColorStop(0, lightColor);
+        grad.addColorStop(0.55, mainColor);
+        grad.addColorStop(1, '#D45878');
+        g.fillStyle = grad;
+        g.beginPath();
+        g.moveTo(0, 7.2);
+        g.bezierCurveTo(-9.5, 1.5, -9.2, -6.8, -3.8, -6.8);
+        g.bezierCurveTo(-1.2, -6.8, 0, -4.6, 0, -3.5);
+        g.bezierCurveTo(0, -4.6, 1.2, -6.8, 3.8, -6.8);
+        g.bezierCurveTo(9.2, -6.8, 9.5, 1.5, 0, 7.2);
+        g.closePath();
+        g.fill();
+
+        g.fillStyle = 'rgba(255, 255, 255, 0.55)';
+        g.beginPath();
+        g.ellipse(-3.2, -3.2, 1.8, 1.1, -0.45, 0, Math.PI * 2);
+        g.fill();
+        g.restore();
+        return off;
+      }
+
       function buildConfettiSprite(color) {
         const off = createOffscreen(18, 12);
         const g = off.ctx;
@@ -2917,9 +3224,9 @@
         return off;
       }
 
-      // 草原兩側低對比裝飾快取（灌木叢、草叢、小野花、小石頭 — 絕不繪製樹木）
+      // 草原小徑外側低對比裝飾快取（灌木叢、低對比小樹、草叢、小野花、小石頭，僅出現在小徑外側）
       function buildMeadowDecoSprites() {
-        // 1. 低矮低對比灌木叢
+        // 1. 低對比灌木叢
         const bush = createOffscreen(36, 22);
         const bg = bush.ctx;
         bg.save();
@@ -2936,7 +3243,27 @@
         bg.fill();
         bg.restore();
 
-        // 2. 低對比草叢
+        // 2. 低對比裝飾小樹（僅出現在小徑外側，色彩柔和不搶眼）
+        const smallTree = createOffscreen(34, 42);
+        const stg = smallTree.ctx;
+        stg.save();
+        stg.translate(17, 26);
+        stg.fillStyle = COLORS.MEADOW_DECO_TRUNK;
+        traceRoundedRect(stg, -2.5, 1, 5, 11, 2);
+        stg.fill();
+        const stGrad = stg.createRadialGradient(-3, -10, 2, 0, -7, 13);
+        stGrad.addColorStop(0, COLORS.MEADOW_BUSH_LIGHT);
+        stGrad.addColorStop(0.65, COLORS.MEADOW_BUSH_MID);
+        stGrad.addColorStop(1, COLORS.MEADOW_BUSH_DARK);
+        stg.fillStyle = stGrad;
+        stg.beginPath();
+        stg.arc(-5.5, -5.5, 7.2, 0, Math.PI * 2);
+        stg.arc(5.5, -5.5, 7.0, 0, Math.PI * 2);
+        stg.arc(0, -11.5, 8.4, 0, Math.PI * 2);
+        stg.fill();
+        stg.restore();
+
+        // 3. 低對比草叢
         const grass = createOffscreen(22, 18);
         const gg = grass.ctx;
         gg.save();
@@ -2954,7 +3281,7 @@
         gg.stroke();
         gg.restore();
 
-        // 3. 低對比小野花（3 款淡雅花色）
+        // 4. 低對比小野花（3 款淡雅花色）
         const flowers = COLORS.MEADOW_FLOWER_PETALS.map(function (petalColor) {
           const fl = createOffscreen(18, 18);
           const fg = fl.ctx;
@@ -2975,7 +3302,7 @@
           return fl;
         });
 
-        // 4. 低對比小石頭
+        // 5. 低對比小石頭
         const pebble = createOffscreen(20, 14);
         const pg = pebble.ctx;
         pg.save();
@@ -2989,7 +3316,7 @@
         pg.fill();
         pg.restore();
 
-        return { bush: bush, grass: grass, flowers: flowers, pebble: pebble };
+        return { bush: bush, smallTree: smallTree, grass: grass, flowers: flowers, pebble: pebble };
       }
 
       function buildCharacterSpriteByKind(kind, isHappy) {
@@ -3000,14 +3327,20 @@
 
       function buildObstacleSpritesByType(type) {
         if (type === 'bamboo') return buildAllBambooSprites();
-        if (type === 'tree') return buildAllTreeSprites();
+        if (type === 'strongman') return buildAllStrongmanSprites();
         return buildAllCactusSprites();
       }
 
-      function buildCollectibleSpriteByType(type, isGolden) {
-        if (type === 'shoot') return buildShootSprite(isGolden);
-        if (type === 'lemonTart') return buildLemonTartSprite(isGolden);
-        return buildSeedSprite(isGolden);
+      function buildCollectibleSpriteByType(type) {
+        if (type === 'shoot') return buildShootSprite(false);
+        if (type === 'girl') return buildGirlSprite(false);
+        return buildSeedSprite(false);
+      }
+
+      function buildGoldenCollectibleSpriteByType(goldenType) {
+        if (goldenType === 'goldenShoot') return buildShootSprite(true);
+        if (goldenType === 'goldenLemonTart') return buildGoldenLemonTartSprite();
+        return buildSeedSprite(true);
       }
 
       // 產生選擇卡片與結束獎台用的預覽圖（結合身體與小腳掌，使用預先渲染快取）
@@ -3019,12 +3352,10 @@
 
         g.save();
         g.translate(42, 44);
-        // 繪製四隻小腳
         g.drawImage(charCache.pawNormal.canvas, -17.5 - pw * 0.45, -7.5 - ph * 0.45, pw * 0.9, ph * 0.9);
         g.drawImage(charCache.pawNormal.canvas, 17.5 - pw * 0.45, -7.5 - ph * 0.45, pw * 0.9, ph * 0.9);
         g.drawImage(charCache.pawNormal.canvas, -16.5 - pw * 0.5, 16.5 - ph * 0.5, pw, ph);
         g.drawImage(charCache.pawNormal.canvas, 16.5 - pw * 0.5, 16.5 - ph * 0.5, pw, ph);
-        // 繪製本體
         g.drawImage(charCache.normal.canvas, -42, -44, 84, 88);
         g.restore();
 
@@ -3040,15 +3371,16 @@
 
         // 預先渲染所有粒子與彩帶快取
         sprites.particles.starGold = buildStarSprite(COLORS.STAR_GOLD);
-        sprites.particles.starLemon = buildStarSprite(COLORS.STAR_LEMON);
         sprites.particles.starWhite = buildStarSprite(COLORS.UI_TEXT);
         sprites.particles.leafLight = buildLeafParticleSprite(COLORS.LEAF_LIGHT, COLORS.LEAF_DARK);
         sprites.particles.leafDark = buildLeafParticleSprite(COLORS.BAMBOO_LIGHT, COLORS.BAMBOO_DARK);
+        sprites.particles.heartPink = buildHeartParticleSprite(COLORS.HEART_PINK, COLORS.HEART_LIGHT);
+        sprites.particles.heartLight = buildHeartParticleSprite('#FFB5C8', '#FFFFFF');
         for (let i = 0; i < COLORS.CONFETTI_COLORS.length; i++) {
           sprites.particles['confetti' + i] = buildConfettiSprite(COLORS.CONFETTI_COLORS[i]);
         }
 
-        // 依 CONFIG.CHARACTERS 預先渲染全部角色、障礙物與一般／金色得分物快取
+        // 依 CONFIG.CHARACTERS 預先渲染全部角色、障礙物與常態／金色得分物快取
         for (let i = 0; i < CONFIG.CHARACTERS.length; i++) {
           const ch = CONFIG.CHARACTERS[i];
           const charCache = {
@@ -3065,12 +3397,15 @@
             sprites.obstacles[ch.obstacle.type] = buildObstacleSpritesByType(ch.obstacle.type);
           }
           if (!sprites.collectibles[ch.collectible.type]) {
-            sprites.collectibles[ch.collectible.type] = buildCollectibleSpriteByType(ch.collectible.type, false);
+            sprites.collectibles[ch.collectible.type] = buildCollectibleSpriteByType(ch.collectible.type);
           }
-          if (!sprites.goldenCollectibles[ch.collectible.type]) {
-            sprites.goldenCollectibles[ch.collectible.type] = buildCollectibleSpriteByType(ch.collectible.type, true);
+          if (!sprites.goldenCollectibles[ch.collectible.goldenType]) {
+            sprites.goldenCollectibles[ch.collectible.goldenType] = buildGoldenCollectibleSpriteByType(ch.collectible.goldenType);
           }
         }
+
+        // 小女孩開心跳躍揮手專用快取
+        sprites.collectibleAlt.girlWave = buildGirlSprite(true);
       }
 
       /* =========================================================
@@ -3355,12 +3690,13 @@
       }
 
       function createRoadsideDeco(y, side) {
-        // 僅限低對比灌木叢、草叢、小野花、小石頭（絕不出現樹木）
+        // 小徑外側低對比草原裝飾（灌木叢、小樹、草叢、小野花、小石頭），絕不進入三條車道
         const roll = Math.random();
         let kind = 'grass';
-        if (roll < 0.28) kind = 'bush';
-        else if (roll < 0.56) kind = 'grass';
-        else if (roll < 0.80) kind = 'flower';
+        if (roll < 0.20) kind = 'smallTree';
+        else if (roll < 0.42) kind = 'bush';
+        else if (roll < 0.66) kind = 'grass';
+        else if (roll < 0.85) kind = 'flower';
         else kind = 'pebble';
 
         return {
@@ -3370,8 +3706,8 @@
           flowerIdx: Math.floor(Math.random() * COLORS.MEADOW_FLOWER_PETALS.length),
           x: pickRoadsideX(side),
           y: y,
-          scale: 0.78 + Math.random() * 0.32,
-          alpha: 0.52 + Math.random() * 0.16,
+          scale: kind === 'smallTree' ? 0.80 + Math.random() * 0.24 : 0.78 + Math.random() * 0.30,
+          alpha: kind === 'smallTree' ? 0.48 + Math.random() * 0.14 : 0.50 + Math.random() * 0.16,
           parallax: 0.92
         };
       }
@@ -3396,7 +3732,7 @@
         const bottom = viewport.visibleBottom + 40;
         const spanH = bottom - top;
 
-        // 跑道上極低調的小草點與小石粒
+        // 小徑上極低調的小石粒與細砂點
         const trackLeft = CONFIG.TRACK_PADDING_X + 8;
         const trackW = CONFIG.LANE_WIDTH * CONFIG.LANE_COUNT - 16;
         for (let i = 0; i < 26; i++) {
@@ -3406,7 +3742,7 @@
           ));
         }
 
-        // 草原左右兩側低對比裝飾（灌木叢、草叢、小野花、小石頭，無樹木）
+        // 草原左右外側低對比裝飾（灌木叢、小樹、草叢、小野花、小石頭）
         const sideCount = 16;
         for (let i = 0; i < sideCount; i++) {
           const side = i % 2 === 0 ? -1 : 1;
@@ -3750,6 +4086,7 @@
         state.obstacles.length = 0;
         state.collectibles.length = 0;
         state.collectFlashes.length = 0;
+        state.girlCelebrateEffects.length = 0;
         state.particles.length = 0;
         state.floatingTexts.length = 0;
       }
@@ -3838,8 +4175,8 @@
         const type = ch.obstacle.type;
         const variants = sprites.obstacles[type];
         const variantIdx = Math.floor(Math.random() * variants.length);
-        // 微幅視覺大小變化（不超過車道寬度 70%），碰撞盒則一律使用 CONFIG 統一值
-        const visualScale = 0.94 + Math.random() * 0.1;
+        // 壯漢已內建小／中／大三種明確尺寸款式（皆小於車道寬度 70%），其餘維持微幅變化；碰撞盒皆統一使用 CONFIG
+        const visualScale = type === 'strongman' ? 1.0 : 0.94 + Math.random() * 0.1;
 
         return {
           lane: lane,
@@ -3866,6 +4203,7 @@
           x: LANE_CENTERS[lane],
           y: y,
           type: ch.collectible.type,
+          goldenType: ch.collectible.goldenType,
           isGolden: isGolden,
           spin: ch.collectible.spin,
           bobPhase: Math.random() * Math.PI * 2,
@@ -3968,8 +4306,8 @@
             spriteKey = i % 3 === 0 ? 'starWhite' : 'starGold';
           } else if (particleType === 'leaf') {
             spriteKey = i % 2 === 0 ? 'leafLight' : 'leafDark';
-          } else if (particleType === 'lemonStar') {
-            spriteKey = i % 2 === 0 ? 'starLemon' : 'starWhite';
+          } else if (particleType === 'heart') {
+            spriteKey = i % 2 === 0 ? 'heartPink' : 'heartLight';
           }
 
           addParticle({
@@ -4031,6 +4369,18 @@
         });
       }
 
+      function spawnGirlCelebrateEffect(x, y) {
+        if (state.girlCelebrateEffects.length >= 3) {
+          state.girlCelebrateEffects.shift();
+        }
+        state.girlCelebrateEffects.push({
+          x: x,
+          y: y,
+          life: 0,
+          maxLife: 0.56
+        });
+      }
+
       function spawnFloatingText(x, y, text, isGolden) {
         state.floatingTexts.push({
           x: x,
@@ -4081,6 +4431,14 @@
           fl.life += dt;
           if (fl.life >= fl.maxLife) {
             state.collectFlashes.splice(i, 1);
+          }
+        }
+
+        for (let i = state.girlCelebrateEffects.length - 1; i >= 0; i--) {
+          const ge = state.girlCelebrateEffects[i];
+          ge.life += dt;
+          if (ge.life >= ge.maxLife) {
+            state.girlCelebrateEffects.splice(i, 1);
           }
         }
 
@@ -4276,10 +4634,16 @@
 
             p.happyTimer = CONFIG.HAPPY_DURATION;
             playCoinSound(col.isGolden);
-            spawnCollectFlash(col.x, col.y, col.isGolden);
-            spawnCollectParticles(px, py - 8, ch.particleType, col.isGolden);
             if (col.isGolden) {
+              spawnCollectFlash(col.x, col.y, true);
+              spawnCollectParticles(px, py - 8, ch.particleType, true);
               spawnRoadsideConfetti();
+            } else if (ch.collectible.celebrateHop) {
+              spawnGirlCelebrateEffect(col.x, col.y);
+              spawnCollectParticles(px, py - 8, 'heart', false);
+            } else {
+              spawnCollectFlash(col.x, col.y, false);
+              spawnCollectParticles(px, py - 8, ch.particleType, false);
             }
             spawnFloatingText(px, py - 36, '+' + pts, col.isGolden);
           }
@@ -4312,12 +4676,13 @@
       function drawGroundDetailsAndLanes() {
         const deco = sprites.meadowDeco;
 
-        // 跑道上低調草點／細石粒與兩側低對比灌木叢、草叢、小野花、小石頭（絕不畫樹木）
+        // 小徑上低調細石粒與兩側草原低對比灌木叢、小樹、草叢、小野花、小石頭
         for (let i = 0; i < state.groundDetails.length; i++) {
           const d = state.groundDetails[i];
           if (d.isRoadside) {
             let sp = deco.grass;
-            if (d.kind === 'bush') sp = deco.bush;
+            if (d.kind === 'smallTree') sp = deco.smallTree;
+            else if (d.kind === 'bush') sp = deco.bush;
             else if (d.kind === 'flower') sp = deco.flowers[d.flowerIdx % deco.flowers.length];
             else if (d.kind === 'pebble') sp = deco.pebble;
 
@@ -4394,7 +4759,7 @@
         );
 
         const sp = col.isGolden
-          ? sprites.goldenCollectibles[col.type]
+          ? sprites.goldenCollectibles[col.goldenType]
           : sprites.collectibles[col.type];
 
         ctx.save();
@@ -4402,7 +4767,7 @@
         if (col.spin) {
           ctx.rotate(state.totalTime * col.rotSpeed + col.rotPhase);
         } else {
-          // 竹筍與檸檬塔維持直立，帶輕微活潑搖擺
+          // 竹筍、小女孩與金色檸檬塔維持直立，帶輕微活潑搖擺
           ctx.rotate(Math.sin(state.totalTime * 4.5 + col.bobPhase) * 0.08);
         }
         ctx.drawImage(sp.canvas, -sp.w * 0.5, -sp.h * 0.5, sp.w, sp.h);
@@ -4456,6 +4821,46 @@
           ctx.globalAlpha = alpha;
           ctx.drawImage(flSp.canvas, fl.x - w * 0.5, fl.y - h * 0.5, w, h);
           ctx.restore();
+        }
+      }
+
+      // 小女孩被小白熊收集時：開心跳起揮手並伴隨柔和星光淡出
+      function drawGirlCelebrateEffects() {
+        const sp = sprites.collectibleAlt.girlWave;
+        const starGold = sprites.particles.starGold;
+        const starWhite = sprites.particles.starWhite;
+        if (!sp) return;
+
+        for (let i = 0; i < state.girlCelebrateEffects.length; i++) {
+          const ge = state.girlCelebrateEffects[i];
+          const t = ge.life / ge.maxLife;
+          const hopArc = Math.sin(Math.min(1, t * 1.15) * Math.PI);
+          const drawY = ge.y - hopArc * 26 - t * 14;
+          const waveTilt = Math.sin(t * Math.PI * 4.5) * 0.16;
+          const popScale = 1 + Math.sin(t * Math.PI) * 0.16;
+          const alpha = Math.max(0, 1 - Math.pow(t, 1.8));
+
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.translate(ge.x, drawY);
+          ctx.rotate(waveTilt);
+          ctx.scale(popScale, popScale);
+          ctx.drawImage(sp.canvas, -sp.w * 0.5, -sp.h * 0.5, sp.w, sp.h);
+          ctx.restore();
+
+          // 伴隨柔和星光淡出（使用既有離屏星星快取，零每幀漸層）
+          for (let s = 0; s < 4; s++) {
+            const ang = (Math.PI * 2 * s) / 4 + t * 1.8;
+            const dist = 10 + t * 24;
+            const sx = ge.x + Math.cos(ang) * dist;
+            const sy = drawY + Math.sin(ang) * dist * 0.82;
+            const starSize = (0.42 + (1 - t) * 0.34) * 22;
+            const starSp = s % 2 === 0 ? starGold : starWhite;
+            ctx.save();
+            ctx.globalAlpha = alpha * 0.92;
+            ctx.drawImage(starSp.canvas, sx - starSize * 0.5, sy - starSize * 0.5, starSize, starSize);
+            ctx.restore();
+          }
         }
       }
 
@@ -4542,7 +4947,7 @@
       }
 
       function drawParticlesAndTexts() {
-        // 粒子與彩帶繪製（星星／竹葉／彩帶離屏快取，上限 30 個）
+        // 粒子與彩帶繪製（星星／竹葉／愛心／彩帶離屏快取，上限 30 個）
         for (let i = 0; i < state.particles.length; i++) {
           const pt = state.particles[i];
           const progress = pt.life / pt.maxLife;
@@ -4591,7 +4996,7 @@
         ctx.save();
         ctx.setTransform(1, 0, 0, 1, 0, 0);
 
-        // 1. 繪製預先快取的低對比清新草原背景漸層（全畫面延伸填滿）
+        // 1. 繪製預先快取的綠地草原＋小徑背景漸層（全畫面延伸填滿）
         if (sprites.bgCanvas) {
           ctx.drawImage(sprites.bgCanvas, 0, 0);
         }
@@ -4630,9 +5035,12 @@
         // 5. 玩家角色
         drawPlayer();
 
-        // 6. 吃到得分物時的短暫閃光消失動畫
+        // 6. 吃到得分物時的短暫閃光／小女孩開心跳躍揮手淡出動畫
         if (state.collectFlashes.length > 0) {
           drawCollectFlashes();
+        }
+        if (state.girlCelebrateEffects.length > 0) {
+          drawGirlCelebrateEffects();
         }
 
         // 7. 粒子、彩帶與「+10／+30」浮動文字
