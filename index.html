@@ -9,12 +9,12 @@
   <title>倉鼠奔跑</title>
   <meta
     name="description"
-    content="手機專用的三車道俯視障礙閃避遊戲，觸控操作可愛倉鼠閃避仙人掌、吃葵花子拿高分。"
+    content="手機專用的三車道俯視障礙閃避遊戲，可選擇倉鼠、熊貓、小白熊三位可愛角色閃避障礙物、收集得分物拿高分。"
   />
   <meta property="og:title" content="倉鼠奔跑" />
   <meta
     property="og:description"
-    content="手機專用的三車道俯視障礙閃避遊戲，觸控操作可愛倉鼠閃避仙人掌、吃葵花子拿高分。"
+    content="手機專用的三車道俯視障礙閃避遊戲，可選擇倉鼠、熊貓、小白熊三位可愛角色閃避障礙物、收集得分物拿高分。"
   />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -34,9 +34,9 @@
       height: 100vh;
       height: 100dvh;
       overflow: hidden;
-      background-color: #F3E2B3;
+      background-color: #7567A8;
       font-family: "PingFang TC", "Hiragino Sans", "Microsoft JhengHei", "Noto Sans TC", "Rounded Mplus 1c", ui-rounded, system-ui, -apple-system, sans-serif;
-      color: #5A3E1B;
+      color: #FFFFFF;
       touch-action: none;
       overscroll-behavior: none;
       user-select: none;
@@ -63,95 +63,142 @@
     }
 
     /* =========================================================
-       粗圓體描邊文字共用樣式（純色描邊，無模糊陰影）
+       粗圓體深色描邊文字（黃昏柔和 3D 介面風格）
        ========================================================= */
     .cartoon-text {
-      color: #5A3E1B;
+      color: #FFFFFF;
       font-weight: 900;
-      -webkit-text-stroke: 4px #FFF6DC;
+      -webkit-text-stroke: 4px #4A3F7A;
       paint-order: stroke fill;
       text-shadow:
-        -2px -2px 0 #FFF6DC,
-         2px -2px 0 #FFF6DC,
-        -2px  2px 0 #FFF6DC,
-         2px  2px 0 #FFF6DC,
-         0px  2px 0 #FFF6DC,
-         0px -2px 0 #FFF6DC,
-         2px  0px 0 #FFF6DC,
-        -2px  0px 0 #FFF6DC;
+        -2px -2px 0 #4A3F7A,
+         2px -2px 0 #4A3F7A,
+        -2px  2px 0 #4A3F7A,
+         2px  2px 0 #4A3F7A,
+         0px  2px 0 #4A3F7A;
     }
 
     .cartoon-text-lg {
-      color: #5A3E1B;
+      color: #FFFFFF;
       font-weight: 900;
-      -webkit-text-stroke: 7px #FFF6DC;
+      -webkit-text-stroke: 6px #4A3F7A;
       paint-order: stroke fill;
       text-shadow:
-        -3px -3px 0 #FFF6DC,
-         3px -3px 0 #FFF6DC,
-        -3px  3px 0 #FFF6DC,
-         3px  3px 0 #FFF6DC,
-         0px  3px 0 #FFF6DC,
-         0px -3px 0 #FFF6DC,
-         3px  0px 0 #FFF6DC,
-        -3px  0px 0 #FFF6DC;
+        -3px -3px 0 #4A3F7A,
+         3px -3px 0 #4A3F7A,
+        -3px  3px 0 #4A3F7A,
+         3px  3px 0 #4A3F7A,
+         0px  3px 0 #4A3F7A;
     }
 
     /* =========================================================
-       頂部計分列（避開手機瀏海與狀態列）
+       頂部計分列與右上角控制按鈕（避開瀏海與安全區域）
        ========================================================= */
     #hud {
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
-      z-index: 10;
+      z-index: 15;
       pointer-events: none;
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      padding-top: calc(env(safe-area-inset-top, 0px) + 14px);
-      padding-left: calc(env(safe-area-inset-left, 0px) + 20px);
-      padding-right: calc(env(safe-area-inset-right, 0px) + 20px);
+      padding-top: calc(env(safe-area-inset-top, 0px) + 12px);
+      padding-left: calc(env(safe-area-inset-left, 0px) + 16px);
+      padding-right: calc(env(safe-area-inset-right, 0px) + 16px);
+      gap: 12px;
+    }
+
+    .hud-scores {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      min-width: 0;
     }
 
     .hud-block {
       display: flex;
       flex-direction: column;
-      line-height: 1.1;
-    }
-
-    .hud-block.right {
-      align-items: flex-end;
-      text-align: right;
+      line-height: 1.08;
+      white-space: nowrap;
     }
 
     .hud-label {
-      font-size: 14px;
+      font-size: 13px;
       letter-spacing: 0.04em;
     }
 
     .hud-value {
-      font-size: 32px;
+      font-size: 30px;
       font-variant-numeric: tabular-nums;
       margin-top: 2px;
     }
 
+    /* 右上角圓形「暫停」與「重來」按鈕群組（輕盈低浮突，至少 48x48px、間距 12px） */
+    #hud-controls {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+      touch-action: none;
+    }
+
+    #hud-controls.hidden {
+      display: none;
+    }
+
+    .hud-circle-btn {
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
+      min-height: 48px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.72);
+      background: linear-gradient(180deg, rgba(154, 140, 201, 0.88) 0%, rgba(103, 90, 158, 0.92) 100%);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: none;
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.38),
+        0 2px 6px rgba(42, 34, 78, 0.28);
+      transform: translateY(0) scale(1);
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+
+    .hud-circle-btn:active {
+      transform: translateY(1px) scale(0.96);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.25),
+        0 1px 3px rgba(42, 34, 78, 0.22);
+    }
+
+    .hud-circle-btn svg {
+      width: 22px;
+      height: 22px;
+      display: block;
+      pointer-events: none;
+    }
+
     /* =========================================================
-       全螢幕遮罩與各畫面狀態
+       全螢幕遮罩與各狀態選單
        ========================================================= */
     .overlay {
       position: absolute;
       inset: 0;
-      z-index: 20;
+      z-index: 25;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding-top: calc(env(safe-area-inset-top, 0px) + 56px);
-      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 52px);
-      padding-left: 24px;
-      padding-right: 24px;
+      padding-top: calc(env(safe-area-inset-top, 0px) + 32px);
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 36px);
+      padding-left: calc(env(safe-area-inset-left, 0px) + 14px);
+      padding-right: calc(env(safe-area-inset-right, 0px) + 14px);
       text-align: center;
       touch-action: none;
     }
@@ -161,16 +208,17 @@
     }
 
     #start-screen {
-      background-color: rgba(243, 226, 179, 0.72);
+      background-color: rgba(54, 45, 94, 0.44);
     }
 
     #gameover-screen,
-    #pause-screen {
-      background-color: rgba(90, 62, 27, 0.45);
+    #pause-screen,
+    #confirm-restart-screen {
+      background-color: rgba(42, 34, 76, 0.56);
     }
 
     #countdown-screen {
-      background-color: rgba(90, 62, 27, 0.28);
+      background-color: rgba(42, 34, 76, 0.3);
       justify-content: center;
       pointer-events: none;
     }
@@ -179,51 +227,207 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
+      gap: 10px;
       width: 100%;
-      max-width: 320px;
-      margin-top: 16px;
+      max-width: 340px;
+      margin-top: 6px;
     }
 
     .overlay-bottom {
       width: 100%;
-      max-width: 320px;
+      max-width: 340px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
-      margin-bottom: 12px;
+      gap: 12px;
+      margin-bottom: 6px;
     }
 
     .game-title {
-      font-size: 46px;
-      line-height: 1.15;
+      font-size: 40px;
+      line-height: 1.12;
       letter-spacing: 0.06em;
     }
 
     .subtitle-tip {
-      font-size: 17px;
-      line-height: 1.55;
-      max-width: 280px;
+      font-size: 14px;
+      line-height: 1.45;
+      max-width: 300px;
     }
 
     .best-banner {
-      font-size: 18px;
+      font-size: 16px;
       font-variant-numeric: tabular-nums;
-      margin-top: 4px;
     }
 
-    /* 結束畫面分數面板（扁平卡通圓角純色） */
-    .score-panel {
+    /* =========================================================
+       角色選擇區（三張並排卡片，寬 >= 96px，360px 螢幕完整顯示）
+       ========================================================= */
+    #char-selector {
       width: 100%;
-      max-width: 280px;
-      background-color: #FFF6DC;
-      border: 4px solid #5A3E1B;
+      max-width: 348px;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      gap: 10px;
+      margin: 4px 0 6px;
+      touch-action: none;
+    }
+
+    .char-card {
+      position: relative;
+      flex: 1 1 0;
+      min-width: 96px;
+      max-width: 112px;
+      padding: 10px 6px 9px;
+      border-radius: 20px;
+      border: 2px solid rgba(255, 255, 255, 0.42);
+      background: linear-gradient(180deg, rgba(255, 250, 242, 0.92) 0%, rgba(239, 232, 248, 0.9) 100%);
+      color: #4A3F7A;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      touch-action: none;
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.72),
+        0 2px 8px rgba(36, 28, 70, 0.22);
+      opacity: 0.76;
+      transform: scale(0.95);
+      transition: transform 0.14s ease, opacity 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .char-card.selected {
+      opacity: 1;
+      transform: scale(1.04);
+      border: 2.5px solid #FFE9A8;
+      background: linear-gradient(180deg, #FFFDF7 0%, #FFF4DB 100%);
+      box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.95),
+        0 0 0 2px rgba(255, 233, 168, 0.45),
+        0 4px 12px rgba(36, 28, 70, 0.3);
+      z-index: 2;
+    }
+
+    .char-check {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #74C482 0%, #4E9F5D 100%);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: scale(0.6);
+      transition: opacity 0.14s ease, transform 0.14s ease;
+      pointer-events: none;
+      box-shadow: 0 1px 3px rgba(36, 28, 70, 0.25);
+    }
+
+    .char-card.selected .char-check {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .char-check svg {
+      width: 12px;
+      height: 12px;
+      display: block;
+    }
+
+    .char-preview-wrap {
+      width: 58px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .char-preview-img {
+      width: 56px;
+      height: 58px;
+      object-fit: contain;
+      display: block;
+      animation: charIdleBounce 1.25s ease-in-out infinite;
+    }
+
+    .char-card:nth-child(2) .char-preview-img {
+      animation-delay: 0.22s;
+    }
+
+    .char-card:nth-child(3) .char-preview-img {
+      animation-delay: 0.44s;
+    }
+
+    @keyframes charIdleBounce {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-4px);
+      }
+    }
+
+    .char-name {
+      font-size: 15px;
+      font-weight: 900;
+      color: #4A3F7A;
+      line-height: 1.15;
+      pointer-events: none;
+    }
+
+    .char-pair-info {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      margin-top: 2px;
+      padding-top: 4px;
+      border-top: 1px solid rgba(154, 140, 201, 0.35);
+      pointer-events: none;
+    }
+
+    .char-pair-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #5D508E;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .char-mini-icon {
+      width: 18px;
+      height: 18px;
+      object-fit: contain;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    /* 柔和卡片（結束畫面與確認視窗，輕盈陰影不厚重） */
+    .soft-card {
+      width: 100%;
+      max-width: 296px;
+      background: linear-gradient(180deg, #FFFBF2 0%, #F5ECF9 100%);
+      border: 2px solid rgba(255, 255, 255, 0.88);
       border-radius: 24px;
       padding: 20px 24px;
       display: flex;
       flex-direction: column;
       gap: 14px;
+      box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.85),
+        0 4px 14px rgba(36, 28, 70, 0.24);
+      color: #4A3F7A;
     }
 
     .score-row {
@@ -231,7 +435,7 @@
       justify-content: space-between;
       align-items: baseline;
       font-weight: 900;
-      color: #5A3E1B;
+      color: #4A3F7A;
     }
 
     .score-row-label {
@@ -244,9 +448,16 @@
     }
 
     .score-divider {
-      height: 3px;
-      background-color: #E6CF94;
+      height: 2px;
+      background-color: #DCD3EC;
       border-radius: 2px;
+    }
+
+    .confirm-message {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.55;
+      color: #4A3F7A;
     }
 
     .gameover-title {
@@ -260,34 +471,41 @@
     }
 
     .countdown-number {
-      font-size: 96px;
+      font-size: 98px;
       line-height: 1;
       font-variant-numeric: tabular-nums;
     }
 
-    /* 大按鈕（置於下半部，單手拇指易點，至少 56x56px） */
+    /* 柔和圓潤大按鈕（輕微立體感不過度浮突，點擊範圍至少 56x56px） */
     .action-btn {
-      min-width: 220px;
-      min-height: 64px;
-      padding: 16px 36px;
-      border-radius: 22px;
-      border: 4px solid #5A3E1B;
-      background-color: #FFC93C;
-      color: #5A3E1B;
+      width: 100%;
+      max-width: 248px;
+      min-width: 56px;
+      min-height: 58px;
+      padding: 14px 28px;
+      border-radius: 24px;
+      border: 1.5px solid rgba(255, 255, 255, 0.72);
+      background: linear-gradient(180deg, #FFE07D 0%, #F4BA41 100%);
+      color: #4A3F7A;
       font-family: inherit;
-      font-size: 24px;
+      font-size: 21px;
       font-weight: 900;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       cursor: pointer;
       touch-action: none;
-      box-shadow: 0 6px 0 #5A3E1B;
-      transform: translateY(0);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.52),
+        0 2px 8px rgba(36, 28, 70, 0.24),
+        0 1.5px 0 rgba(74, 63, 122, 0.26);
+      transform: translateY(0) scale(1);
       transition: transform 0.08s ease, box-shadow 0.08s ease, opacity 0.15s ease;
     }
 
     .action-btn:active:not(:disabled) {
-      transform: translateY(4px);
-      box-shadow: 0 2px 0 #5A3E1B;
+      transform: translateY(1.5px) scale(0.985);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.35),
+        0 1px 4px rgba(36, 28, 70, 0.2);
     }
 
     .action-btn:disabled {
@@ -295,10 +513,61 @@
       cursor: default;
     }
 
-    .action-btn.resume-btn {
-      background-color: #6CBF7A;
-      color: #FFF6DC;
-      text-shadow: 0 2px 0 #3F8F4F;
+    .action-btn.btn-green {
+      background: linear-gradient(180deg, #74C482 0%, #4E9F5D 100%);
+      color: #FFFFFF;
+      text-shadow: 0 1px 1px rgba(32, 72, 38, 0.4);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.36),
+        0 2px 8px rgba(36, 28, 70, 0.24),
+        0 1.5px 0 rgba(47, 111, 60, 0.3);
+    }
+
+    .action-btn.btn-green:active:not(:disabled) {
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.24),
+        0 1px 4px rgba(36, 28, 70, 0.2);
+    }
+
+    .action-btn.btn-coral {
+      background: linear-gradient(180deg, #F896A7 0%, #E36D83 100%);
+      color: #FFFFFF;
+      text-shadow: 0 1px 1px rgba(130, 42, 60, 0.35);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.38),
+        0 2px 8px rgba(36, 28, 70, 0.24),
+        0 1.5px 0 rgba(130, 42, 60, 0.26);
+    }
+
+    .action-btn.btn-coral:active:not(:disabled) {
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.24),
+        0 1px 4px rgba(36, 28, 70, 0.2);
+    }
+
+    .action-btn.btn-lavender {
+      background: linear-gradient(180deg, #F5F2FB 0%, #E3DCF3 100%);
+      color: #4A3F7A;
+      text-shadow: none;
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.78),
+        0 2px 8px rgba(36, 28, 70, 0.2),
+        0 1.5px 0 rgba(74, 63, 122, 0.2);
+    }
+
+    .action-btn.btn-lavender:active:not(:disabled) {
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.5),
+        0 1px 4px rgba(36, 28, 70, 0.18);
+    }
+
+    .confirm-btn-group {
+      width: 100%;
+      max-width: 280px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
     }
   </style>
 </head>
@@ -306,51 +575,97 @@
   <div id="app">
     <canvas id="game-canvas" aria-label="倉鼠奔跑遊戲畫面"></canvas>
 
-    <!-- 遊戲中頂部計分列 -->
+    <!-- 頂部計分列 + 右上角圓形暫停／重來按鈕 -->
     <div id="hud">
-      <div class="hud-block">
-        <span class="hud-label cartoon-text">分數</span>
-        <span id="hud-score" class="hud-value cartoon-text">0</span>
+      <div class="hud-scores">
+        <div class="hud-block">
+          <span class="hud-label cartoon-text">分數</span>
+          <span id="hud-score" class="hud-value cartoon-text">0</span>
+        </div>
+        <div class="hud-block">
+          <span class="hud-label cartoon-text">最高分</span>
+          <span id="hud-best" class="hud-value cartoon-text">0</span>
+        </div>
       </div>
-      <div class="hud-block right">
-        <span class="hud-label cartoon-text">最高分</span>
-        <span id="hud-best" class="hud-value cartoon-text">0</span>
+
+      <div id="hud-controls" class="hidden">
+        <button
+          id="btn-hud-pause"
+          class="hud-circle-btn"
+          type="button"
+          aria-label="暫停"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <rect x="6" y="4.5" width="4.4" height="15" rx="2.2" />
+            <rect x="13.6" y="4.5" width="4.4" height="15" rx="2.2" />
+          </svg>
+        </button>
+        <button
+          id="btn-hud-restart"
+          class="hud-circle-btn"
+          type="button"
+          aria-label="重來"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4.5 11.5a7.5 7.5 0 1 1 2.2 5.4" />
+            <path d="M4.5 6.2v5.3h5.3" />
+          </svg>
+        </button>
       </div>
     </div>
 
-    <!-- 1. 開始畫面 -->
+    <!-- 1. 開始畫面（START：含三張並排角色選擇卡） -->
     <div id="start-screen" class="overlay">
       <div class="overlay-top">
         <h1 class="game-title cartoon-text-lg">倉鼠奔跑</h1>
-        <p class="subtitle-tip cartoon-text">點擊左右兩側，或左右滑動來閃避仙人掌</p>
+        <p id="start-subtitle" class="subtitle-tip cartoon-text">點擊左右兩側，或左右滑動來閃避仙人掌</p>
         <p id="start-best" class="best-banner cartoon-text">最高分：0</p>
       </div>
+
       <div class="overlay-bottom">
+        <div id="char-selector" role="radiogroup" aria-label="選擇角色"></div>
         <button id="btn-start" class="action-btn" type="button">開始遊戲</button>
       </div>
     </div>
 
-    <!-- 2. 暫停畫面（切背景返回後顯示） -->
+    <!-- 2. 暫停選單（PAUSED） -->
     <div id="pause-screen" class="overlay hidden">
       <div class="overlay-top">
         <h2 class="pause-title cartoon-text-lg">遊戲暫停</h2>
-        <p class="subtitle-tip cartoon-text">準備好再繼續奔跑吧！</p>
+        <p class="subtitle-tip cartoon-text">休息一下再繼續奔跑吧！</p>
       </div>
       <div class="overlay-bottom">
-        <button id="btn-resume" class="action-btn resume-btn" type="button">點擊繼續</button>
+        <button id="btn-pause-resume" class="action-btn btn-green" type="button">繼續</button>
+        <button id="btn-pause-restart" class="action-btn btn-lavender" type="button">重來</button>
       </div>
     </div>
 
-    <!-- 3. 恢復倒數畫面 -->
+    <!-- 3. 重來確認視窗（CONFIRM_RESTART） -->
+    <div id="confirm-restart-screen" class="overlay hidden">
+      <div class="overlay-top">
+        <h2 class="pause-title cartoon-text-lg">重新開始</h2>
+        <div class="soft-card">
+          <p class="confirm-message">確定要重來嗎？<br />目前分數將不會保留</p>
+        </div>
+      </div>
+      <div class="overlay-bottom">
+        <div class="confirm-btn-group">
+          <button id="btn-confirm-restart" class="action-btn btn-coral" type="button">確定重來</button>
+          <button id="btn-cancel-restart" class="action-btn btn-lavender" type="button">取消</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. 恢復倒數畫面（COUNTDOWN） -->
     <div id="countdown-screen" class="overlay hidden">
       <div id="countdown-value" class="countdown-number cartoon-text-lg">3</div>
     </div>
 
-    <!-- 4. 結束畫面 -->
+    <!-- 5. 遊戲結束畫面（GAME_OVER：含「再玩一次」與「換角色」） -->
     <div id="gameover-screen" class="overlay hidden">
       <div class="overlay-top">
         <h2 class="gameover-title cartoon-text-lg">Game Over</h2>
-        <div class="score-panel">
+        <div class="soft-card">
           <div class="score-row">
             <span class="score-row-label">本次分數</span>
             <span id="final-score" class="score-row-value">0</span>
@@ -364,6 +679,7 @@
       </div>
       <div class="overlay-bottom">
         <button id="btn-restart" class="action-btn" type="button" disabled>再玩一次</button>
+        <button id="btn-change-char" class="action-btn btn-lavender" type="button" disabled>換角色</button>
       </div>
     </div>
   </div>
@@ -373,24 +689,159 @@
       'use strict';
 
       /* =========================================================
-         1. CONFIG 常數（所有可調參數集中於此）
+         1. CONFIG 常數、色盤與角色資料（集中管理，方便擴充）
          ========================================================= */
+      const GAME_STATE = {
+        START: 'START',
+        PLAYING: 'PLAYING',
+        PAUSED: 'PAUSED',
+        COUNTDOWN: 'COUNTDOWN',
+        CONFIRM_RESTART: 'CONFIRM_RESTART',
+        GAME_OVER: 'GAME_OVER'
+      };
+
+      const COLORS = {
+        // 黃昏紫色調地面與車道
+        GROUND_TOP: '#8A7CBF',
+        GROUND_MID: '#7567A8',
+        GROUND_BOTTOM: '#5F5294',
+        LANE_LINE: '#9A8CC9',
+        GROUND_DETAIL: '#6A5C9C',
+        GROUND_SHADOW_INNER: 'rgba(38, 29, 74, 0.36)',
+        GROUND_SHADOW_MID: 'rgba(38, 29, 74, 0.16)',
+        GROUND_SHADOW_OUTER: 'rgba(38, 29, 74, 0)',
+
+        // 倉鼠色盤
+        HAMSTER_CREAM: '#FFF3E0',
+        HAMSTER_CREAM_MID: '#F5E2C8',
+        HAMSTER_CREAM_SHADE: '#D9BF9F',
+        HAMSTER_ORANGE: '#E8A96B',
+        HAMSTER_ORANGE_LIGHT: '#F5C48F',
+        HAMSTER_ORANGE_SHADE: '#C98448',
+        HAMSTER_BELLY: '#FBD9CF',
+        HAMSTER_EAR_RIM: '#F6B5B0',
+        HAMSTER_NOSE: '#F29CA3',
+        HAMSTER_NOSE_SHADE: '#D97B85',
+        HAMSTER_EYE: '#2B2B2B',
+        HAMSTER_EYE_SHINE: '#FFFFFF',
+        HAMSTER_HAPPY_CREAM: '#FFE9A8',
+        HAMSTER_HAPPY_CREAM_MID: '#F7D87E',
+        HAMSTER_HAPPY_CREAM_SHADE: '#D9B154',
+        HAMSTER_HAPPY_ORANGE: '#FFB347',
+        HAMSTER_HAPPY_ORANGE_LIGHT: '#FFD07A',
+        HAMSTER_HAPPY_ORANGE_SHADE: '#D68222',
+
+        // 熊貓色盤
+        PANDA_WHITE: '#FAFAFA',
+        PANDA_WHITE_SHADE: '#DADDE3',
+        PANDA_BLACK: '#2B2B33',
+        PANDA_BLACK_HIGHLIGHT: '#4A4A5A',
+        PANDA_BLACK_RIM: 'rgba(222, 218, 255, 0.72)',
+        PANDA_CHEEK_EAR: '#F6B5B0',
+
+        // 小白熊色盤
+        POLAR_WHITE: '#FFFFFF',
+        POLAR_WHITE_MID: '#F5FAFE',
+        POLAR_WHITE_SHADE: '#CFE3F2',
+        POLAR_NOSE: '#1F1F26',
+        POLAR_EAR_INNER: '#F6B5B0',
+
+        // 熊貓／小白熊開心狀態暖白毛色與共通開心光暈／腮紅
+        HAPPY_WARM_WHITE: '#FFF1C9',
+        HAPPY_WARM_WHITE_MID: '#F9E4AC',
+        HAPPY_WARM_WHITE_SHADE: '#DEC488',
+        HAMSTER_BLUSH: '#FF8FA3',
+        HAMSTER_HAPPY_GLOW_INNER: 'rgba(255, 233, 168, 0.62)',
+        HAMSTER_HAPPY_GLOW_MID: 'rgba(255, 179, 71, 0.28)',
+        HAMSTER_HAPPY_GLOW_OUTER: 'rgba(255, 179, 71, 0)',
+
+        // 軟質 3D 柔光與邊緣光
+        HIGHLIGHT_SOFT: 'rgba(255, 255, 255, 0.45)',
+        HIGHLIGHT_FAINT: 'rgba(255, 255, 255, 0)',
+        RIM_LIGHT: 'rgba(255, 246, 230, 0.58)',
+        PLUSH_EDGE_NORMAL: 'rgba(255, 243, 224, 0.28)',
+        PLUSH_EDGE_WHITE: 'rgba(255, 255, 255, 0.30)',
+        PLUSH_EDGE_HAPPY: 'rgba(255, 233, 168, 0.38)',
+
+        // 仙人掌（倉鼠障礙物）
+        CACTUS_LIGHT: '#6CBF7A',
+        CACTUS_MID: '#3F8F4F',
+        CACTUS_DARK: '#2F6F3C',
+        CACTUS_SPINE: '#F5F0DC',
+        CACTUS_RIB_DARK: 'rgba(31, 79, 43, 0.22)',
+        CACTUS_RIB_LIGHT: 'rgba(182, 236, 190, 0.22)',
+        CACTUS_FLOWER_PETAL: '#FF8FA3',
+        CACTUS_FLOWER_LIGHT: '#FBD9CF',
+        CACTUS_FLOWER_CENTER: '#FFE9A8',
+
+        // 竹子（熊貓障礙物）
+        BAMBOO_LIGHT: '#8FD28A',
+        BAMBOO_MID: '#6FB86B',
+        BAMBOO_DARK: '#3B7A45',
+        BAMBOO_NODE_HIGHLIGHT: 'rgba(225, 252, 218, 0.5)',
+
+        // 壯漢（小白熊障礙物）
+        STRONGMAN_TANKS: ['#3B6FB6', '#D9534F', '#F2B134'],
+        STRONGMAN_TANK_LIGHTS: ['#6192D4', '#EE7A76', '#FAD06C'],
+        STRONGMAN_TANK_DARKS: ['#264C82', '#A83834', '#C4881A'],
+        STRONGMAN_SKINS: ['#E0A878', '#C98E5E', '#F1C9A0'],
+        STRONGMAN_SKIN_SHADES: ['#B87C4C', '#9E663A', '#CFA074'],
+        STRONGMAN_SHORTS: '#444A5A',
+        STRONGMAN_SHORTS_DARK: '#2C303D',
+        STRONGMAN_HAIR: '#2F2936',
+        STRONGMAN_HAIR_HIGHLIGHT: '#564E63',
+
+        // 葵花子（倉鼠得分物）
+        SEED_DARK: '#2B2B2B',
+        SEED_LIGHT: '#F5F0DC',
+        SEED_SHADE: 'rgba(20, 16, 36, 0.34)',
+
+        // 竹筍（熊貓得分物）
+        SHOOT_SHELL: '#E8D3A0',
+        SHOOT_DARK: '#C9A56A',
+        SHOOT_LINE: '#8A6A3A',
+        SHOOT_TIP: '#B5D98A',
+        SHOOT_TIP_DARK: '#86B55D',
+
+        // 小女孩（小白熊得分物）
+        GIRL_DRESS: '#F59FBF',
+        GIRL_DRESS_LIGHT: '#FFC2D9',
+        GIRL_DRESS_DARK: '#D4769A',
+        GIRL_COLLAR: '#FFFFFF',
+        GIRL_SKIN: '#FFE3CE',
+        GIRL_SKIN_SHADE: '#EBBFA0',
+        GIRL_HAIR: '#5B3E31',
+        GIRL_HAIR_LIGHT: '#845E4C',
+        GIRL_TIE: '#FFE9A8',
+
+        // 介面文字與各類粒子
+        UI_TEXT: '#FFFFFF',
+        UI_STROKE: '#4A3F7A',
+        STAR_GOLD: '#FFE9A8',
+        STAR_ORANGE: '#FFB347',
+        LEAF_LIGHT: '#B5D98A',
+        LEAF_DARK: '#6FB86B',
+        HEART_PINK: '#FF8FA3',
+        HEART_LIGHT: '#FFC2D4'
+      };
+
       const CONFIG = {
         // 邏輯畫布尺寸（固定比例，依實際螢幕等比縮放）
         LOGICAL_WIDTH: 360,
         LOGICAL_HEIGHT: 640,
         MAX_DPR: 2,
         MAX_DELTA_TIME: 0.05, // 單次 deltaTime 上限 50ms
+        SPRITE_CACHE_SCALE: 2, // 離屏快取解析度倍率，兼顧清晰與效能
 
         // 車道設定
         LANE_COUNT: 3,
         TRACK_PADDING_X: 12,
         LANE_WIDTH: 112, // (360 - 12 * 2) / 3 = 112
 
-        // 倉鼠設定
-        HAMSTER_Y_RATIO: 0.75, // 固定在畫面下方約 1/4 處（640 * 0.75 = 480）
-        HAMSTER_WIDTH: 48,
-        HAMSTER_HEIGHT: 58,
+        // 角色統一碰撞與位置設定（三角色完全一致，公平判定）
+        PLAYER_Y_RATIO: 0.75, // 固定在畫面下方約 1/4 處（640 * 0.75 = 480）
+        PLAYER_BOX_WIDTH: 48,
+        PLAYER_BOX_HEIGHT: 58,
         LANE_SWITCH_DURATION: 0.1, // 約 0.1 秒平滑切換動畫
         BUMP_DURATION: 0.2, // 撞邊界輕微晃動時間
         BUMP_OFFSET: 8, // 撞邊界晃動幅度（邏輯像素）
@@ -401,68 +852,141 @@
         // 速度與難度曲線
         BASE_SPEED: 185, // 初始偏慢，讓新手前 10 秒熟悉操作（邏輯像素/秒）
         SPEED_STEP_INTERVAL: 10, // 每 10 秒加速一級
-        SPEED_STEP_FACTOR: 0.15, // 每級增加 15% 初始速度
+        SPEED_STEP_FACTOR: 0.3, // 每級增加 30% 初始速度
         MAX_SPEED_MULTIPLIER: 2.5, // 最高為初始速度的 2.5 倍
 
         // 生成節奏（秒）
         BASE_SPAWN_INTERVAL: 1.38,
-        SPAWN_INTERVAL_STEP: 0.065,
-        MIN_SPAWN_INTERVAL: 0.74,
-        TWO_CACTUS_BASE_CHANCE: 0.32,
-        TWO_CACTUS_MAX_CHANCE: 0.66,
+        SPAWN_INTERVAL_STEP: 0.11,
+        MIN_SPAWN_INTERVAL: 0.68,
+        TWO_OBSTACLE_BASE_CHANCE: 0.32,
+        TWO_OBSTACLE_MAX_CHANCE: 0.68,
 
-        // 仙人掌設定（總寬不得超過車道寬度的 70%）
-        CACTUS_MAX_WIDTH_RATIO: 0.66, // 嚴格低於 70% 上限
-        CACTUS_BASE_HEIGHT: 52,
+        // 統一障礙物公平碰撞基準（所有角色障礙物共用同一碰撞盒與寬度上限）
+        OBSTACLE_MAX_WIDTH_RATIO: 0.66, // 嚴格低於車道寬度 70%
+        OBSTACLE_BOX_WIDTH: 56,
+        OBSTACLE_BOX_HEIGHT: 52,
 
-        // 葵花子與開心狀態設定
-        SEED_WIDTH: 18,
-        SEED_HEIGHT: 24, // 約倉鼠身體的 1/3 大小
-        SEED_POINTS: 10,
-        SEED_SPAWN_IN_ROW_CHANCE: 0.42,
-        SEED_SPAWN_BETWEEN_CHANCE: 0.52,
+        // 統一得分物公平碰撞基準（所有角色得分物共用同一碰撞盒）
+        COLLECTIBLE_BOX_WIDTH: 18,
+        COLLECTIBLE_BOX_HEIGHT: 24,
+        COLLECTIBLE_POINTS: 10,
+        COLLECTIBLE_SPAWN_IN_ROW_CHANCE: 0.42,
+        COLLECTIBLE_SPAWN_BETWEEN_CHANCE: 0.52,
         HAPPY_DURATION: 3.0, // 開心狀態持續 3 秒
 
         // 碰撞盒比例（略小於視覺大小，避免擦邊就死）
         HITBOX_SCALE: 0.8,
-        SEED_PICKUP_SCALE: 1.05,
+        COLLECTIBLE_PICKUP_SCALE: 1.05,
 
-        // 震動、粒子與延遲設定
+        // 震動、音效、粒子與流程延遲設定
         SHAKE_DURATION: 0.34,
         SHAKE_INTENSITY: 10,
         VIBRATE_MS: 100,
+        COIN_SOUND_VOLUME: 0.22,
         MAX_PARTICLES: 30, // 粒子數量上限
         GAMEOVER_BUTTON_DELAY: 0.5, // 結束按鈕延遲 0.5 秒才可點擊
-        RESUME_COUNTDOWN_SECONDS: 3, // 恢復前倒數 3 秒
+        RESUME_COUNTDOWN_SECONDS: 3, // 繼續遊戲前倒數秒數
 
         // localStorage 鍵名
         STORAGE_KEY: 'hamster_run_high_score_v1',
+        CHARACTER_STORAGE_KEY: 'hamster_run_selected_char_v1',
+        DEFAULT_CHARACTER_ID: 'hamster',
 
-        // 嚴格指定之扁平卡通色盤
-        COLORS: {
-          SAND_BG: '#F3E2B3',
-          SAND_DOT: '#E6CF94',
-          LANE_LINE: '#D9BF7F',
+        // 集中色盤
+        COLORS: COLORS,
 
-          HAMSTER_BODY: '#E8B27A',
-          HAMSTER_BELLY: '#F7DDBF',
-          HAMSTER_NOSE: '#F29CA3',
-          HAMSTER_EYE: '#2B2B2B',
-
-          HAMSTER_HAPPY_BODY: '#FFC93C',
-          HAMSTER_BLUSH: '#FF8FA3',
-
-          CACTUS_MAIN: '#3F8F4F',
-          CACTUS_HIGHLIGHT: '#6CBF7A',
-          CACTUS_SPINE: '#F5F0DC',
-
-          SEED_DARK: '#2B2B2B',
-          SEED_LIGHT: '#F5F0DC',
-
-          UI_TEXT: '#5A3E1B',
-          UI_STROKE: '#FFF6DC'
-        }
+        // 角色資料登錄表（日後新增角色只需在此新增一筆資料）
+        CHARACTERS: [
+          {
+            id: 'hamster',
+            name: '倉鼠',
+            palette: {
+              normalBody: COLORS.HAMSTER_CREAM,
+              normalAccent: COLORS.HAMSTER_ORANGE,
+              happyBody: COLORS.HAMSTER_HAPPY_CREAM,
+              happyAccent: COLORS.HAMSTER_HAPPY_ORANGE
+            },
+            drawConfig: {
+              kind: 'hamster',
+              normalHappyTint: 'golden',
+              pawStyle: 'hamster'
+            },
+            obstacle: {
+              type: 'cactus',
+              name: '仙人掌',
+              variantCount: 6
+            },
+            collectible: {
+              type: 'seed',
+              name: '葵花子',
+              spin: true,
+              celebrateHop: false
+            },
+            particleType: 'star'
+          },
+          {
+            id: 'panda',
+            name: '熊貓',
+            palette: {
+              normalBody: COLORS.PANDA_WHITE,
+              normalAccent: COLORS.PANDA_BLACK,
+              happyBody: COLORS.HAPPY_WARM_WHITE,
+              happyAccent: COLORS.PANDA_BLACK
+            },
+            drawConfig: {
+              kind: 'panda',
+              normalHappyTint: 'warmWhite',
+              pawStyle: 'panda'
+            },
+            obstacle: {
+              type: 'bamboo',
+              name: '竹子',
+              variantCount: 6
+            },
+            collectible: {
+              type: 'shoot',
+              name: '竹筍',
+              spin: false,
+              celebrateHop: false
+            },
+            particleType: 'leaf'
+          },
+          {
+            id: 'polarBear',
+            name: '小白熊',
+            palette: {
+              normalBody: COLORS.POLAR_WHITE,
+              normalAccent: COLORS.POLAR_WHITE_SHADE,
+              happyBody: COLORS.HAPPY_WARM_WHITE,
+              happyAccent: COLORS.HAPPY_WARM_WHITE_SHADE
+            },
+            drawConfig: {
+              kind: 'polarBear',
+              normalHappyTint: 'warmWhite',
+              pawStyle: 'polarBear'
+            },
+            obstacle: {
+              type: 'strongman',
+              name: '壯漢',
+              variantCount: 6
+            },
+            collectible: {
+              type: 'girl',
+              name: '小女孩',
+              spin: false,
+              celebrateHop: true
+            },
+            particleType: 'heart'
+          }
+        ]
       };
+
+      // 建立角色快速查詢表
+      const CHARACTER_MAP = {};
+      for (let i = 0; i < CONFIG.CHARACTERS.length; i++) {
+        CHARACTER_MAP[CONFIG.CHARACTERS[i].id] = CONFIG.CHARACTERS[i];
+      }
 
       // 預先計算各車道中心 X 座標（邏輯座標）
       const LANE_CENTERS = [];
@@ -471,10 +995,10 @@
           CONFIG.TRACK_PADDING_X + CONFIG.LANE_WIDTH * (i + 0.5)
         );
       }
-      const HAMSTER_Y = CONFIG.LOGICAL_HEIGHT * CONFIG.HAMSTER_Y_RATIO;
+      const PLAYER_Y = CONFIG.LOGICAL_HEIGHT * CONFIG.PLAYER_Y_RATIO;
 
       /* =========================================================
-         2. DOM 參照與遊戲狀態
+         2. DOM 參照與遊戲狀態機
          ========================================================= */
       const canvas = document.getElementById('game-canvas');
       const ctx = canvas.getContext('2d', { alpha: false });
@@ -482,19 +1006,31 @@
 
       const hudScoreEl = document.getElementById('hud-score');
       const hudBestEl = document.getElementById('hud-best');
+      const hudControlsEl = document.getElementById('hud-controls');
+      const startSubtitleEl = document.getElementById('start-subtitle');
       const startBestEl = document.getElementById('start-best');
+      const charSelectorEl = document.getElementById('char-selector');
       const finalScoreEl = document.getElementById('final-score');
       const finalBestEl = document.getElementById('final-best');
       const countdownValueEl = document.getElementById('countdown-value');
 
       const startScreenEl = document.getElementById('start-screen');
       const pauseScreenEl = document.getElementById('pause-screen');
+      const confirmRestartScreenEl = document.getElementById('confirm-restart-screen');
       const countdownScreenEl = document.getElementById('countdown-screen');
       const gameoverScreenEl = document.getElementById('gameover-screen');
 
       const btnStart = document.getElementById('btn-start');
-      const btnResume = document.getElementById('btn-resume');
+      const btnHudPause = document.getElementById('btn-hud-pause');
+      const btnHudRestart = document.getElementById('btn-hud-restart');
+      const btnPauseResume = document.getElementById('btn-pause-resume');
+      const btnPauseRestart = document.getElementById('btn-pause-restart');
+      const btnConfirmRestart = document.getElementById('btn-confirm-restart');
+      const btnCancelRestart = document.getElementById('btn-cancel-restart');
       const btnRestart = document.getElementById('btn-restart');
+      const btnChangeChar = document.getElementById('btn-change-char');
+
+      const charCardEls = {};
 
       // 畫面視窗縮放資訊
       const viewport = {
@@ -510,11 +1046,12 @@
         visibleBottom: CONFIG.LOGICAL_HEIGHT
       };
 
-      // 遊戲主狀態機：'START' | 'PLAYING' | 'PAUSED' | 'COUNTDOWN' | 'GAMEOVER'
+      // 遊戲主狀態
       const state = {
-        phase: 'START',
+        phase: GAME_STATE.START,
+        selectedCharId: CONFIG.DEFAULT_CHARACTER_ID,
         elapsedTime: 0, // 本局存活秒數
-        totalTime: 0, // 總動畫計時（用於開始畫面跑步、葵花子浮動）
+        totalTime: 0, // 動畫計時（僅在 START 與 PLAYING 累加）
         score: 0,
         bonusScore: 0,
         bestScore: 0,
@@ -529,7 +1066,7 @@
         distanceSinceLastRow: 0,
         nextRowDistance: 240,
         lastSafeLane: 1,
-        midRowSeedSpawned: false,
+        midRowCollectibleSpawned: false,
 
         // 震動與結束延遲
         shakeTimer: 0,
@@ -540,8 +1077,8 @@
         countdownTimer: 0,
         lastCountdownShown: 0,
 
-        // 倉鼠物件
-        hamster: {
+        // 玩家角色物件
+        player: {
           lane: 1,
           x: LANE_CENTERS[1],
           fromX: LANE_CENTERS[1],
@@ -555,15 +1092,1757 @@
         },
 
         // 動態實體集合
-        cacti: [],
-        seeds: [],
+        obstacles: [],
+        collectibles: [],
+        collectEffects: [], // 小女孩開心跳躍揮手淡出動畫
         particles: [],
         floatingTexts: [],
-        sandDetails: []
+        groundDetails: []
       };
 
+      function getCurrentCharacter() {
+        return CHARACTER_MAP[state.selectedCharId] || CONFIG.CHARACTERS[0];
+      }
+
       /* =========================================================
-         3. 安全儲存工具（localStorage 容錯處理）
+         3. 離屏 Canvas 快取系統（所有角色／障礙物／得分物／粒子預先渲染）
+         ========================================================= */
+      const sprites = {
+        bgCanvas: null,
+        groundShadow: null,
+        happyAura: null,
+        characters: {}, // id -> { normal, happy, pawNormal, pawHappy, previewUrl }
+        obstacles: {}, // type -> [variantCache, ...]
+        collectibles: {}, // type -> spriteCache
+        collectibleAlt: {}, // 'girlWave' -> spriteCache
+        particles: {
+          starGold: null,
+          starWhite: null,
+          leafLight: null,
+          leafDark: null,
+          heartPink: null,
+          heartLight: null
+        }
+      };
+
+      function createOffscreen(logicalW, logicalH) {
+        const s = CONFIG.SPRITE_CACHE_SCALE;
+        const c = document.createElement('canvas');
+        c.width = Math.ceil(logicalW * s);
+        c.height = Math.ceil(logicalH * s);
+        const g = c.getContext('2d');
+        g.scale(s, s);
+        return { canvas: c, ctx: g, w: logicalW, h: logicalH };
+      }
+
+      function traceRoundedRect(g, x, y, w, h, r) {
+        const radius = Math.min(r, w * 0.5, h * 0.5);
+        g.beginPath();
+        g.moveTo(x + radius, y);
+        g.lineTo(x + w - radius, y);
+        g.quadraticCurveTo(x + w, y, x + w, y + radius);
+        g.lineTo(x + w, y + h - radius);
+        g.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
+        g.lineTo(x + radius, y + h);
+        g.quadraticCurveTo(x, y + h, x, y + h - radius);
+        g.lineTo(x, y + radius);
+        g.quadraticCurveTo(x, y, x + radius, y);
+        g.closePath();
+      }
+
+      // 3-1. 背景黃昏紫色調漸層快取（僅初始化與 resize 重建）
+      function rebuildBackgroundCache() {
+        const c = document.createElement('canvas');
+        c.width = Math.max(1, canvas.width);
+        c.height = Math.max(1, canvas.height);
+        const g = c.getContext('2d', { alpha: false });
+        const grad = g.createLinearGradient(0, 0, 0, c.height);
+        grad.addColorStop(0, COLORS.GROUND_TOP);
+        grad.addColorStop(0.48, COLORS.GROUND_MID);
+        grad.addColorStop(1, COLORS.GROUND_BOTTOM);
+        g.fillStyle = grad;
+        g.fillRect(0, 0, c.width, c.height);
+        sprites.bgCanvas = c;
+      }
+
+      // 3-2. 通用半透明橢圓地面陰影快取
+      function buildGroundShadowSprite() {
+        const off = createOffscreen(80, 32);
+        const g = off.ctx;
+        g.save();
+        g.translate(40, 16);
+        g.scale(1, 0.4);
+        const grad = g.createRadialGradient(0, 0, 2, 0, 0, 36);
+        grad.addColorStop(0, COLORS.GROUND_SHADOW_INNER);
+        grad.addColorStop(0.55, COLORS.GROUND_SHADOW_MID);
+        grad.addColorStop(1, COLORS.GROUND_SHADOW_OUTER);
+        g.fillStyle = grad;
+        g.beginPath();
+        g.arc(0, 0, 36, 0, Math.PI * 2);
+        g.fill();
+        g.restore();
+        return off;
+      }
+
+      // 3-3. 開心狀態柔和金色光暈快取
+      function buildHappyAuraSprite() {
+        const off = createOffscreen(116, 128);
+        const g = off.ctx;
+        g.save();
+        g.translate(58, 64);
+        g.scale(0.92, 1.04);
+        const grad = g.createRadialGradient(0, 0, 14, 0, 0, 56);
+        grad.addColorStop(0, COLORS.HAMSTER_HAPPY_GLOW_INNER);
+        grad.addColorStop(0.52, COLORS.HAMSTER_HAPPY_GLOW_MID);
+        grad.addColorStop(1, COLORS.HAMSTER_HAPPY_GLOW_OUTER);
+        g.fillStyle = grad;
+        g.beginPath();
+        g.arc(0, 0, 56, 0, Math.PI * 2);
+        g.fill();
+        g.restore();
+        return off;
+      }
+
+      // 3-4. 各角色立體小腳掌快取
+      function buildPawSprite(style, isHappy) {
+        const off = createOffscreen(20, 16);
+        const g = off.ctx;
+        g.save();
+        g.translate(10, 8);
+
+        if (style === 'panda') {
+          // 熊貓黑色小腳掌（帶亮邊微光，與紫色地面清晰分離）
+          const grad = g.createRadialGradient(-2, -2, 1, 0, 0, 8.5);
+          grad.addColorStop(0, COLORS.PANDA_BLACK_HIGHLIGHT);
+          grad.addColorStop(0.65, COLORS.PANDA_BLACK);
+          grad.addColorStop(1, '#1C1C24');
+          g.fillStyle = grad;
+          g.beginPath();
+          g.ellipse(0, 0, 7.2, 5.2, 0, 0, Math.PI * 2);
+          g.fill();
+
+          g.strokeStyle = COLORS.PANDA_BLACK_RIM;
+          g.lineWidth = 1.4;
+          g.beginPath();
+          g.ellipse(0, 0, 6.7, 4.7, 0, Math.PI * 0.9, Math.PI * 1.9);
+          g.stroke();
+        } else if (style === 'polarBear') {
+          // 小白熊白色／暖金白小腳掌
+          const grad = g.createRadialGradient(-2, -2, 1, 0, 0, 8.5);
+          grad.addColorStop(0, isHappy ? COLORS.HAPPY_WARM_WHITE : COLORS.POLAR_WHITE);
+          grad.addColorStop(0.68, isHappy ? COLORS.HAPPY_WARM_WHITE_MID : COLORS.POLAR_WHITE_MID);
+          grad.addColorStop(1, isHappy ? COLORS.HAPPY_WARM_WHITE_SHADE : COLORS.POLAR_WHITE_SHADE);
+          g.fillStyle = grad;
+          g.beginPath();
+          g.ellipse(0, 0, 7.2, 5.2, 0, 0, Math.PI * 2);
+          g.fill();
+
+          g.fillStyle = COLORS.HIGHLIGHT_SOFT;
+          g.beginPath();
+          g.ellipse(-2, -1.5, 2.8, 1.5, -0.3, 0, Math.PI * 2);
+          g.fill();
+        } else {
+          // 倉鼠粉奶油小腳掌
+          const grad = g.createRadialGradient(-2, -2, 1, 0, 0, 8.5);
+          grad.addColorStop(0, isHappy ? COLORS.HAMSTER_HAPPY_CREAM : COLORS.HAMSTER_BELLY);
+          grad.addColorStop(0.65, isHappy ? COLORS.HAMSTER_HAPPY_CREAM_MID : COLORS.HAMSTER_EAR_RIM);
+          grad.addColorStop(1, isHappy ? COLORS.HAMSTER_HAPPY_ORANGE_SHADE : COLORS.HAMSTER_ORANGE_SHADE);
+          g.fillStyle = grad;
+          g.beginPath();
+          g.ellipse(0, 0, 7.2, 5.2, 0, 0, Math.PI * 2);
+          g.fill();
+
+          g.fillStyle = COLORS.HIGHLIGHT_SOFT;
+          g.beginPath();
+          g.ellipse(-2, -1.6, 2.8, 1.5, -0.3, 0, Math.PI * 2);
+          g.fill();
+        }
+
+        g.restore();
+        return off;
+      }
+
+      // 3-5. 共通洋梨形圓滾滾輪廓（確保三角色視覺大小差異在 10% 內）
+      function tracePearBody(g, scaleX, scaleY) {
+        const sx = scaleX || 1;
+        const sy = scaleY || 1;
+        g.beginPath();
+        g.moveTo(0, -27.5 * sy);
+        g.bezierCurveTo(15.5 * sx, -27.5 * sy, 21.5 * sx, -17 * sy, 21.5 * sx, -5.5 * sy);
+        g.bezierCurveTo(24.8 * sx, 6.5 * sy, 25.2 * sx, 20.5 * sy, 14.5 * sx, 27.5 * sy);
+        g.bezierCurveTo(6.5 * sx, 31.2 * sy, -6.5 * sx, 31.2 * sy, -14.5 * sx, 27.5 * sy);
+        g.bezierCurveTo(-25.2 * sx, 20.5 * sy, -24.8 * sx, 6.5 * sy, -21.5 * sx, -5.5 * sy);
+        g.bezierCurveTo(-21.5 * sx, -17 * sy, -15.5 * sx, -27.5 * sy, 0, -27.5 * sy);
+        g.closePath();
+      }
+
+      // 3-5A. 預渲染「倉鼠」（維持現有軟質 3D 黃金鼠造型）
+      function buildHamsterSprite(isHappy) {
+        const off = createOffscreen(84, 88);
+        const g = off.ctx;
+        const creamLight = isHappy ? COLORS.HAMSTER_HAPPY_CREAM : COLORS.HAMSTER_CREAM;
+        const creamMid = isHappy ? COLORS.HAMSTER_HAPPY_CREAM_MID : COLORS.HAMSTER_CREAM_MID;
+        const creamShade = isHappy ? COLORS.HAMSTER_HAPPY_CREAM_SHADE : COLORS.HAMSTER_CREAM_SHADE;
+        const orangeLight = isHappy ? COLORS.HAMSTER_HAPPY_ORANGE_LIGHT : COLORS.HAMSTER_ORANGE_LIGHT;
+        const orangeMid = isHappy ? COLORS.HAMSTER_HAPPY_ORANGE : COLORS.HAMSTER_ORANGE;
+        const orangeShade = isHappy ? COLORS.HAMSTER_HAPPY_ORANGE_SHADE : COLORS.HAMSTER_ORANGE_SHADE;
+
+        g.save();
+        g.translate(42, 44);
+
+        g.save();
+        g.scale(1.045, 1.035);
+        tracePearBody(g);
+        g.fillStyle = isHappy ? COLORS.PLUSH_EDGE_HAPPY : COLORS.PLUSH_EDGE_NORMAL;
+        g.fill();
+        g.restore();
+
+        tracePearBody(g);
+        const bodyGrad = g.createRadialGradient(-9, -12, 4, 2, 4, 34);
+        bodyGrad.addColorStop(0, creamLight);
+        bodyGrad.addColorStop(0.58, creamMid);
+        bodyGrad.addColorStop(1, creamShade);
+        g.fillStyle = bodyGrad;
+        g.fill();
+
+        g.save();
+        tracePearBody(g);
+        g.clip();
+
+        const headPatchGrad = g.createRadialGradient(-5, -18, 2, 1, -13, 21);
+        headPatchGrad.addColorStop(0, orangeLight);
+        headPatchGrad.addColorStop(0.55, orangeMid);
+        headPatchGrad.addColorStop(1, orangeShade);
+        g.fillStyle = headPatchGrad;
+        g.beginPath();
+        g.ellipse(0, -14.5, 16.5, 13.5, 0, 0, Math.PI * 2);
+        g.fill();
+
+        g.fillStyle = creamLight;
+        g.globalAlpha = 0.55;
+        g.beginPath();
+        g.ellipse(0, -21, 3.2, 5.2, 0, 0, Math.PI * 2);
+        g.fill();
+        g.globalAlpha = 1;
+
+        const backPatchGrad = g.createRadialGradient(-7, 2, 3, 4, 9, 25);
+        backPatchGrad.addColorStop(0, orangeLight);
+        backPatchGrad.addColorStop(0.58, orangeMid);
+        backPatchGrad.addColorStop(1, orangeShade);
+        g.fillStyle = backPatchGrad;
+        g.beginPath();
+        g.moveTo(-22, -1);
+        g.bezierCurveTo(-12, -5.5, 11, -6.5, 22, 1);
+        g.bezierCurveTo(25, 12, 18, 21.5, 7, 20.5);
+        g.bezierCurveTo(-3, 19.5, -10, 23.5, -18.5, 18.5);
+        g.bezierCurveTo(-24, 14, -25, 4, -22, -1);
+        g.closePath();
+        g.fill();
+
+        const bellyGrad = g.createRadialGradient(0, 26, 2, 0, 24, 15);
+        bellyGrad.addColorStop(0, COLORS.HAMSTER_BELLY);
+        bellyGrad.addColorStop(1, 'rgba(251, 217, 207, 0)');
+        g.fillStyle = bellyGrad;
+        g.beginPath();
+        g.ellipse(0, 25, 15, 9, 0, 0, Math.PI * 2);
+        g.fill();
+
+        const backShadowGrad = g.createRadialGradient(13, 16, 4, 10, 14, 28);
+        backShadowGrad.addColorStop(0, 'rgba(130, 74, 38, 0.30)');
+        backShadowGrad.addColorStop(0.6, 'rgba(130, 74, 38, 0.10)');
+        backShadowGrad.addColorStop(1, 'rgba(130, 74, 38, 0)');
+        g.fillStyle = backShadowGrad;
+        g.fillRect(-28, -32, 56, 66);
+
+        const crownHi = g.createRadialGradient(-5, -17, 1, -5, -17, 10);
+        crownHi.addColorStop(0, COLORS.HIGHLIGHT_SOFT);
+        crownHi.addColorStop(1, COLORS.HIGHLIGHT_FAINT);
+        g.fillStyle = crownHi;
+        g.beginPath();
+        g.ellipse(-5, -17, 9, 5.5, -0.35, 0, Math.PI * 2);
+        g.fill();
+
+        const backHi = g.createRadialGradient(-7, 4, 1, -7, 4, 13);
+        backHi.addColorStop(0, 'rgba(255, 255, 255, 0.36)');
+        backHi.addColorStop(1, COLORS.HIGHLIGHT_FAINT);
+        g.fillStyle = backHi;
+        g.beginPath();
+        g.ellipse(-7, 4, 11, 7, -0.45, 0, Math.PI * 2);
+        g.fill();
+
+        g.strokeStyle = COLORS.RIM_LIGHT;
+        g.lineWidth = 2.2;
+        g.beginPath();
+        g.arc(-2, 0, 22.5, Math.PI * 0.82, Math.PI * 1.48);
+        g.stroke();
+
+        g.restore();
+
+        const earSides = [-1, 1];
+        for (let i = 0; i < earSides.length; i++) {
+          const side = earSides[i];
+          g.save();
+          g.translate(side * 16.8, -14.8);
+          g.rotate(side * 0.32);
+
+          const earGrad = g.createRadialGradient(-1.8, -2, 1, 0, 0, 8.2);
+          earGrad.addColorStop(0, COLORS.HAMSTER_EAR_RIM);
+          earGrad.addColorStop(0.62, orangeMid);
+          earGrad.addColorStop(1, orangeShade);
+          g.fillStyle = earGrad;
+          g.beginPath();
+          g.ellipse(0, 0, 7.6, 6.2, 0, 0, Math.PI * 2);
+          g.fill();
+
+          const innerGrad = g.createRadialGradient(0, -1, 0.5, 0, 0.5, 4.8);
+          innerGrad.addColorStop(0, COLORS.HAMSTER_BELLY);
+          innerGrad.addColorStop(1, COLORS.HAMSTER_EAR_RIM);
+          g.fillStyle = innerGrad;
+          g.beginPath();
+          g.ellipse(side * 0.5, -0.4, 4.6, 3.4, 0, 0, Math.PI * 2);
+          g.fill();
+
+          g.strokeStyle = COLORS.RIM_LIGHT;
+          g.lineWidth = 1.2;
+          g.beginPath();
+          g.arc(0, 0, 6.4, Math.PI * 1.05, Math.PI * 1.85);
+          g.stroke();
+
+          g.restore();
+        }
+
+        if (isHappy) {
+          for (let i = 0; i < earSides.length; i++) {
+            const side = earSides[i];
+            const bx = side * 12.8;
+            const by = -16.5;
+            const blushGrad = g.createRadialGradient(bx, by, 1, bx, by, 5.4);
+            blushGrad.addColorStop(0, COLORS.HAMSTER_BLUSH);
+            blushGrad.addColorStop(1, 'rgba(255, 143, 163, 0)');
+            g.fillStyle = blushGrad;
+            g.beginPath();
+            g.ellipse(bx, by, 5.4, 3.6, 0, 0, Math.PI * 2);
+            g.fill();
+          }
+
+          g.strokeStyle = COLORS.HAMSTER_EYE;
+          g.lineWidth = 2.6;
+          g.lineCap = 'round';
+          g.beginPath();
+          g.arc(-8.2, -19.5, 3.5, Math.PI * 1.12, Math.PI * 1.88);
+          g.stroke();
+          g.beginPath();
+          g.arc(8.2, -19.5, 3.5, Math.PI * 1.12, Math.PI * 1.88);
+          g.stroke();
+        } else {
+          for (let i = 0; i < earSides.length; i++) {
+            const side = earSides[i];
+            const ex = side * 8.4;
+            const ey = -20.2;
+            g.fillStyle = COLORS.HAMSTER_EYE;
+            g.beginPath();
+            g.arc(ex, ey, 3.2, 0, Math.PI * 2);
+            g.fill();
+
+            g.fillStyle = COLORS.HAMSTER_EYE_SHINE;
+            g.beginPath();
+            g.arc(ex - 1.0, ey - 1.0, 1.15, 0, Math.PI * 2);
+            g.fill();
+          }
+        }
+
+        const noseGrad = g.createRadialGradient(-0.8, -26.8, 0.5, 0, -25.8, 4.2);
+        noseGrad.addColorStop(0, COLORS.HAMSTER_BELLY);
+        noseGrad.addColorStop(0.45, COLORS.HAMSTER_NOSE);
+        noseGrad.addColorStop(1, COLORS.HAMSTER_NOSE_SHADE);
+        g.fillStyle = noseGrad;
+        g.beginPath();
+        g.ellipse(0, -25.8, 3.8, 2.7, 0, 0, Math.PI * 2);
+        g.fill();
+
+        g.restore();
+        return off;
+      }
+
+      // 3-5B. 預渲染「熊貓」（後上方 3/4 視角，圓滾滾黑白配色 + 明顯邊緣微光）
+      function buildPandaSprite(isHappy) {
+        const off = createOffscreen(84, 88);
+        const g = off.ctx;
+        const whiteLight = isHappy ? COLORS.HAPPY_WARM_WHITE : COLORS.PANDA_WHITE;
+        const whiteMid = isHappy ? COLORS.HAPPY_WARM_WHITE_MID : '#EEF0F4';
+        const whiteShade = isHappy ? COLORS.HAPPY_WARM_WHITE_SHADE : COLORS.PANDA_WHITE_SHADE;
+
+        g.save();
+        g.translate(42, 44);
+
+        // 毛絨柔和外緣
+        g.save();
+        g.scale(1.04, 1.03);
+        tracePearBody(g, 1.02, 0.99);
+        g.fillStyle = isHappy ? COLORS.PLUSH_EDGE_HAPPY : COLORS.PLUSH_EDGE_WHITE;
+        g.fill();
+        g.restore();
+
+        // 白色圓潤身體主體（#FAFAFA -> #DADDE3，開心時疊加暖色調 #FFF1C9）
+        tracePearBody(g, 1.02, 0.99);
+        const bodyGrad = g.createRadialGradient(-9, -12, 4, 2, 5, 35);
+        bodyGrad.addColorStop(0, whiteLight);
+        bodyGrad.addColorStop(0.62, whiteMid);
+        bodyGrad.addColorStop(1, whiteShade);
+        g.fillStyle = bodyGrad;
+        g.fill();
+
+        // 裁切在身體內部：繪製黑色肩膀環帶、體積陰影、高光與明顯邊緣微光
+        g.save();
+        tracePearBody(g, 1.02, 0.99);
+        g.clip();
+
+        // 招牌黑色肩膀環帶（#2B2B33 搭配左上高光 #4A4A5A）
+        const bandGrad = g.createRadialGradient(-7, -3, 2, 2, 2, 26);
+        bandGrad.addColorStop(0, COLORS.PANDA_BLACK_HIGHLIGHT);
+        bandGrad.addColorStop(0.55, COLORS.PANDA_BLACK);
+        bandGrad.addColorStop(1, '#1A1A22');
+        g.fillStyle = bandGrad;
+        g.beginPath();
+        g.moveTo(-26, -7);
+        g.bezierCurveTo(-12, -12.5, 12, -12.5, 26, -7);
+        g.bezierCurveTo(27, 2, 24, 8, 18, 7.5);
+        g.bezierCurveTo(7, 4.5, -7, 4.5, -18, 7.5);
+        g.bezierCurveTo(-24, 8, -27, 2, -26, -7);
+        g.closePath();
+        g.fill();
+
+        // 黑色肩帶兩側明顯的邊緣微光（確保與紫色地面清晰分離）
+        g.strokeStyle = COLORS.PANDA_BLACK_RIM;
+        g.lineWidth = 2.0;
+        g.beginPath();
+        g.moveTo(-22.5, -6.5);
+        g.quadraticCurveTo(-23.5, 0, -21, 5.5);
+        g.moveTo(22.5, -6.5);
+        g.quadraticCurveTo(23.5, 0, 21, 5.5);
+        g.stroke();
+
+        // 頭頂與圓屁股柔和高光橢圓
+        const crownHi = g.createRadialGradient(-5, -18, 1, -5, -18, 10);
+        crownHi.addColorStop(0, 'rgba(255, 255, 255, 0.52)');
+        crownHi.addColorStop(1, COLORS.HIGHLIGHT_FAINT);
+        g.fillStyle = crownHi;
+        g.beginPath();
+        g.ellipse(-5, -18, 9, 5.5, -0.3, 0, Math.PI * 2);
+        g.fill();
+
+        const rumpHi = g.createRadialGradient(-6, 15, 1, -6, 15, 12);
+        rumpHi.addColorStop(0, 'rgba(255, 255, 255, 0.45)');
+        rumpHi.addColorStop(1, COLORS.HIGHLIGHT_FAINT);
+        g.fillStyle = rumpHi;
+        g.beginPath();
+        g.ellipse(-6, 15, 10.5, 6.5, -0.3, 0, Math.PI * 2);
+        g.fill();
+
+        // 右下背光柔和陰影
+        const shadeGrad = g.createRadialGradient(14, 17, 3, 10, 14, 27);
+        shadeGrad.addColorStop(0, 'rgba(105, 112, 134, 0.25)');
+        shadeGrad.addColorStop(1, 'rgba(105, 112, 134, 0)');
+        g.fillStyle = shadeGrad;
+        g.fillRect(-28, -32, 56, 66);
+
+        // 左側白色邊緣微光
+        g.strokeStyle = 'rgba(255, 255, 255, 0.65)';
+        g.lineWidth = 2.0;
+        g.beginPath();
+        g.arc(-2, 1, 22.8, Math.PI * 0.85, Math.PI * 1.45);
+        g.stroke();
+
+        g.restore();
+
+        // 兩隻黑色圓耳（加明顯邊緣微光與 #F6B5B0 耳內）
+        const earSides = [-1, 1];
+        for (let i = 0; i < earSides.length; i++) {
+          const side = earSides[i];
+          g.save();
+          g.translate(side * 16.5, -15.5);
+          g.rotate(side * 0.3);
+
+          const earGrad = g.createRadialGradient(-1.8, -2, 1, 0, 0, 8.2);
+          earGrad.addColorStop(0, COLORS.PANDA_BLACK_HIGHLIGHT);
+          earGrad.addColorStop(0.6, COLORS.PANDA_BLACK);
+          earGrad.addColorStop(1, '#1A1A22');
+          g.fillStyle = earGrad;
+          g.beginPath();
+          g.ellipse(0, 0, 7.8, 6.5, 0, 0, Math.PI * 2);
+          g.fill();
+
+          // 耳內淺粉 #F6B5B0
+          g.fillStyle = COLORS.PANDA_CHEEK_EAR;
+          g.globalAlpha = 0.72;
+          g.beginPath();
+          g.ellipse(side * 0.4, -0.5, 3.6, 2.7, 0, 0, Math.PI * 2);
+          g.fill();
+          g.globalAlpha = 1;
+
+          // 黑色耳朵明顯的邊緣微光（與紫色背景分離）
+          g.strokeStyle = COLORS.PANDA_BLACK_RIM;
+          g.lineWidth = 1.8;
+          g.beginPath();
+          g.ellipse(0, 0, 7.2, 6.0, 0, Math.PI * 0.85, Math.PI * 2.05);
+          g.stroke();
+
+          g.restore();
+        }
+
+        // 熊貓標誌性黑色眼圈（位於額前兩側）
+        for (let i = 0; i < earSides.length; i++) {
+          const side = earSides[i];
+          g.save();
+          g.translate(side * 8.6, -19.8);
+          g.rotate(side * -0.26);
+          const patchGrad = g.createRadialGradient(-1, -1, 0.6, 0, 0, 6);
+          patchGrad.addColorStop(0, COLORS.PANDA_BLACK_HIGHLIGHT);
+          patchGrad.addColorStop(1, COLORS.PANDA_BLACK);
+          g.fillStyle = patchGrad;
+          g.beginPath();
+          g.ellipse(0, 0, 5.4, 4.1, 0, 0, Math.PI * 2);
+          g.fill();
+          g.restore();
+        }
+
+        // 臉頰微粉紅（一般狀態淡 #F6B5B0，開心狀態加 #FF8FA3 腮紅）
+        for (let i = 0; i < earSides.length; i++) {
+          const side = earSides[i];
+          const bx = side * 13.0;
+          const by = -16.2;
+          const blushGrad = g.createRadialGradient(bx, by, 1, bx, by, 5.2);
+          blushGrad.addColorStop(0, isHappy ? COLORS.HAMSTER_BLUSH : COLORS.PANDA_CHEEK_EAR);
+          blushGrad.addColorStop(1, 'rgba(255, 143, 163, 0)');
+          g.fillStyle = blushGrad;
+          g.globalAlpha = isHappy ? 0.95 : 0.55;
+          g.beginPath();
+          g.ellipse(bx, by, 5.2, 3.4, 0, 0, Math.PI * 2);
+          g.fill();
+          g.globalAlpha = 1;
+        }
+
+        // 眼睛（一般：黑眼珠+白高光；開心：彎月笑眼）
+        if (isHappy) {
+          g.strokeStyle = '#FFFFFF';
+          g.lineWidth = 2.4;
+          g.lineCap = 'round';
+          g.beginPath();
+          g.arc(-8.4, -19.2, 3.0, Math.PI * 1.12, Math.PI * 1.88);
+          g.stroke();
+          g.beginPath();
+          g.arc(8.4, -19.2, 3.0, Math.PI * 1.12, Math.PI * 1.88);
+          g.stroke();
+        } else {
+          for (let i = 0; i < earSides.length; i++) {
+            const side = earSides[i];
+            const ex = side * 8.4;
+            const ey = -20.0;
+            g.fillStyle = '#14141A';
+            g.beginPath();
+            g.arc(ex, ey, 2.3, 0, Math.PI * 2);
+            g.fill();
+
+            g.fillStyle = COLORS.HAMSTER_EYE_SHINE;
+            g.beginPath();
+            g.arc(ex - 0.8, ey - 0.9, 1.05, 0, Math.PI * 2);
+            g.fill();
+          }
+        }
+
+        // 立體黑色小鼻頭
+        const noseGrad = g.createRadialGradient(-0.8, -26.6, 0.4, 0, -25.6, 4.0);
+        noseGrad.addColorStop(0, COLORS.PANDA_BLACK_HIGHLIGHT);
+        noseGrad.addColorStop(0.55, COLORS.PANDA_BLACK);
+        noseGrad.addColorStop(1, '#14141A');
+        g.fillStyle = noseGrad;
+        g.beginPath();
+        g.ellipse(0, -25.6, 3.8, 2.7, 0, 0, Math.PI * 2);
+        g.fill();
+
+        g.restore();
+        return off;
+      }
+
+      // 3-5C. 預渲染「小白熊（北極熊）」（後上方 3/4 視角，圓潤洋梨白熊）
+      function buildPolarBearSprite(isHappy) {
+        const off = createOffscreen(84, 88);
+        const g = off.ctx;
+        const whiteLight = isHappy ? COLORS.HAPPY_WARM_WHITE : COLORS.POLAR_WHITE;
+        const whiteMid = isHappy ? COLORS.HAPPY_WARM_WHITE_MID : COLORS.POLAR_WHITE_MID;
+        const whiteShade = isHappy ? COLORS.HAPPY_WARM_WHITE_SHADE : COLORS.POLAR_WHITE_SHADE;
+
+        g.save();
+        g.translate(42, 44);
+
+        // 蓬鬆柔和毛絨外緣
+        g.save();
+        g.scale(1.045, 1.035);
+        tracePearBody(g, 1.01, 1.01);
+        g.fillStyle = isHappy ? COLORS.PLUSH_EDGE_HAPPY : COLORS.PLUSH_EDGE_WHITE;
+        g.fill();
+        g.restore();
+
+        // 洋梨形北極熊身體（純白受光 -> 淡藍灰背光 #CFE3F2，開心轉暖白 #FFF1C9）
+        tracePearBody(g, 1.01, 1.01);
+        const bodyGrad = g.createRadialGradient(-9, -13, 4, 3, 6, 35);
+        bodyGrad.addColorStop(0, whiteLight);
+        bodyGrad.addColorStop(0.58, whiteMid);
+        bodyGrad.addColorStop(1, whiteShade);
+        g.fillStyle = bodyGrad;
+        g.fill();
+
+        // 裁切內部繪製立體柔光、背部微陰影與邊緣微光
+        g.save();
+        tracePearBody(g, 1.01, 1.01);
+        g.clip();
+
+        // 圓滾滾背部淡淡的立體肩線過渡
+        const shoulderShade = g.createRadialGradient(8, 12, 4, 6, 12, 26);
+        shoulderShade.addColorStop(0, isHappy ? 'rgba(204, 166, 86, 0.24)' : 'rgba(130, 166, 198, 0.26)');
+        shoulderShade.addColorStop(1, 'rgba(130, 166, 198, 0)');
+        g.fillStyle = shoulderShade;
+        g.fillRect(-26, -30, 52, 64);
+
+        // 頭頂柔和高光
+        const crownHi = g.createRadialGradient(-5, -17, 1, -5, -17, 10);
+        crownHi.addColorStop(0, 'rgba(255, 255, 255, 0.7)');
+        crownHi.addColorStop(1, COLORS.HIGHLIGHT_FAINT);
+        g.fillStyle = crownHi;
+        g.beginPath();
+        g.ellipse(-5, -17, 9.5, 6, -0.3, 0, Math.PI * 2);
+        g.fill();
+
+        // 背部柔和高光
+        const backHi = g.createRadialGradient(-7, 6, 1, -7, 6, 14);
+        backHi.addColorStop(0, 'rgba(255, 255, 255, 0.56)');
+        backHi.addColorStop(1, COLORS.HIGHLIGHT_FAINT);
+        g.fillStyle = backHi;
+        g.beginPath();
+        g.ellipse(-7, 6, 11.5, 7.5, -0.38, 0, Math.PI * 2);
+        g.fill();
+
+        // 左側與下緣微光
+        g.strokeStyle = 'rgba(255, 255, 255, 0.78)';
+        g.lineWidth = 2.2;
+        g.beginPath();
+        g.arc(-2, 1, 22.8, Math.PI * 0.82, Math.PI * 1.48);
+        g.stroke();
+
+        g.restore();
+
+        // 可愛小圓耳（白色立體 + #F6B5B0 粉紅耳內）
+        const earSides = [-1, 1];
+        for (let i = 0; i < earSides.length; i++) {
+          const side = earSides[i];
+          g.save();
+          g.translate(side * 15.8, -15.6);
+          g.rotate(side * 0.28);
+
+          const earGrad = g.createRadialGradient(-1.5, -2, 1, 0, 0, 7.2);
+          earGrad.addColorStop(0, whiteLight);
+          earGrad.addColorStop(0.68, whiteMid);
+          earGrad.addColorStop(1, whiteShade);
+          g.fillStyle = earGrad;
+          g.beginPath();
+          g.ellipse(0, 0, 6.8, 5.8, 0, 0, Math.PI * 2);
+          g.fill();
+
+          const innerGrad = g.createRadialGradient(0, -0.6, 0.5, 0, 0.4, 4.0);
+          innerGrad.addColorStop(0, COLORS.HAMSTER_BELLY);
+          innerGrad.addColorStop(1, COLORS.POLAR_EAR_INNER);
+          g.fillStyle = innerGrad;
+          g.beginPath();
+          g.ellipse(side * 0.4, -0.3, 3.8, 2.9, 0, 0, Math.PI * 2);
+          g.fill();
+
+          g.restore();
+        }
+
+        // 臉部表情（一般：黑色圓眼+白高光；開心：彎月笑眼 + #FF8FA3 腮紅）
+        if (isHappy) {
+          for (let i = 0; i < earSides.length; i++) {
+            const side = earSides[i];
+            const bx = side * 12.6;
+            const by = -16.5;
+            const blushGrad = g.createRadialGradient(bx, by, 1, bx, by, 5.4);
+            blushGrad.addColorStop(0, COLORS.HAMSTER_BLUSH);
+            blushGrad.addColorStop(1, 'rgba(255, 143, 163, 0)');
+            g.fillStyle = blushGrad;
+            g.beginPath();
+            g.ellipse(bx, by, 5.4, 3.5, 0, 0, Math.PI * 2);
+            g.fill();
+          }
+
+          g.strokeStyle = COLORS.POLAR_NOSE;
+          g.lineWidth = 2.6;
+          g.lineCap = 'round';
+          g.beginPath();
+          g.arc(-8.0, -19.5, 3.5, Math.PI * 1.12, Math.PI * 1.88);
+          g.stroke();
+          g.beginPath();
+          g.arc(8.0, -19.5, 3.5, Math.PI * 1.12, Math.PI * 1.88);
+          g.stroke();
+        } else {
+          for (let i = 0; i < earSides.length; i++) {
+            const side = earSides[i];
+            const ex = side * 8.2;
+            const ey = -20.2;
+            g.fillStyle = COLORS.POLAR_NOSE;
+            g.beginPath();
+            g.arc(ex, ey, 3.1, 0, Math.PI * 2);
+            g.fill();
+
+            g.fillStyle = COLORS.HAMSTER_EYE_SHINE;
+            g.beginPath();
+            g.arc(ex - 1.0, ey - 1.0, 1.15, 0, Math.PI * 2);
+            g.fill();
+          }
+        }
+
+        // 黑色立體小鼻頭（#1F1F26 帶微高光）
+        const noseGrad = g.createRadialGradient(-0.9, -26.8, 0.4, 0, -25.8, 4.2);
+        noseGrad.addColorStop(0, '#4E5266');
+        noseGrad.addColorStop(0.5, COLORS.POLAR_NOSE);
+        noseGrad.addColorStop(1, '#121218');
+        g.fillStyle = noseGrad;
+        g.beginPath();
+        g.ellipse(0, -25.8, 3.9, 2.8, 0, 0, Math.PI * 2);
+        g.fill();
+
+        g.restore();
+        return off;
+      }
+
+      // 3-6A. 預渲染障礙物「仙人掌」（6 款變化，維持現有造型）
+      function drawSoftCactusArm(g, trunkHalfW, arm, side) {
+        const r = arm.thick * 0.5;
+        const elbowX = side * (trunkHalfW + arm.reach - r);
+        const horizY = arm.yOffset;
+        const topY = horizY - arm.upLen;
+
+        const hGrad = g.createLinearGradient(0, horizY - r, 0, horizY + r);
+        hGrad.addColorStop(0, COLORS.CACTUS_LIGHT);
+        hGrad.addColorStop(0.55, COLORS.CACTUS_MID);
+        hGrad.addColorStop(1, COLORS.CACTUS_DARK);
+        g.fillStyle = hGrad;
+        if (side === -1) {
+          traceRoundedRect(g, elbowX - r, horizY - r, arm.reach + 4, arm.thick, r);
+        } else {
+          traceRoundedRect(g, trunkHalfW - 4, horizY - r, arm.reach + 4, arm.thick, r);
+        }
+        g.fill();
+
+        const vGrad = g.createLinearGradient(elbowX - r, 0, elbowX + r, 0);
+        vGrad.addColorStop(0, COLORS.CACTUS_LIGHT);
+        vGrad.addColorStop(0.5, COLORS.CACTUS_MID);
+        vGrad.addColorStop(1, COLORS.CACTUS_DARK);
+        g.fillStyle = vGrad;
+        traceRoundedRect(g, elbowX - r, topY, arm.thick, arm.upLen + r, r);
+        g.fill();
+
+        const tipHi = g.createRadialGradient(elbowX - r * 0.25, topY + r * 0.6, 0.5, elbowX, topY + r, r);
+        tipHi.addColorStop(0, 'rgba(255, 255, 255, 0.32)');
+        tipHi.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        g.fillStyle = tipHi;
+        g.beginPath();
+        g.arc(elbowX, topY + r, r, 0, Math.PI * 2);
+        g.fill();
+
+        g.strokeStyle = COLORS.CACTUS_SPINE;
+        g.lineWidth = 1.4;
+        g.lineCap = 'round';
+        const outerX = elbowX + side * r;
+        const midY = topY + arm.upLen * 0.44;
+        g.beginPath();
+        g.moveTo(outerX, midY);
+        g.lineTo(outerX + side * 3.2, midY - 1.6);
+        g.moveTo(elbowX, topY);
+        g.lineTo(elbowX, topY - 3.0);
+        g.stroke();
+      }
+
+      function drawCactusPinkFlower(g, x, y) {
+        g.save();
+        g.translate(x, y);
+        for (let i = 0; i < 5; i++) {
+          const angle = (Math.PI * 2 * i) / 5 - Math.PI * 0.5;
+          g.save();
+          g.rotate(angle);
+          const pGrad = g.createRadialGradient(-0.8, -3.5, 0.5, 0, -3.5, 4.4);
+          pGrad.addColorStop(0, COLORS.CACTUS_FLOWER_LIGHT);
+          pGrad.addColorStop(0.55, COLORS.CACTUS_FLOWER_PETAL);
+          pGrad.addColorStop(1, COLORS.HAMSTER_NOSE_SHADE);
+          g.fillStyle = pGrad;
+          g.beginPath();
+          g.ellipse(0, -4.2, 3.1, 4.3, 0, 0, Math.PI * 2);
+          g.fill();
+          g.restore();
+        }
+        const cGrad = g.createRadialGradient(-0.6, -0.6, 0.4, 0, 0, 3);
+        cGrad.addColorStop(0, '#FFFFFF');
+        cGrad.addColorStop(0.5, COLORS.CACTUS_FLOWER_CENTER);
+        cGrad.addColorStop(1, COLORS.HAMSTER_HAPPY_ORANGE);
+        g.fillStyle = cGrad;
+        g.beginPath();
+        g.arc(0, 0, 2.8, 0, Math.PI * 2);
+        g.fill();
+        g.restore();
+      }
+
+      function buildCactusVariant(spec) {
+        const off = createOffscreen(84, 78);
+        const g = off.ctx;
+        const cx = 42;
+        const cy = 44;
+        const halfW = spec.trunkW * 0.5;
+        const halfH = spec.height * 0.5;
+
+        g.save();
+        g.translate(cx, cy);
+
+        if (spec.leftArm) drawSoftCactusArm(g, halfW, spec.leftArm, -1);
+        if (spec.rightArm) drawSoftCactusArm(g, halfW, spec.rightArm, 1);
+
+        const trunkGrad = g.createLinearGradient(-halfW, 0, halfW, 0);
+        trunkGrad.addColorStop(0, COLORS.CACTUS_LIGHT);
+        trunkGrad.addColorStop(0.46, COLORS.CACTUS_MID);
+        trunkGrad.addColorStop(1, COLORS.CACTUS_DARK);
+        g.fillStyle = trunkGrad;
+        traceRoundedRect(g, -halfW, -halfH, spec.trunkW, spec.height, halfW);
+        g.fill();
+
+        g.save();
+        traceRoundedRect(g, -halfW, -halfH, spec.trunkW, spec.height, halfW);
+        g.clip();
+
+        g.strokeStyle = COLORS.CACTUS_RIB_DARK;
+        g.lineWidth = 1.6;
+        g.beginPath();
+        g.moveTo(halfW * 0.25, -halfH + 4);
+        g.lineTo(halfW * 0.25, halfH - 4);
+        g.stroke();
+
+        g.strokeStyle = COLORS.CACTUS_RIB_LIGHT;
+        g.lineWidth = 2.0;
+        g.beginPath();
+        g.moveTo(-halfW * 0.42, -halfH + 5);
+        g.lineTo(-halfW * 0.42, halfH - 5);
+        g.stroke();
+
+        const capHi = g.createRadialGradient(-halfW * 0.28, -halfH + halfW * 0.6, 1, -halfW * 0.2, -halfH + halfW * 0.7, halfW);
+        capHi.addColorStop(0, 'rgba(255, 255, 255, 0.34)');
+        capHi.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        g.fillStyle = capHi;
+        g.beginPath();
+        g.arc(-halfW * 0.2, -halfH + halfW * 0.7, halfW, 0, Math.PI * 2);
+        g.fill();
+
+        g.strokeStyle = 'rgba(220, 255, 224, 0.36)';
+        g.lineWidth = 1.8;
+        g.beginPath();
+        g.moveTo(-halfW + 1.2, -halfH + halfW);
+        g.lineTo(-halfW + 1.2, halfH - halfW * 0.6);
+        g.stroke();
+
+        g.restore();
+
+        g.strokeStyle = COLORS.CACTUS_SPINE;
+        g.lineWidth = 1.5;
+        g.lineCap = 'round';
+        g.beginPath();
+        g.moveTo(-halfW, -halfH * 0.42);
+        g.lineTo(-halfW - 3.4, -halfH * 0.42 - 1.8);
+        g.moveTo(-halfW, halfH * 0.3);
+        g.lineTo(-halfW - 3.4, halfH * 0.3 - 1.4);
+        g.moveTo(halfW, -halfH * 0.18);
+        g.lineTo(halfW + 3.4, -halfH * 0.18 - 1.8);
+        g.moveTo(halfW, halfH * 0.42);
+        g.lineTo(halfW + 3.4, halfH * 0.42 - 1.4);
+        g.moveTo(-3.5, -halfH * 0.12);
+        g.lineTo(-5.2, -halfH * 0.12 - 1.8);
+        g.moveTo(3.5, halfH * 0.16);
+        g.lineTo(5.2, halfH * 0.16 - 1.8);
+        g.stroke();
+
+        if (spec.hasFlower) {
+          drawCactusPinkFlower(g, 0, -halfH - 1.5);
+        } else {
+          g.beginPath();
+          g.moveTo(-3, -halfH + 1);
+          g.lineTo(-4.8, -halfH - 2.8);
+          g.moveTo(3, -halfH + 1);
+          g.lineTo(4.8, -halfH - 2.8);
+          g.stroke();
+        }
+
+        g.restore();
+
+        return {
+          canvas: off.canvas,
+          w: off.w,
+          h: off.h,
+          anchorX: cx,
+          anchorY: cy,
+          shadowW: 56,
+          shadowYOffset: 24
+        };
+      }
+
+      function buildAllCactusSprites() {
+        const specs = [
+          { trunkW: 25, height: 54, hasFlower: true, leftArm: { reach: 15, thick: 11, upLen: 18, yOffset: -2 }, rightArm: { reach: 14, thick: 11, upLen: 16, yOffset: 8 } },
+          { trunkW: 24, height: 50, hasFlower: false, leftArm: { reach: 16, thick: 11, upLen: 17, yOffset: 4 }, rightArm: null },
+          { trunkW: 24, height: 52, hasFlower: true, leftArm: null, rightArm: { reach: 16, thick: 11, upLen: 19, yOffset: 2 } },
+          { trunkW: 26, height: 56, hasFlower: false, leftArm: { reach: 14, thick: 11, upLen: 16, yOffset: 7 }, rightArm: { reach: 15, thick: 11, upLen: 19, yOffset: -4 } },
+          { trunkW: 23, height: 49, hasFlower: true, leftArm: { reach: 14, thick: 10, upLen: 15, yOffset: -3 }, rightArm: { reach: 13, thick: 10, upLen: 15, yOffset: 6 } },
+          { trunkW: 25, height: 51, hasFlower: false, leftArm: null, rightArm: { reach: 15, thick: 11, upLen: 16, yOffset: 5 } }
+        ];
+        return specs.map(buildCactusVariant);
+      }
+
+      // 3-6B. 預渲染障礙物「竹子」（2~3 根並排竹竿 + 竹節 + 頂部竹葉，6 款變化）
+      function drawBambooLeaf(g, x, y, angle, len) {
+        g.save();
+        g.translate(x, y);
+        g.rotate(angle);
+        const lGrad = g.createLinearGradient(0, -3, len, 3);
+        lGrad.addColorStop(0, COLORS.BAMBOO_LIGHT);
+        lGrad.addColorStop(0.6, COLORS.BAMBOO_MID);
+        lGrad.addColorStop(1, COLORS.BAMBOO_DARK);
+        g.fillStyle = lGrad;
+        g.beginPath();
+        g.moveTo(0, 0);
+        g.quadraticCurveTo(len * 0.45, -4.6, len, 0);
+        g.quadraticCurveTo(len * 0.45, 4.4, 0, 0);
+        g.closePath();
+        g.fill();
+        g.restore();
+      }
+
+      function buildBambooVariant(stalks) {
+        const off = createOffscreen(84, 78);
+        const g = off.ctx;
+        const cx = 42;
+        const cy = 44;
+
+        g.save();
+        g.translate(cx, cy);
+
+        for (let i = 0; i < stalks.length; i++) {
+          const st = stalks[i];
+          const halfW = st.w * 0.5;
+          const bottomY = 26;
+          const topY = bottomY - st.h;
+
+          g.save();
+          g.translate(st.x, bottomY);
+          g.rotate(st.tilt);
+
+          // 圓柱體積漸層（受光 #8FD28A -> 中間 #6FB86B -> 背光 #3B7A45）
+          const sGrad = g.createLinearGradient(-halfW, 0, halfW, 0);
+          sGrad.addColorStop(0, COLORS.BAMBOO_LIGHT);
+          sGrad.addColorStop(0.48, COLORS.BAMBOO_MID);
+          sGrad.addColorStop(1, COLORS.BAMBOO_DARK);
+          g.fillStyle = sGrad;
+          traceRoundedRect(g, -halfW, -st.h, st.w, st.h, Math.min(4.5, halfW * 0.7));
+          g.fill();
+
+          // 左側細微 rim light
+          g.strokeStyle = 'rgba(232, 255, 224, 0.48)';
+          g.lineWidth = 1.4;
+          g.beginPath();
+          g.moveTo(-halfW + 1.3, -st.h + 4);
+          g.lineTo(-halfW + 1.3, -4);
+          g.stroke();
+
+          // 竹節環線（#3B7A45 + 淺亮緣）
+          const segCount = 3;
+          for (let s = 1; s < segCount; s++) {
+            const ny = -st.h * (s / segCount);
+            g.strokeStyle = COLORS.BAMBOO_DARK;
+            g.lineWidth = 2.2;
+            g.lineCap = 'round';
+            g.beginPath();
+            g.moveTo(-halfW - 0.9, ny);
+            g.lineTo(halfW + 0.9, ny);
+            g.stroke();
+
+            g.strokeStyle = COLORS.BAMBOO_NODE_HIGHLIGHT;
+            g.lineWidth = 1.2;
+            g.beginPath();
+            g.moveTo(-halfW, ny - 1.5);
+            g.lineTo(halfW * 0.6, ny - 1.5);
+            g.stroke();
+          }
+
+          // 頂端切口高光
+          g.fillStyle = COLORS.BAMBOO_LIGHT;
+          g.beginPath();
+          g.ellipse(0, -st.h + 1.5, halfW * 0.85, 2.3, 0, 0, Math.PI * 2);
+          g.fill();
+
+          // 頂部竹葉
+          if (st.leavesLeft) {
+            drawBambooLeaf(g, -halfW * 0.6, -st.h + 5, -2.55, 13);
+            drawBambooLeaf(g, -halfW * 0.4, -st.h + 10, -2.95, 11);
+          }
+          if (st.leavesRight) {
+            drawBambooLeaf(g, halfW * 0.6, -st.h + 4, -0.55, 13);
+            drawBambooLeaf(g, halfW * 0.5, -st.h + 9, -0.15, 11);
+          }
+
+          g.restore();
+        }
+
+        g.restore();
+
+        return {
+          canvas: off.canvas,
+          w: off.w,
+          h: off.h,
+          anchorX: cx,
+          anchorY: cy,
+          shadowW: 60,
+          shadowYOffset: 24
+        };
+      }
+
+      function buildAllBambooSprites() {
+        const configs = [
+          [
+            { x: -16, w: 12, h: 48, tilt: -0.05, leavesLeft: true, leavesRight: false },
+            { x: 0, w: 14, h: 55, tilt: 0.01, leavesLeft: false, leavesRight: true },
+            { x: 16, w: 12, h: 45, tilt: 0.06, leavesLeft: false, leavesRight: true }
+          ],
+          [
+            { x: -11, w: 15, h: 54, tilt: -0.04, leavesLeft: true, leavesRight: false },
+            { x: 11, w: 14, h: 47, tilt: 0.05, leavesLeft: false, leavesRight: true }
+          ],
+          [
+            { x: -15, w: 13, h: 53, tilt: -0.03, leavesLeft: true, leavesRight: false },
+            { x: 1, w: 12, h: 46, tilt: 0.02, leavesLeft: false, leavesRight: false },
+            { x: 16, w: 14, h: 51, tilt: 0.04, leavesLeft: false, leavesRight: true }
+          ],
+          [
+            { x: -12, w: 14, h: 48, tilt: -0.06, leavesLeft: true, leavesRight: false },
+            { x: 10, w: 15, h: 55, tilt: 0.03, leavesLeft: true, leavesRight: true }
+          ],
+          [
+            { x: -16, w: 11, h: 44, tilt: -0.05, leavesLeft: true, leavesRight: false },
+            { x: -1, w: 14, h: 52, tilt: -0.01, leavesLeft: false, leavesRight: true },
+            { x: 15, w: 13, h: 49, tilt: 0.05, leavesLeft: false, leavesRight: true }
+          ],
+          [
+            { x: -10, w: 15, h: 52, tilt: -0.02, leavesLeft: true, leavesRight: false },
+            { x: 12, w: 13, h: 50, tilt: 0.05, leavesLeft: false, leavesRight: true }
+          ]
+        ];
+        return configs.map(buildBambooVariant);
+      }
+
+      // 3-6C. 預渲染障礙物「壯漢」（原創可愛搞笑健美先生、雙手抱胸，6 款變化，寬度嚴格 < 70% 車道）
+      function buildStrongmanVariant(spec) {
+        const off = createOffscreen(84, 78);
+        const g = off.ctx;
+        const cx = 42;
+        const cy = 44;
+
+        const skin = COLORS.STRONGMAN_SKINS[spec.skinIdx];
+        const skinShade = COLORS.STRONGMAN_SKIN_SHADES[spec.skinIdx];
+        const tankLight = COLORS.STRONGMAN_TANK_LIGHTS[spec.tankIdx];
+        const tankMid = COLORS.STRONGMAN_TANKS[spec.tankIdx];
+        const tankDark = COLORS.STRONGMAN_TANK_DARKS[spec.tankIdx];
+
+        g.save();
+        g.translate(cx, cy);
+
+        // 1. 穩重雙腿與運動鞋
+        const legGrad = g.createLinearGradient(-12, 14, 12, 26);
+        legGrad.addColorStop(0, skin);
+        legGrad.addColorStop(1, skinShade);
+        g.fillStyle = legGrad;
+        traceRoundedRect(g, -11.5, 15, 8.5, 11, 4);
+        g.fill();
+        traceRoundedRect(g, 3, 15, 8.5, 11, 4);
+        g.fill();
+
+        // 可愛圓鞋
+        g.fillStyle = COLORS.STRONGMAN_SHORTS_DARK;
+        g.beginPath();
+        g.ellipse(-7.5, 25.5, 5.5, 3.2, 0, 0, Math.PI * 2);
+        g.ellipse(7.5, 25.5, 5.5, 3.2, 0, 0, Math.PI * 2);
+        g.fill();
+
+        // 2. 短褲（#444A5A 軟質立體漸層）
+        const shortGrad = g.createLinearGradient(-14, 9, 14, 19);
+        shortGrad.addColorStop(0, '#5A6175');
+        shortGrad.addColorStop(0.55, COLORS.STRONGMAN_SHORTS);
+        shortGrad.addColorStop(1, COLORS.STRONGMAN_SHORTS_DARK);
+        g.fillStyle = shortGrad;
+        traceRoundedRect(g, -13.5, 8.5, 27, 10.5, 4.5);
+        g.fill();
+
+        // 3. 誇張寬肩與粗壯雙臂（圓潤肌肉感）
+        const shoulderGradL = g.createRadialGradient(-20, -4, 2, -18, -2, 13);
+        shoulderGradL.addColorStop(0, '#FFE4C7');
+        shoulderGradL.addColorStop(0.45, skin);
+        shoulderGradL.addColorStop(1, skinShade);
+        g.fillStyle = shoulderGradL;
+        g.beginPath();
+        g.ellipse(-19.5, -1.5, 10.5, 9.2, -0.25, 0, Math.PI * 2);
+        g.fill();
+
+        const shoulderGradR = g.createRadialGradient(16, -4, 2, 19, -1, 13);
+        shoulderGradR.addColorStop(0, '#FFE4C7');
+        shoulderGradR.addColorStop(0.45, skin);
+        shoulderGradR.addColorStop(1, skinShade);
+        g.fillStyle = shoulderGradR;
+        g.beginPath();
+        g.ellipse(19.5, -1.5, 10.5, 9.2, 0.25, 0, Math.PI * 2);
+        g.fill();
+
+        // 4. 倒梯形寬胸無袖背心（三色隨機）
+        const torsoGrad = g.createLinearGradient(-19, -10, 19, 11);
+        torsoGrad.addColorStop(0, tankLight);
+        torsoGrad.addColorStop(0.52, tankMid);
+        torsoGrad.addColorStop(1, tankDark);
+        g.fillStyle = torsoGrad;
+        g.beginPath();
+        g.moveTo(-19, -10);
+        g.quadraticCurveTo(0, -13, 19, -10);
+        g.lineTo(14.5, 11);
+        g.quadraticCurveTo(0, 13, -14.5, 11);
+        g.closePath();
+        g.fill();
+
+        // 背心領口（露出胸肌領口）
+        g.fillStyle = skin;
+        g.beginPath();
+        g.arc(0, -10.5, 7.2, 0, Math.PI);
+        g.fill();
+
+        // 5. 雙手抱胸前臂（可愛圓滾滾交疊姿勢）
+        const armGrad1 = g.createLinearGradient(-22, -2, 16, 8);
+        armGrad1.addColorStop(0, '#FFE4C7');
+        armGrad1.addColorStop(0.5, skin);
+        armGrad1.addColorStop(1, skinShade);
+        g.fillStyle = armGrad1;
+        // 下層抱臂（從右往左）
+        g.save();
+        g.translate(1, 3);
+        g.rotate(-0.14);
+        traceRoundedRect(g, -20, -4.8, 39, 9.6, 4.8);
+        g.fill();
+        g.restore();
+
+        // 上層抱臂（從左往右）
+        g.save();
+        g.translate(-1, 2);
+        g.rotate(0.14);
+        traceRoundedRect(g, -20, -4.8, 39, 9.6, 4.8);
+        g.fill();
+        // 抱胸高光
+        g.fillStyle = 'rgba(255, 255, 255, 0.28)';
+        g.beginPath();
+        g.ellipse(-6, -1.8, 9, 2.2, 0, 0, Math.PI * 2);
+        g.fill();
+        g.restore();
+
+        // 6. 圓潤頭部（表情得意又搞笑可愛）
+        const headGrad = g.createRadialGradient(-3.5, -20, 2, 0, -17, 13);
+        headGrad.addColorStop(0, '#FFE8CE');
+        headGrad.addColorStop(0.58, skin);
+        headGrad.addColorStop(1, skinShade);
+        g.fillStyle = headGrad;
+        g.beginPath();
+        g.ellipse(0, -17.5, 10.6, 9.8, 0, 0, Math.PI * 2);
+        g.fill();
+
+        // 兩隻可愛小耳朵
+        g.fillStyle = skin;
+        g.beginPath();
+        g.arc(-10.5, -17.2, 2.8, 0, Math.PI * 2);
+        g.arc(10.5, -17.2, 2.8, 0, Math.PI * 2);
+        g.fill();
+
+        // 髮型變化（蓬鬆捲髮／飛機頭／亮晶晶可愛光頭）
+        if (spec.hairStyle === 0) {
+          const hGrad = g.createRadialGradient(-2, -27, 1, 0, -25, 11);
+          hGrad.addColorStop(0, COLORS.STRONGMAN_HAIR_HIGHLIGHT);
+          hGrad.addColorStop(1, COLORS.STRONGMAN_HAIR);
+          g.fillStyle = hGrad;
+          g.beginPath();
+          g.ellipse(0, -25.5, 9.5, 4.8, -0.1, 0, Math.PI * 2);
+          g.fill();
+        } else if (spec.hairStyle === 1) {
+          const hGrad = g.createLinearGradient(-10, -28, 10, -22);
+          hGrad.addColorStop(0, COLORS.STRONGMAN_HAIR_HIGHLIGHT);
+          hGrad.addColorStop(1, COLORS.STRONGMAN_HAIR);
+          g.fillStyle = hGrad;
+          g.beginPath();
+          g.arc(0, -21, 10.2, Math.PI * 1.08, Math.PI * 1.92);
+          g.closePath();
+          g.fill();
+        } else {
+          // 可愛光頭小高光
+          g.fillStyle = 'rgba(255, 255, 255, 0.55)';
+          g.beginPath();
+          g.ellipse(-3.2, -23.2, 3.6, 1.8, -0.35, 0, Math.PI * 2);
+          g.fill();
+        }
+
+        // 粗粗得意眉毛 + 亮晶晶小眼睛
+        g.strokeStyle = COLORS.STRONGMAN_HAIR;
+        g.lineWidth = 2.0;
+        g.lineCap = 'round';
+        g.beginPath();
+        g.moveTo(-6.8, -20.6);
+        g.lineTo(-2.6, -21.2);
+        g.moveTo(2.6, -21.2);
+        g.lineTo(6.8, -20.6);
+        g.stroke();
+
+        g.fillStyle = '#23202A';
+        g.beginPath();
+        g.arc(-4.2, -18.2, 1.8, 0, Math.PI * 2);
+        g.arc(4.2, -18.2, 1.8, 0, Math.PI * 2);
+        g.fill();
+
+        g.fillStyle = '#FFFFFF';
+        g.beginPath();
+        g.arc(-4.7, -18.8, 0.65, 0, Math.PI * 2);
+        g.arc(3.7, -18.8, 0.65, 0, Math.PI * 2);
+        g.fill();
+
+        // 誇張有趣的得意大笑（白牙彎笑）
+        g.fillStyle = '#FFFFFF';
+        g.beginPath();
+        g.arc(0, -14.2, 4.6, 0.08 * Math.PI, 0.92 * Math.PI);
+        g.closePath();
+        g.fill();
+
+        // 邊緣微光
+        g.strokeStyle = 'rgba(255, 246, 232, 0.45)';
+        g.lineWidth = 1.6;
+        g.beginPath();
+        g.arc(-19.5, -1.5, 9.6, Math.PI * 0.95, Math.PI * 1.55);
+        g.stroke();
+
+        g.restore();
+
+        return {
+          canvas: off.canvas,
+          w: off.w,
+          h: off.h,
+          anchorX: cx,
+          anchorY: cy,
+          shadowW: 60,
+          shadowYOffset: 25
+        };
+      }
+
+      function buildAllStrongmanSprites() {
+        const specs = [
+          { tankIdx: 0, skinIdx: 0, hairStyle: 0 },
+          { tankIdx: 1, skinIdx: 1, hairStyle: 1 },
+          { tankIdx: 2, skinIdx: 2, hairStyle: 2 },
+          { tankIdx: 0, skinIdx: 2, hairStyle: 1 },
+          { tankIdx: 1, skinIdx: 0, hairStyle: 2 },
+          { tankIdx: 2, skinIdx: 1, hairStyle: 0 }
+        ];
+        return specs.map(buildStrongmanVariant);
+      }
+
+      // 3-7A. 預渲染得分物「葵花子」（維持現有造型）
+      function buildSeedSprite() {
+        const off = createOffscreen(34, 38);
+        const g = off.ctx;
+        const cx = 17;
+        const cy = 19;
+        const rx = CONFIG.COLLECTIBLE_BOX_WIDTH * 0.5;
+        const ry = CONFIG.COLLECTIBLE_BOX_HEIGHT * 0.5;
+
+        g.save();
+        g.translate(cx, cy);
+
+        function traceTeardrop() {
+          g.beginPath();
+          g.moveTo(0, -ry);
+          g.bezierCurveTo(rx * 1.16, -ry * 0.22, rx * 1.14, ry * 0.92, 0, ry);
+          g.bezierCurveTo(-rx * 1.14, ry * 0.92, -rx * 1.16, -ry * 0.22, 0, -ry);
+          g.closePath();
+        }
+
+        traceTeardrop();
+        g.fillStyle = COLORS.SEED_DARK;
+        g.fill();
+
+        g.save();
+        traceTeardrop();
+        g.clip();
+
+        g.strokeStyle = COLORS.SEED_LIGHT;
+        g.lineCap = 'round';
+        g.lineWidth = 2.6;
+        g.beginPath();
+        g.moveTo(0, -ry + 1);
+        g.lineTo(0, ry - 1);
+        g.stroke();
+
+        g.lineWidth = 2.2;
+        g.beginPath();
+        g.moveTo(-0.8, -ry + 1);
+        g.quadraticCurveTo(-rx * 0.82, 0, -rx * 0.48, ry);
+        g.stroke();
+
+        g.beginPath();
+        g.moveTo(0.8, -ry + 1);
+        g.quadraticCurveTo(rx * 0.82, 0, rx * 0.48, ry);
+        g.stroke();
+
+        const shadeGrad = g.createLinearGradient(-rx, -ry, rx, ry);
+        shadeGrad.addColorStop(0, 'rgba(255, 255, 255, 0.16)');
+        shadeGrad.addColorStop(0.55, 'rgba(0, 0, 0, 0)');
+        shadeGrad.addColorStop(1, COLORS.SEED_SHADE);
+        g.fillStyle = shadeGrad;
+        g.fillRect(-rx - 2, -ry - 2, rx * 2 + 4, ry * 2 + 4);
+
+        const hiGrad = g.createRadialGradient(-rx * 0.34, -ry * 0.18, 0.5, -rx * 0.3, -ry * 0.12, rx * 0.85);
+        hiGrad.addColorStop(0, 'rgba(255, 255, 255, 0.62)');
+        hiGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        g.fillStyle = hiGrad;
+        g.beginPath();
+        g.ellipse(-rx * 0.3, -ry * 0.12, rx * 0.48, ry * 0.42, -0.25, 0, Math.PI * 2);
+        g.fill();
+
+        g.restore();
+
+        g.strokeStyle = 'rgba(255, 250, 236, 0.42)';
+        g.lineWidth = 1.1;
+        traceTeardrop();
+        g.stroke();
+
+        g.restore();
+        return off;
+      }
+
+      // 3-7B. 預渲染得分物「竹筍」（圓錐層疊筍殼 + 淡綠尖端，視覺外框與葵花子相近）
+      function buildShootSprite() {
+        const off = createOffscreen(34, 38);
+        const g = off.ctx;
+        const cx = 17;
+        const cy = 19;
+
+        g.save();
+        g.translate(cx, cy);
+
+        function traceCone() {
+          g.beginPath();
+          g.moveTo(0, -13);
+          g.bezierCurveTo(6.5, -5, 10.5, 4.5, 9.5, 10.5);
+          g.quadraticCurveTo(0, 14, -9.5, 10.5);
+          g.bezierCurveTo(-10.5, 4.5, -6.5, -5, 0, -13);
+          g.closePath();
+        }
+
+        // 嫩綠尖端與筍體基底漸層
+        traceCone();
+        const baseGrad = g.createLinearGradient(-10, -12, 10, 12);
+        baseGrad.addColorStop(0, COLORS.SHOOT_TIP);
+        baseGrad.addColorStop(0.32, COLORS.SHOOT_SHELL);
+        baseGrad.addColorStop(1, COLORS.SHOOT_DARK);
+        g.fillStyle = baseGrad;
+        g.fill();
+
+        // 裁切內部繪製層層疊疊的筍殼與細紋
+        g.save();
+        traceCone();
+        g.clip();
+
+        // 尖端嫩綠小帽（#B5D98A）
+        const tipGrad = g.createLinearGradient(-4, -13, 5, -4);
+        tipGrad.addColorStop(0, COLORS.SHOOT_TIP);
+        tipGrad.addColorStop(1, COLORS.SHOOT_TIP_DARK);
+        g.fillStyle = tipGrad;
+        g.beginPath();
+        g.moveTo(0, -13.5);
+        g.lineTo(6.5, -4.5);
+        g.quadraticCurveTo(0, -2.5, -6.5, -4.5);
+        g.closePath();
+        g.fill();
+
+        // 中層斜交筍殼（左右兩片）
+        const huskGrad1 = g.createLinearGradient(-9, -4, 7, 10);
+        huskGrad1.addColorStop(0, COLORS.SHOOT_SHELL);
+        huskGrad1.addColorStop(1, COLORS.SHOOT_DARK);
+        g.fillStyle = huskGrad1;
+        g.beginPath();
+        g.moveTo(-9, 12);
+        g.quadraticCurveTo(-5, -2, 4, -5);
+        g.lineTo(10, 12);
+        g.closePath();
+        g.fill();
+
+        const huskGrad2 = g.createLinearGradient(-10, 1, 8, 13);
+        huskGrad2.addColorStop(0, '#F3E3B8');
+        huskGrad2.addColorStop(0.6, COLORS.SHOOT_SHELL);
+        huskGrad2.addColorStop(1, COLORS.SHOOT_DARK);
+        g.fillStyle = huskGrad2;
+        g.beginPath();
+        g.moveTo(-10, 12);
+        g.quadraticCurveTo(-4, 1, -2, -1);
+        g.quadraticCurveTo(5, 4, 10, 12);
+        g.closePath();
+        g.fill();
+
+        // 筍殼交界紋路（#8A6A3A）
+        g.strokeStyle = COLORS.SHOOT_LINE;
+        g.lineWidth = 1.2;
+        g.lineCap = 'round';
+        g.beginPath();
+        g.moveTo(-6, -3.5);
+        g.quadraticCurveTo(1, 0, 8.5, 7.5);
+        g.moveTo(6.5, -2);
+        g.quadraticCurveTo(-1, 2, -8.5, 9);
+        g.moveTo(-2, 4);
+        g.lineTo(-4, 11.5);
+        g.moveTo(2.5, 4.5);
+        g.lineTo(4.5, 11.5);
+        g.stroke();
+
+        // 左上柔和高光
+        const hiGrad = g.createRadialGradient(-3.2, -3, 0.5, -2.5, -1, 7.5);
+        hiGrad.addColorStop(0, 'rgba(255, 255, 255, 0.45)');
+        hiGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        g.fillStyle = hiGrad;
+        g.beginPath();
+        g.ellipse(-2.8, -1.5, 4.5, 6.5, -0.2, 0, Math.PI * 2);
+        g.fill();
+
+        g.restore();
+
+        // 細微受光邊緣微光
+        g.strokeStyle = 'rgba(255, 250, 232, 0.48)';
+        g.lineWidth = 1.1;
+        traceCone();
+        g.stroke();
+
+        g.restore();
+        return off;
+      }
+
+      // 3-7C. 預渲染得分物「小女孩」（友善歡樂雙馬尾小夥伴，外框大小與葵花子相近）
+      function buildGirlSprite(isWavePose) {
+        const off = createOffscreen(36, 40);
+        const g = off.ctx;
+        const cx = 18;
+        const cy = 20;
+
+        g.save();
+        g.translate(cx, cy);
+
+        // 1. 可愛雙馬尾（左右蓬鬆丸子／馬尾 + 黃色小髮圈）
+        const hairGrad = g.createRadialGradient(-1.5, -1.5, 0.5, 0, 0, 5.5);
+        hairGrad.addColorStop(0, COLORS.GIRL_HAIR_LIGHT);
+        hairGrad.addColorStop(1, COLORS.GIRL_HAIR);
+
+        const sides = [-1, 1];
+        for (let i = 0; i < sides.length; i++) {
+          const s = sides[i];
+          g.save();
+          g.translate(s * 9.2, -7.2);
+          g.rotate(s * (isWavePose ? 0.25 : 0.1));
+          g.fillStyle = hairGrad;
+          g.beginPath();
+          g.ellipse(0, 0, 4.2, 4.8, 0, 0, Math.PI * 2);
+          g.fill();
+
+          // 小髮圈
+          g.fillStyle = COLORS.GIRL_TIE;
+          g.beginPath();
+          g.arc(-s * 2.4, 0.4, 1.6, 0, Math.PI * 2);
+          g.fill();
+          g.restore();
+        }
+
+        // 2. 高舉揮手的可愛小手臂
+        g.strokeStyle = COLORS.GIRL_SKIN;
+        g.lineWidth = 3.2;
+        g.lineCap = 'round';
+        const armLift = isWavePose ? -11.5 : -9.2;
+        const armOut = isWavePose ? 11.2 : 10.2;
+        g.beginPath();
+        g.moveTo(-5.2, 2.2);
+        g.quadraticCurveTo(-9.5, -2.5, -armOut, armLift);
+        g.moveTo(5.2, 2.2);
+        g.quadraticCurveTo(9.5, -2.5, armOut, armLift);
+        g.stroke();
+
+        // 3. 可愛連身裙（#F59FBF 軟質立體漸層 + 白色小領口）
+        const dressGrad = g.createLinearGradient(-8, 0, 8, 13);
+        dressGrad.addColorStop(0, COLORS.GIRL_DRESS_LIGHT);
+        dressGrad.addColorStop(0.55, COLORS.GIRL_DRESS);
+        dressGrad.addColorStop(1, COLORS.GIRL_DRESS_DARK);
+        g.fillStyle = dressGrad;
+        g.beginPath();
+        g.moveTo(-4.8, 0.5);
+        g.lineTo(4.8, 0.5);
+        g.lineTo(8.5, 11.5);
+        g.quadraticCurveTo(0, 14, -8.5, 11.5);
+        g.closePath();
+        g.fill();
+
+        // 白色可愛小圓領
+        g.fillStyle = COLORS.GIRL_COLLAR;
+        g.beginPath();
+        g.ellipse(-2.3, 1.5, 2.6, 1.5, 0.25, 0, Math.PI * 2);
+        g.ellipse(2.3, 1.5, 2.6, 1.5, -0.25, 0, Math.PI * 2);
+        g.fill();
+
+        // 小腳丫
+        g.fillStyle = COLORS.GIRL_SKIN_SHADE;
+        g.beginPath();
+        g.ellipse(-3.0, 13.4, 2.1, 1.5, 0, 0, Math.PI * 2);
+        g.ellipse(3.0, 13.4, 2.1, 1.5, 0, 0, Math.PI * 2);
+        g.fill();
+
+        // 4. 圓圓可愛笑臉
+        const faceGrad = g.createRadialGradient(-2, -8, 1, 0, -5.5, 8.5);
+        faceGrad.addColorStop(0, '#FFF1E6');
+        faceGrad.addColorStop(0.65, COLORS.GIRL_SKIN);
+        faceGrad.addColorStop(1, COLORS.GIRL_SKIN_SHADE);
+        g.fillStyle = faceGrad;
+        g.beginPath();
+        g.arc(0, -6.2, 7.6, 0, Math.PI * 2);
+        g.fill();
+
+        // 瀏海
+        const bangGrad = g.createLinearGradient(-7, -14, 7, -7);
+        bangGrad.addColorStop(0, COLORS.GIRL_HAIR_LIGHT);
+        bangGrad.addColorStop(1, COLORS.GIRL_HAIR);
+        g.fillStyle = bangGrad;
+        g.beginPath();
+        g.arc(0, -7.0, 7.7, Math.PI * 1.04, Math.PI * 1.96);
+        g.quadraticCurveTo(3, -8.2, 0, -9.8);
+        g.quadraticCurveTo(-3, -8.2, -7.6, -7.5);
+        g.closePath();
+        g.fill();
+
+        // 開心彎彎笑眼 + 粉嫩小腮紅 + 開心微笑
+        g.fillStyle = COLORS.HAMSTER_BLUSH;
+        g.globalAlpha = 0.55;
+        g.beginPath();
+        g.ellipse(-4.6, -4.4, 1.9, 1.2, 0, 0, Math.PI * 2);
+        g.ellipse(4.6, -4.4, 1.9, 1.2, 0, 0, Math.PI * 2);
+        g.fill();
+        g.globalAlpha = 1;
+
+        g.strokeStyle = '#33262B';
+        g.lineWidth = 1.45;
+        g.lineCap = 'round';
+        g.beginPath();
+        g.arc(-2.9, -5.6, 1.5, Math.PI * 1.12, Math.PI * 1.88);
+        g.stroke();
+        g.beginPath();
+        g.arc(2.9, -5.6, 1.5, Math.PI * 1.12, Math.PI * 1.88);
+        g.stroke();
+
+        // 歡樂小嘴巴
+        g.strokeStyle = '#D45F7D';
+        g.lineWidth = 1.4;
+        g.beginPath();
+        g.arc(0, -3.5, 2.0, 0.12 * Math.PI, 0.88 * Math.PI);
+        g.stroke();
+
+        // 柔和受光高光
+        g.strokeStyle = 'rgba(255, 255, 255, 0.5)';
+        g.lineWidth = 1.1;
+        g.beginPath();
+        g.arc(0, -6.2, 7.2, Math.PI * 1.08, Math.PI * 1.45);
+        g.stroke();
+
+        g.restore();
+        return off;
+      }
+
+      // 3-8. 預渲染各角色專屬粒子快取（星星、竹葉、愛心，皆無 shadowBlur）
+      function buildStarSprite(mainColor) {
+        const off = createOffscreen(24, 24);
+        const g = off.ctx;
+        g.save();
+        g.translate(12, 12);
+
+        const glow = g.createRadialGradient(0, 0, 1, 0, 0, 11);
+        glow.addColorStop(0, mainColor);
+        glow.addColorStop(0.45, 'rgba(255, 233, 168, 0.32)');
+        glow.addColorStop(1, 'rgba(255, 233, 168, 0)');
+        g.fillStyle = glow;
+        g.beginPath();
+        g.arc(0, 0, 11, 0, Math.PI * 2);
+        g.fill();
+
+        g.fillStyle = mainColor;
+        g.beginPath();
+        for (let i = 0; i < 8; i++) {
+          const r = i % 2 === 0 ? 7.5 : 3.2;
+          const a = (i * Math.PI) / 4;
+          const px = Math.cos(a) * r;
+          const py = Math.sin(a) * r;
+          if (i === 0) g.moveTo(px, py);
+          else g.lineTo(px, py);
+        }
+        g.closePath();
+        g.fill();
+
+        g.fillStyle = '#FFFFFF';
+        g.beginPath();
+        g.arc(0, 0, 2.2, 0, Math.PI * 2);
+        g.fill();
+        g.restore();
+        return off;
+      }
+
+      function buildLeafParticleSprite(mainColor, shadeColor) {
+        const off = createOffscreen(24, 24);
+        const g = off.ctx;
+        g.save();
+        g.translate(12, 12);
+        const grad = g.createLinearGradient(-8, -4, 8, 4);
+        grad.addColorStop(0, mainColor);
+        grad.addColorStop(1, shadeColor);
+        g.fillStyle = grad;
+        g.beginPath();
+        g.moveTo(-8.5, 0);
+        g.quadraticCurveTo(0, -6.2, 8.5, 0);
+        g.quadraticCurveTo(0, 6.2, -8.5, 0);
+        g.closePath();
+        g.fill();
+
+        g.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+        g.lineWidth = 1.1;
+        g.beginPath();
+        g.moveTo(-6, 0);
+        g.lineTo(5.5, 0);
+        g.stroke();
+        g.restore();
+        return off;
+      }
+
+      function buildHeartParticleSprite(mainColor, lightColor) {
+        const off = createOffscreen(24, 24);
+        const g = off.ctx;
+        g.save();
+        g.translate(12, 12);
+
+        const glow = g.createRadialGradient(0, 0, 1, 0, 0, 11);
+        glow.addColorStop(0, 'rgba(255, 194, 212, 0.5)');
+        glow.addColorStop(1, 'rgba(255, 194, 212, 0)');
+        g.fillStyle = glow;
+        g.beginPath();
+        g.arc(0, 0, 11, 0, Math.PI * 2);
+        g.fill();
+
+        const grad = g.createRadialGradient(-2.2, -2.2, 1, 0, 1, 9);
+        grad.addColorStop(0, lightColor);
+        grad.addColorStop(0.55, mainColor);
+        grad.addColorStop(1, '#D46684');
+        g.fillStyle = grad;
+        g.beginPath();
+        g.moveTo(0, 7.2);
+        g.bezierCurveTo(-9.5, 1.5, -9.2, -6.8, -3.8, -6.8);
+        g.bezierCurveTo(-1.2, -6.8, 0, -4.6, 0, -3.5);
+        g.bezierCurveTo(0, -4.6, 1.2, -6.8, 3.8, -6.8);
+        g.bezierCurveTo(9.2, -6.8, 9.5, 1.5, 0, 7.2);
+        g.closePath();
+        g.fill();
+
+        g.fillStyle = 'rgba(255, 255, 255, 0.55)';
+        g.beginPath();
+        g.ellipse(-3.2, -3.2, 1.8, 1.1, -0.45, 0, Math.PI * 2);
+        g.fill();
+        g.restore();
+        return off;
+      }
+
+      function buildCharacterSpriteByKind(kind, isHappy) {
+        if (kind === 'panda') return buildPandaSprite(isHappy);
+        if (kind === 'polarBear') return buildPolarBearSprite(isHappy);
+        return buildHamsterSprite(isHappy);
+      }
+
+      function buildObstacleSpritesByType(type) {
+        if (type === 'bamboo') return buildAllBambooSprites();
+        if (type === 'strongman') return buildAllStrongmanSprites();
+        return buildAllCactusSprites();
+      }
+
+      function buildCollectibleSpriteByType(type) {
+        if (type === 'shoot') return buildShootSprite();
+        if (type === 'girl') return buildGirlSprite(false);
+        return buildSeedSprite();
+      }
+
+      // 產生選擇卡片用的預覽圖（結合身體與小腳掌，使用預先渲染快取）
+      function createCharacterPreviewDataUrl(charCache) {
+        const preview = createOffscreen(84, 88);
+        const g = preview.ctx;
+        const pw = charCache.pawNormal.w;
+        const ph = charCache.pawNormal.h;
+
+        g.save();
+        g.translate(42, 44);
+        // 繪製四隻小腳
+        g.drawImage(charCache.pawNormal.canvas, -17.5 - pw * 0.45, -7.5 - ph * 0.45, pw * 0.9, ph * 0.9);
+        g.drawImage(charCache.pawNormal.canvas, 17.5 - pw * 0.45, -7.5 - ph * 0.45, pw * 0.9, ph * 0.9);
+        g.drawImage(charCache.pawNormal.canvas, -16.5 - pw * 0.5, 16.5 - ph * 0.5, pw, ph);
+        g.drawImage(charCache.pawNormal.canvas, 16.5 - pw * 0.5, 16.5 - ph * 0.5, pw, ph);
+        // 繪製本體
+        g.drawImage(charCache.normal.canvas, -42, -44, 84, 88);
+        g.restore();
+
+        return preview.canvas.toDataURL();
+      }
+
+      function initSpriteCaches() {
+        sprites.groundShadow = buildGroundShadowSprite();
+        sprites.happyAura = buildHappyAuraSprite();
+
+        // 預先渲染所有粒子快取
+        sprites.particles.starGold = buildStarSprite(COLORS.STAR_GOLD);
+        sprites.particles.starWhite = buildStarSprite(COLORS.UI_TEXT);
+        sprites.particles.leafLight = buildLeafParticleSprite(COLORS.LEAF_LIGHT, COLORS.LEAF_DARK);
+        sprites.particles.leafDark = buildLeafParticleSprite(COLORS.BAMBOO_LIGHT, COLORS.BAMBOO_DARK);
+        sprites.particles.heartPink = buildHeartParticleSprite(COLORS.HEART_PINK, COLORS.HEART_LIGHT);
+        sprites.particles.heartLight = buildHeartParticleSprite('#FFB5C8', '#FFFFFF');
+
+        // 依 CONFIG.CHARACTERS 預先渲染全部角色、障礙物與得分物快取
+        for (let i = 0; i < CONFIG.CHARACTERS.length; i++) {
+          const ch = CONFIG.CHARACTERS[i];
+          const charCache = {
+            normal: buildCharacterSpriteByKind(ch.drawConfig.kind, false),
+            happy: buildCharacterSpriteByKind(ch.drawConfig.kind, true),
+            pawNormal: buildPawSprite(ch.drawConfig.pawStyle, false),
+            pawHappy: buildPawSprite(ch.drawConfig.pawStyle, true),
+            previewUrl: ''
+          };
+          charCache.previewUrl = createCharacterPreviewDataUrl(charCache);
+          sprites.characters[ch.id] = charCache;
+
+          if (!sprites.obstacles[ch.obstacle.type]) {
+            sprites.obstacles[ch.obstacle.type] = buildObstacleSpritesByType(ch.obstacle.type);
+          }
+          if (!sprites.collectibles[ch.collectible.type]) {
+            sprites.collectibles[ch.collectible.type] = buildCollectibleSpriteByType(ch.collectible.type);
+          }
+        }
+
+        // 小女孩開心揮手跳躍專用快取
+        sprites.collectibleAlt.girlWave = buildGirlSprite(true);
+      }
+
+      /* =========================================================
+         4. 安全儲存工具（localStorage 容錯處理）
          ========================================================= */
       function loadBestScore() {
         try {
@@ -588,6 +2867,26 @@
         }
       }
 
+      function loadSelectedCharacterId() {
+        try {
+          const raw = window.localStorage.getItem(CONFIG.CHARACTER_STORAGE_KEY);
+          if (raw && CHARACTER_MAP[raw]) {
+            return raw;
+          }
+        } catch (err) {
+          // 無法讀取時預設為倉鼠
+        }
+        return CONFIG.DEFAULT_CHARACTER_ID;
+      }
+
+      function saveSelectedCharacterId(charId) {
+        try {
+          window.localStorage.setItem(CONFIG.CHARACTER_STORAGE_KEY, String(charId));
+        } catch (err) {
+          // 無法寫入時靜默忽略
+        }
+      }
+
       function syncScoreUI() {
         if (state.score !== state.lastDisplayedScore) {
           state.lastDisplayedScore = state.score;
@@ -601,10 +2900,211 @@
       }
 
       /* =========================================================
-         4. Canvas 與版面縮放（100dvh + DPR 上限 2）
+         4.5 角色選擇介面建構與狀態同步
          ========================================================= */
-      function initSandDetails() {
-        state.sandDetails.length = 0;
+      function selectCharacter(charId) {
+        if (!CHARACTER_MAP[charId]) return;
+        state.selectedCharId = charId;
+        saveSelectedCharacterId(charId);
+        updateCharacterSelectionUI();
+      }
+
+      function updateCharacterSelectionUI() {
+        const current = getCurrentCharacter();
+        startSubtitleEl.textContent = '點擊左右兩側，或左右滑動來閃避' + current.obstacle.name;
+
+        for (let i = 0; i < CONFIG.CHARACTERS.length; i++) {
+          const ch = CONFIG.CHARACTERS[i];
+          const card = charCardEls[ch.id];
+          if (!card) continue;
+          const isSelected = ch.id === state.selectedCharId;
+          card.classList.toggle('selected', isSelected);
+          card.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+        }
+      }
+
+      function buildCharacterSelectorUI() {
+        charSelectorEl.textContent = '';
+
+        for (let i = 0; i < CONFIG.CHARACTERS.length; i++) {
+          const ch = CONFIG.CHARACTERS[i];
+          const charCache = sprites.characters[ch.id];
+          const obsVariant = sprites.obstacles[ch.obstacle.type][0];
+          const colSprite = sprites.collectibles[ch.collectible.type];
+
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'char-card';
+          card.setAttribute('role', 'radio');
+          card.setAttribute('aria-label', ch.name);
+
+          // 勾選記號
+          const checkBadge = document.createElement('span');
+          checkBadge.className = 'char-check';
+          checkBadge.innerHTML =
+            '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.4l3 3.1 6.6-6.8"/></svg>';
+          card.appendChild(checkBadge);
+
+          // 角色預覽圖（使用離屏快取圖，帶上下彈跳待機動畫）
+          const previewWrap = document.createElement('div');
+          previewWrap.className = 'char-preview-wrap';
+          const previewImg = document.createElement('img');
+          previewImg.className = 'char-preview-img';
+          previewImg.src = charCache.previewUrl;
+          previewImg.alt = ch.name;
+          previewImg.draggable = false;
+          previewWrap.appendChild(previewImg);
+          card.appendChild(previewWrap);
+
+          // 角色名稱
+          const nameEl = document.createElement('span');
+          nameEl.className = 'char-name';
+          nameEl.textContent = ch.name;
+          card.appendChild(nameEl);
+
+          // 躲開／收集小圖示標示
+          const pairInfo = document.createElement('div');
+          pairInfo.className = 'char-pair-info';
+
+          const obsRow = document.createElement('div');
+          obsRow.className = 'char-pair-row';
+          const obsLabel = document.createElement('span');
+          obsLabel.textContent = '躲開：';
+          const obsImg = document.createElement('img');
+          obsImg.className = 'char-mini-icon';
+          obsImg.src = obsVariant.canvas.toDataURL();
+          obsImg.alt = ch.obstacle.name;
+          obsImg.draggable = false;
+          obsRow.appendChild(obsLabel);
+          obsRow.appendChild(obsImg);
+
+          const colRow = document.createElement('div');
+          colRow.className = 'char-pair-row';
+          const colLabel = document.createElement('span');
+          colLabel.textContent = '收集：';
+          const colImg = document.createElement('img');
+          colImg.className = 'char-mini-icon';
+          colImg.src = colSprite.canvas.toDataURL();
+          colImg.alt = ch.collectible.name;
+          colImg.draggable = false;
+          colRow.appendChild(colLabel);
+          colRow.appendChild(colImg);
+
+          pairInfo.appendChild(obsRow);
+          pairInfo.appendChild(colRow);
+          card.appendChild(pairInfo);
+
+          // 使用 pointerdown 立即切換角色，並阻止冒泡
+          card.addEventListener('pointerdown', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            unlockAudio();
+            selectCharacter(ch.id);
+          });
+
+          charCardEls[ch.id] = card;
+          charSelectorEl.appendChild(card);
+        }
+
+        updateCharacterSelectionUI();
+      }
+
+      /* =========================================================
+         4.6 音效合成（Web Audio API，純程式合成金幣音效、無外部音檔）
+         ========================================================= */
+      let audioCtx = null;
+
+      function unlockAudio() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          if (!audioCtx) {
+            audioCtx = new AudioCtx();
+          }
+          if (audioCtx.state === 'suspended') {
+            const p = audioCtx.resume();
+            if (p && typeof p.catch === 'function') {
+              p.catch(function () {});
+            }
+          }
+        } catch (err) {
+          // 瀏覽器不支援或受限時靜默忽略
+        }
+      }
+
+      function playCoinSound() {
+        try {
+          if (!audioCtx) {
+            unlockAudio();
+          }
+          if (!audioCtx || audioCtx.state === 'closed') return;
+          if (audioCtx.state === 'suspended') {
+            const p = audioCtx.resume();
+            if (p && typeof p.catch === 'function') {
+              p.catch(function () {});
+            }
+          }
+
+          const now = audioCtx.currentTime;
+          const vol = CONFIG.COIN_SOUND_VOLUME;
+
+          // 經典清脆金幣雙音（B5 -> E6）搭配柔和泛音
+          const notes = [
+            { freq: 987.77, start: 0, dur: 0.085, gainScale: 0.9 },
+            { freq: 1318.51, start: 0.068, dur: 0.28, gainScale: 1.0 }
+          ];
+
+          for (let i = 0; i < notes.length; i++) {
+            const n = notes[i];
+            const t0 = now + n.start;
+            const tEnd = t0 + n.dur;
+
+            const oscMain = audioCtx.createOscillator();
+            const gainMain = audioCtx.createGain();
+            oscMain.type = 'sine';
+            oscMain.frequency.setValueAtTime(n.freq, t0);
+
+            gainMain.gain.setValueAtTime(0.0001, t0);
+            gainMain.gain.linearRampToValueAtTime(vol * n.gainScale, t0 + 0.008);
+            gainMain.gain.exponentialRampToValueAtTime(0.0001, tEnd);
+
+            oscMain.connect(gainMain);
+            gainMain.connect(audioCtx.destination);
+            oscMain.start(t0);
+            oscMain.stop(tEnd + 0.01);
+            oscMain.onended = function () {
+              oscMain.disconnect();
+              gainMain.disconnect();
+            };
+
+            const oscShimmer = audioCtx.createOscillator();
+            const gainShimmer = audioCtx.createGain();
+            oscShimmer.type = 'triangle';
+            oscShimmer.frequency.setValueAtTime(n.freq * 2, t0);
+
+            gainShimmer.gain.setValueAtTime(0.0001, t0);
+            gainShimmer.gain.linearRampToValueAtTime(vol * 0.24 * n.gainScale, t0 + 0.006);
+            gainShimmer.gain.exponentialRampToValueAtTime(0.0001, t0 + n.dur * 0.65);
+
+            oscShimmer.connect(gainShimmer);
+            gainShimmer.connect(audioCtx.destination);
+            oscShimmer.start(t0);
+            oscShimmer.stop(t0 + n.dur * 0.68 + 0.01);
+            oscShimmer.onended = function () {
+              oscShimmer.disconnect();
+              gainShimmer.disconnect();
+            };
+          }
+        } catch (err) {
+          // 靜默容錯，不影響遊戲執行
+        }
+      }
+
+      /* =========================================================
+         5. Canvas 與版面縮放（100dvh + DPR 上限 2）
+         ========================================================= */
+      function initGroundDetails() {
+        state.groundDetails.length = 0;
         const left = viewport.visibleLeft - 20;
         const right = viewport.visibleRight + 20;
         const top = viewport.visibleTop - 40;
@@ -614,14 +3114,14 @@
         const count = 42;
 
         for (let i = 0; i < count; i++) {
-          state.sandDetails.push(createSandDetail(
+          state.groundDetails.push(createGroundDetail(
             left + Math.random() * spanW,
             top + Math.random() * spanH
           ));
         }
       }
 
-      function createSandDetail(x, y) {
+      function createGroundDetail(x, y) {
         const isPebble = Math.random() < 0.35;
         return {
           x: x,
@@ -630,8 +3130,7 @@
           rx: isPebble ? 3.5 + Math.random() * 3.5 : 1.6 + Math.random() * 1.4,
           ry: isPebble ? 2.2 + Math.random() * 2.2 : 1.6 + Math.random() * 1.4,
           angle: Math.random() * Math.PI,
-          parallax: isPebble ? 0.85 : 0.72,
-          tone: Math.random() < 0.75 ? CONFIG.COLORS.SAND_DOT : CONFIG.COLORS.LANE_LINE
+          parallax: isPebble ? 0.85 : 0.72
         };
       }
 
@@ -659,8 +3158,10 @@
         viewport.visibleTop = -viewport.offsetY / viewport.scale;
         viewport.visibleBottom = (cssH - viewport.offsetY) / viewport.scale;
 
-        if (state.sandDetails.length === 0) {
-          initSandDetails();
+        rebuildBackgroundCache();
+
+        if (state.groundDetails.length === 0) {
+          initGroundDetails();
         }
       }
 
@@ -673,7 +3174,7 @@
       }
 
       /* =========================================================
-         5. 輸入處理（僅觸控、使用 Pointer Events，不使用 click）
+         6. 輸入處理（僅觸控、使用 Pointer Events，不使用 click）
          ========================================================= */
       const activePointer = {
         id: null,
@@ -684,53 +3185,58 @@
         swipeHandled: false
       };
 
-      function moveHamsterBy(dir) {
-        if (state.phase !== 'PLAYING') return;
-        const h = state.hamster;
-        const targetLane = h.lane + dir;
-
-        if (targetLane < 0 || targetLane >= CONFIG.LANE_COUNT) {
-          // 已在最左或最右車道，觸發輕微晃動回饋
-          h.bumpTimer = CONFIG.BUMP_DURATION;
-          h.bumpDir = dir;
-          return;
-        }
-
-        h.lane = targetLane;
-        h.fromX = h.x;
-        h.targetX = LANE_CENTERS[targetLane];
-        h.moveProgress = 0;
-        h.bumpTimer = 0;
+      function isInteractiveUIElement(target) {
+        if (!target || typeof target.closest !== 'function') return false;
+        return Boolean(target.closest('button, #hud-controls, #char-selector, .overlay'));
       }
 
-      function moveHamsterToLane(targetLane, fallbackDir) {
-        if (state.phase !== 'PLAYING') return;
-        const h = state.hamster;
+      function movePlayerBy(dir) {
+        if (state.phase !== GAME_STATE.PLAYING) return;
+        const p = state.player;
+        const targetLane = p.lane + dir;
 
         if (targetLane < 0 || targetLane >= CONFIG.LANE_COUNT) {
-          // 先恢復回原本車道並晃動
-          const clamped = Math.max(0, Math.min(CONFIG.LANE_COUNT - 1, targetLane));
-          if (h.lane !== clamped) {
-            h.lane = clamped;
-            h.fromX = h.x;
-            h.targetX = LANE_CENTERS[clamped];
-            h.moveProgress = 0;
-          }
-          h.bumpTimer = CONFIG.BUMP_DURATION;
-          h.bumpDir = fallbackDir;
+          p.bumpTimer = CONFIG.BUMP_DURATION;
+          p.bumpDir = dir;
           return;
         }
 
-        h.lane = targetLane;
-        h.fromX = h.x;
-        h.targetX = LANE_CENTERS[targetLane];
-        h.moveProgress = 0;
-        h.bumpTimer = 0;
+        p.lane = targetLane;
+        p.fromX = p.x;
+        p.targetX = LANE_CENTERS[targetLane];
+        p.moveProgress = 0;
+        p.bumpTimer = 0;
+      }
+
+      function movePlayerToLane(targetLane, fallbackDir) {
+        if (state.phase !== GAME_STATE.PLAYING) return;
+        const p = state.player;
+
+        if (targetLane < 0 || targetLane >= CONFIG.LANE_COUNT) {
+          const clamped = Math.max(0, Math.min(CONFIG.LANE_COUNT - 1, targetLane));
+          if (p.lane !== clamped) {
+            p.lane = clamped;
+            p.fromX = p.x;
+            p.targetX = LANE_CENTERS[clamped];
+            p.moveProgress = 0;
+          }
+          p.bumpTimer = CONFIG.BUMP_DURATION;
+          p.bumpDir = fallbackDir;
+          return;
+        }
+
+        p.lane = targetLane;
+        p.fromX = p.x;
+        p.targetX = LANE_CENTERS[targetLane];
+        p.moveProgress = 0;
+        p.bumpTimer = 0;
       }
 
       canvas.addEventListener('pointerdown', function (e) {
+        if (isInteractiveUIElement(e.target)) return;
         e.preventDefault();
-        if (state.phase !== 'PLAYING') return;
+        unlockAudio();
+        if (state.phase !== GAME_STATE.PLAYING) return;
 
         const halfWidth = viewport.cssWidth * 0.5;
         const tapDir = e.clientX < halfWidth ? -1 : 1;
@@ -739,7 +3245,7 @@
         activePointer.startX = e.clientX;
         activePointer.startY = e.clientY;
         activePointer.initialTapDir = tapDir;
-        activePointer.laneBeforeDown = state.hamster.lane;
+        activePointer.laneBeforeDown = state.player.lane;
         activePointer.swipeHandled = false;
 
         try {
@@ -749,11 +3255,11 @@
         }
 
         // 觸碰瞬間立即反應
-        moveHamsterBy(tapDir);
+        movePlayerBy(tapDir);
       });
 
       canvas.addEventListener('pointermove', function (e) {
-        if (state.phase !== 'PLAYING') return;
+        if (state.phase !== GAME_STATE.PLAYING) return;
         if (activePointer.id !== e.pointerId || activePointer.swipeHandled) return;
 
         const dx = e.clientX - activePointer.startX;
@@ -761,10 +3267,8 @@
           activePointer.swipeHandled = true;
           const swipeDir = dx > 0 ? 1 : -1;
 
-          // 若滑動方向與按下瞬間的左右半邊方向相反，改以滑動方向移動一格
-          // 若同方向，按下時已移動一格，不再重複移動
           if (swipeDir !== activePointer.initialTapDir) {
-            moveHamsterToLane(activePointer.laneBeforeDown + swipeDir, swipeDir);
+            movePlayerToLane(activePointer.laneBeforeDown + swipeDir, swipeDir);
           }
         }
       });
@@ -793,109 +3297,169 @@
       document.addEventListener('gesturechange', preventTouchDefault, { passive: false });
       document.addEventListener('contextmenu', preventTouchDefault);
 
-      // 按鈕統一使用 pointerdown 立即回應（不使用 click）
-      btnStart.addEventListener('pointerdown', function (e) {
-        e.preventDefault();
+      // 阻止 HUD 按鈕與角色卡片容器上的觸碰事件傳遞至畫布
+      hudControlsEl.addEventListener('pointerdown', function (e) {
         e.stopPropagation();
-        if (state.phase === 'START') {
+      });
+      hudControlsEl.addEventListener('touchstart', function (e) {
+        e.stopPropagation();
+      }, { passive: true });
+      charSelectorEl.addEventListener('pointerdown', function (e) {
+        e.stopPropagation();
+      });
+
+      // 所有按鈕統一使用 pointerdown 立即回應（不使用 click），並 stopPropagation
+      function bindActionButton(buttonEl, handler) {
+        buttonEl.addEventListener('pointerdown', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          unlockAudio();
+          handler();
+        });
+      }
+
+      bindActionButton(btnStart, function () {
+        if (state.phase === GAME_STATE.START) {
           startNewGame();
         }
       });
 
-      btnRestart.addEventListener('pointerdown', function (e) {
-        e.preventDefault();
-        e.stopPropagation();
-        if (state.phase === 'GAMEOVER' && state.restartEnabled) {
-          startNewGame();
+      bindActionButton(btnHudPause, function () {
+        if (state.phase === GAME_STATE.PLAYING) {
+          setPhase(GAME_STATE.PAUSED);
         }
       });
 
-      btnResume.addEventListener('pointerdown', function (e) {
-        e.preventDefault();
-        e.stopPropagation();
-        if (state.phase === 'PAUSED') {
+      bindActionButton(btnHudRestart, function () {
+        if (state.phase === GAME_STATE.PLAYING) {
+          setPhase(GAME_STATE.CONFIRM_RESTART);
+        }
+      });
+
+      bindActionButton(btnPauseResume, function () {
+        if (state.phase === GAME_STATE.PAUSED) {
           beginResumeCountdown();
         }
       });
 
-      // 分頁切背景或來電自動暫停
+      bindActionButton(btnPauseRestart, function () {
+        if (state.phase === GAME_STATE.PAUSED) {
+          setPhase(GAME_STATE.CONFIRM_RESTART);
+        }
+      });
+
+      bindActionButton(btnConfirmRestart, function () {
+        if (state.phase === GAME_STATE.CONFIRM_RESTART) {
+          startNewGame();
+        }
+      });
+
+      bindActionButton(btnCancelRestart, function () {
+        if (state.phase === GAME_STATE.CONFIRM_RESTART) {
+          setPhase(GAME_STATE.PAUSED);
+        }
+      });
+
+      bindActionButton(btnRestart, function () {
+        if (state.phase === GAME_STATE.GAME_OVER && state.restartEnabled) {
+          startNewGame();
+        }
+      });
+
+      bindActionButton(btnChangeChar, function () {
+        if (state.phase === GAME_STATE.GAME_OVER && state.restartEnabled) {
+          returnToCharacterSelect();
+        }
+      });
+
+      // 分頁切背景或來電自動進入暫停狀態並顯示暫停選單
       document.addEventListener('visibilitychange', function () {
         if (document.hidden) {
-          if (state.phase === 'PLAYING' || state.phase === 'COUNTDOWN') {
-            pauseGame();
+          if (
+            state.phase === GAME_STATE.PLAYING ||
+            state.phase === GAME_STATE.COUNTDOWN
+          ) {
+            setPhase(GAME_STATE.PAUSED);
           }
         }
       });
 
       /* =========================================================
-         6. 畫面流程與遊戲重置
+         7. 狀態機切換與畫面流程控制
          ========================================================= */
-      function setOverlayVisibility() {
-        startScreenEl.classList.toggle('hidden', state.phase !== 'START');
-        pauseScreenEl.classList.toggle('hidden', state.phase !== 'PAUSED');
-        countdownScreenEl.classList.toggle('hidden', state.phase !== 'COUNTDOWN');
-        gameoverScreenEl.classList.toggle('hidden', state.phase !== 'GAMEOVER');
+      function setPhase(nextPhase) {
+        state.phase = nextPhase;
+
+        if (nextPhase !== GAME_STATE.PLAYING) {
+          activePointer.id = null;
+          activePointer.swipeHandled = false;
+        }
+
+        // 右上角圓形按鈕僅在遊戲進行中顯示，開始畫面不顯示
+        hudControlsEl.classList.toggle('hidden', nextPhase !== GAME_STATE.PLAYING);
+
+        startScreenEl.classList.toggle('hidden', nextPhase !== GAME_STATE.START);
+        pauseScreenEl.classList.toggle('hidden', nextPhase !== GAME_STATE.PAUSED);
+        confirmRestartScreenEl.classList.toggle('hidden', nextPhase !== GAME_STATE.CONFIRM_RESTART);
+        countdownScreenEl.classList.toggle('hidden', nextPhase !== GAME_STATE.COUNTDOWN);
+        gameoverScreenEl.classList.toggle('hidden', nextPhase !== GAME_STATE.GAME_OVER);
       }
 
-      function startNewGame() {
-        state.phase = 'PLAYING';
+      function resetEntitiesAndPlayer() {
         state.elapsedTime = 0;
         state.score = 0;
         state.bonusScore = 0;
         state.speed = CONFIG.BASE_SPEED;
         state.distanceSinceLastRow = 0;
-        state.nextRowDistance = 170; // 開始後很快看到第一排，但速度慢好反應
+        state.nextRowDistance = 170;
         state.lastSafeLane = 1;
-        state.midRowSeedSpawned = false;
+        state.midRowCollectibleSpawned = false;
         state.shakeTimer = 0;
         state.gameoverTimer = 0;
         state.restartEnabled = false;
 
-        activePointer.id = null;
-        activePointer.swipeHandled = false;
+        const p = state.player;
+        p.lane = 1;
+        p.x = LANE_CENTERS[1];
+        p.fromX = LANE_CENTERS[1];
+        p.targetX = LANE_CENTERS[1];
+        p.moveProgress = 1;
+        p.bumpTimer = 0;
+        p.bumpDir = 0;
+        p.happyTimer = 0;
+        p.happySparkleTimer = 0;
 
-        const h = state.hamster;
-        h.lane = 1;
-        h.x = LANE_CENTERS[1];
-        h.fromX = LANE_CENTERS[1];
-        h.targetX = LANE_CENTERS[1];
-        h.moveProgress = 1;
-        h.bumpTimer = 0;
-        h.bumpDir = 0;
-        h.happyTimer = 0;
-        h.happySparkleTimer = 0;
-
-        state.cacti.length = 0;
-        state.seeds.length = 0;
+        state.obstacles.length = 0;
+        state.collectibles.length = 0;
+        state.collectEffects.length = 0;
         state.particles.length = 0;
         state.floatingTexts.length = 0;
-
-        syncScoreUI();
-        setOverlayVisibility();
       }
 
-      function pauseGame() {
-        state.phase = 'PAUSED';
-        activePointer.id = null;
-        activePointer.swipeHandled = false;
-        setOverlayVisibility();
+      function startNewGame() {
+        resetEntitiesAndPlayer();
+        syncScoreUI();
+        setPhase(GAME_STATE.PLAYING);
+      }
+
+      function returnToCharacterSelect() {
+        resetEntitiesAndPlayer();
+        syncScoreUI();
+        updateCharacterSelectionUI();
+        setPhase(GAME_STATE.START);
       }
 
       function beginResumeCountdown() {
-        state.phase = 'COUNTDOWN';
         state.countdownTimer = CONFIG.RESUME_COUNTDOWN_SECONDS;
         state.lastCountdownShown = CONFIG.RESUME_COUNTDOWN_SECONDS;
         countdownValueEl.textContent = String(CONFIG.RESUME_COUNTDOWN_SECONDS);
-        setOverlayVisibility();
+        setPhase(GAME_STATE.COUNTDOWN);
       }
 
       function triggerGameOver() {
-        state.phase = 'GAMEOVER';
         state.shakeTimer = CONFIG.SHAKE_DURATION;
         state.gameoverTimer = 0;
         state.restartEnabled = false;
-        activePointer.id = null;
-        activePointer.swipeHandled = false;
 
         if (state.score > state.bestScore) {
           state.bestScore = state.score;
@@ -906,8 +3470,8 @@
         finalScoreEl.textContent = String(state.score);
         finalBestEl.textContent = String(state.bestScore);
         btnRestart.disabled = true;
+        btnChangeChar.disabled = true;
 
-        // 若裝置支援震動，觸發 100ms 震動
         if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
           try {
             navigator.vibrate(CONFIG.VIBRATE_MS);
@@ -916,11 +3480,11 @@
           }
         }
 
-        setOverlayVisibility();
+        setPhase(GAME_STATE.GAME_OVER);
       }
 
       /* =========================================================
-         7. 生成與更新邏輯
+         8. 生成與更新邏輯（暫停／倒數／確認期間完全凍結）
          ========================================================= */
       function getDifficultyLevel() {
         return Math.floor(state.elapsedTime / CONFIG.SPEED_STEP_INTERVAL);
@@ -943,66 +3507,35 @@
         );
       }
 
-      function createCactus(lane, y) {
-        const maxTotalW = CONFIG.LANE_WIDTH * CONFIG.CACTUS_MAX_WIDTH_RATIO; // ~73.9px (<70%)
-        const scale = 0.88 + Math.random() * 0.2;
-        const trunkW = Math.round(24 * scale);
-        const height = Math.round(CONFIG.CACTUS_BASE_HEIGHT * scale);
-        const armCount = Math.random() < 0.55 ? 2 : 1;
-
-        let leftArm = null;
-        let rightArm = null;
-
-        const maxArmReach = Math.floor((maxTotalW - trunkW) * 0.5) - 2;
-        const armThick = Math.max(9, Math.round(11 * scale));
-
-        function makeArm() {
-          return {
-            reach: Math.min(maxArmReach, Math.round((13 + Math.random() * 5) * scale)),
-            thick: armThick,
-            upLen: Math.round((14 + Math.random() * 7) * scale),
-            yOffset: Math.round((-4 + Math.random() * 14) * scale) // 相對中心微調
-          };
-        }
-
-        if (armCount === 2) {
-          leftArm = makeArm();
-          rightArm = makeArm();
-          // 讓左右手臂高度錯開，更有卡通活力
-          if (Math.abs(leftArm.yOffset - rightArm.yOffset) < 6) {
-            rightArm.yOffset = leftArm.yOffset > 2 ? leftArm.yOffset - 9 : leftArm.yOffset + 9;
-          }
-        } else if (Math.random() < 0.5) {
-          leftArm = makeArm();
-        } else {
-          rightArm = makeArm();
-        }
-
-        const totalVisualWidth = Math.min(
-          maxTotalW,
-          trunkW + (leftArm ? leftArm.reach : 0) + (rightArm ? rightArm.reach : 0)
-        );
+      function createObstacle(lane, y) {
+        const ch = getCurrentCharacter();
+        const type = ch.obstacle.type;
+        const variants = sprites.obstacles[type];
+        const variantIdx = Math.floor(Math.random() * variants.length);
+        // 微幅視覺大小變化（不超過車道寬度 70%），碰撞盒則一律使用 CONFIG 統一值
+        const visualScale = 0.94 + Math.random() * 0.1;
 
         return {
           lane: lane,
           x: LANE_CENTERS[lane],
           y: y,
-          trunkW: trunkW,
-          width: totalVisualWidth,
-          height: height,
-          leftArm: leftArm,
-          rightArm: rightArm
+          type: type,
+          variantIdx: variantIdx,
+          scale: visualScale
         };
       }
 
-      function createSeed(lane, y) {
+      function createCollectible(lane, y) {
+        const ch = getCurrentCharacter();
         return {
           lane: lane,
           x: LANE_CENTERS[lane],
           y: y,
-          width: CONFIG.SEED_WIDTH,
-          height: CONFIG.SEED_HEIGHT,
-          bobPhase: Math.random() * Math.PI * 2
+          type: ch.collectible.type,
+          spin: ch.collectible.spin,
+          bobPhase: Math.random() * Math.PI * 2,
+          rotPhase: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() < 0.5 ? -1 : 1) * (0.9 + Math.random() * 0.45)
         };
       }
 
@@ -1023,12 +3556,12 @@
         const chosenSafeLane =
           candidateSafeLanes[Math.floor(Math.random() * candidateSafeLanes.length)];
 
-        // 決定此排生成 1 個或 2 個仙人掌（最多 2 個，必保留至少 1 條安全車道）
+        // 每排最多 2 個障礙物，至少保留 1 條安全車道
         const twoChance = Math.min(
-          CONFIG.TWO_CACTUS_MAX_CHANCE,
-          CONFIG.TWO_CACTUS_BASE_CHANCE + level * 0.045
+          CONFIG.TWO_OBSTACLE_MAX_CHANCE,
+          CONFIG.TWO_OBSTACLE_BASE_CHANCE + level * 0.068
         );
-        const cactusCount = Math.random() < twoChance ? 2 : 1;
+        const obstacleCount = Math.random() < twoChance ? 2 : 1;
 
         const blockedLanes = [];
         for (let lane = 0; lane < CONFIG.LANE_COUNT; lane++) {
@@ -1037,23 +3570,20 @@
           }
         }
 
-        if (cactusCount === 1) {
-          // 僅放 1 個仙人掌：隨機選一條非安全車道
+        if (obstacleCount === 1) {
           const pick = blockedLanes[Math.floor(Math.random() * blockedLanes.length)];
-          state.cacti.push(createCactus(pick, spawnY));
+          state.obstacles.push(createObstacle(pick, spawnY));
         } else {
-          // 放 2 個仙人掌：封鎖其餘兩條車道
           for (let i = 0; i < blockedLanes.length; i++) {
-            state.cacti.push(createCactus(blockedLanes[i], spawnY));
+            state.obstacles.push(createObstacle(blockedLanes[i], spawnY));
           }
         }
 
-        // 有機會在安全車道上生成一顆葵花子（絕不與仙人掌重疊）
-        if (Math.random() < CONFIG.SEED_SPAWN_IN_ROW_CHANCE) {
-          state.seeds.push(createSeed(chosenSafeLane, spawnY));
+        // 有機會在安全車道生成得分物（絕不與障礙物重疊）
+        if (Math.random() < CONFIG.COLLECTIBLE_SPAWN_IN_ROW_CHANCE) {
+          state.collectibles.push(createCollectible(chosenSafeLane, spawnY));
         }
 
-        // 若安全車道跨距為 2 格，額外給予緩衝間距確保操作餘裕
         const laneDelta = Math.abs(chosenSafeLane - state.lastSafeLane);
         const extraTime = laneDelta >= 2 ? 0.16 : 0;
         const jitter = (Math.random() - 0.5) * 0.12;
@@ -1063,27 +3593,26 @@
         );
         state.lastSafeLane = chosenSafeLane;
         state.distanceSinceLastRow = 0;
-        state.midRowSeedSpawned = false;
+        state.midRowCollectibleSpawned = false;
       }
 
-      function trySpawnBetweenRowSeed() {
-        if (state.midRowSeedSpawned) return;
+      function trySpawnBetweenRowCollectible() {
+        if (state.midRowCollectibleSpawned) return;
         if (state.distanceSinceLastRow < state.nextRowDistance * 0.5) return;
 
-        state.midRowSeedSpawned = true;
-        if (Math.random() > CONFIG.SEED_SPAWN_BETWEEN_CHANCE) return;
+        state.midRowCollectibleSpawned = true;
+        if (Math.random() > CONFIG.COLLECTIBLE_SPAWN_BETWEEN_CHANCE) return;
 
         const spawnY = Math.min(-50, viewport.visibleTop - 50);
         const lane = Math.floor(Math.random() * CONFIG.LANE_COUNT);
 
-        // 確認同車道附近沒有仙人掌重疊
-        for (let i = 0; i < state.cacti.length; i++) {
-          const c = state.cacti[i];
-          if (c.lane === lane && Math.abs(c.y - spawnY) < 75) {
+        for (let i = 0; i < state.obstacles.length; i++) {
+          const ob = state.obstacles[i];
+          if (ob.lane === lane && Math.abs(ob.y - spawnY) < 75) {
             return;
           }
         }
-        state.seeds.push(createSeed(lane, spawnY));
+        state.collectibles.push(createCollectible(lane, spawnY));
       }
 
       function addParticle(p) {
@@ -1093,23 +3622,45 @@
         state.particles.push(p);
       }
 
-      function spawnStarBurst(x, y, count) {
+      function spawnCollectParticles(x, y, particleType) {
+        const count = 9;
         for (let i = 0; i < count; i++) {
           const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
-          const speed = 55 + Math.random() * 85;
+          const speed = 52 + Math.random() * 82;
+          let spriteKey = i % 2 === 0 ? 'starGold' : 'starWhite';
+          if (particleType === 'leaf') {
+            spriteKey = i % 2 === 0 ? 'leafLight' : 'leafDark';
+          } else if (particleType === 'heart') {
+            spriteKey = i < 6
+              ? (i % 2 === 0 ? 'heartPink' : 'heartLight')
+              : 'starGold';
+          }
+
           addParticle({
             x: x + (Math.random() - 0.5) * 14,
             y: y + (Math.random() - 0.5) * 14,
             vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed - 25,
-            size: 5 + Math.random() * 4.5,
+            vy: Math.sin(angle) * speed - 30,
+            size: 0.74 + Math.random() * 0.5,
             rotation: Math.random() * Math.PI,
-            rotSpeed: (Math.random() - 0.5) * 6,
+            rotSpeed: (Math.random() - 0.5) * (particleType === 'heart' ? 2.2 : 5.6),
             life: 0,
-            maxLife: 0.48 + Math.random() * 0.24,
-            color: i % 2 === 0 ? CONFIG.COLORS.HAMSTER_HAPPY_BODY : CONFIG.COLORS.UI_STROKE
+            maxLife: 0.52 + Math.random() * 0.24,
+            spriteKey: spriteKey
           });
         }
+      }
+
+      function spawnGirlCelebrateEffect(x, y) {
+        if (state.collectEffects.length >= 3) {
+          state.collectEffects.shift();
+        }
+        state.collectEffects.push({
+          x: x,
+          y: y,
+          life: 0,
+          maxLife: 0.56
+        });
       }
 
       function spawnFloatingText(x, y, text) {
@@ -1122,15 +3673,15 @@
         });
       }
 
-      function updateSandDetails(dt, speed) {
+      function updateGroundDetails(dt, speed) {
         const left = viewport.visibleLeft - 20;
         const right = viewport.visibleRight + 20;
         const top = viewport.visibleTop - 25;
         const bottom = viewport.visibleBottom + 25;
         const spanW = right - left;
 
-        for (let i = 0; i < state.sandDetails.length; i++) {
-          const d = state.sandDetails[i];
+        for (let i = 0; i < state.groundDetails.length; i++) {
+          const d = state.groundDetails[i];
           d.y += speed * d.parallax * dt;
           if (d.y > bottom) {
             d.y = top - Math.random() * 20;
@@ -1139,7 +3690,7 @@
         }
       }
 
-      function updateParticlesAndTexts(dt) {
+      function updateParticlesAndEffects(dt) {
         for (let i = state.particles.length - 1; i >= 0; i--) {
           const p = state.particles[i];
           p.life += dt;
@@ -1149,8 +3700,16 @@
           }
           p.x += p.vx * dt;
           p.y += p.vy * dt;
-          p.vy += 90 * dt;
+          p.vy += 88 * dt;
           p.rotation += p.rotSpeed * dt;
+        }
+
+        for (let i = state.collectEffects.length - 1; i >= 0; i--) {
+          const ef = state.collectEffects[i];
+          ef.life += dt;
+          if (ef.life >= ef.maxLife) {
+            state.collectEffects.splice(i, 1);
+          }
         }
 
         for (let i = state.floatingTexts.length - 1; i >= 0; i--) {
@@ -1165,33 +3724,19 @@
       }
 
       function updateGame(dt) {
-        state.totalTime += dt;
-
-        // 震動計時衰減
-        if (state.shakeTimer > 0) {
-          state.shakeTimer = Math.max(0, state.shakeTimer - dt);
-        }
-
-        // 開始畫面：背景與倉鼠保持悠閒慢跑感
-        if (state.phase === 'START') {
-          const idleSpeed = CONFIG.BASE_SPEED * 0.45;
-          state.roadScroll = (state.roadScroll + idleSpeed * dt) % 30;
-          state.hamster.runPhase += dt * 11;
-          updateSandDetails(dt, idleSpeed);
+        // 暫停與確認視窗期間：完全凍結
+        if (
+          state.phase === GAME_STATE.PAUSED ||
+          state.phase === GAME_STATE.CONFIRM_RESTART
+        ) {
           return;
         }
 
-        // 暫停中：世界完全靜止
-        if (state.phase === 'PAUSED') {
-          return;
-        }
-
-        // 恢復倒數中：倒數 3 秒後再恢復
-        if (state.phase === 'COUNTDOWN') {
+        // 倒數恢復期間：僅更新倒數，所有遊戲計時與物件維持凍結
+        if (state.phase === GAME_STATE.COUNTDOWN) {
           state.countdownTimer -= dt;
           if (state.countdownTimer <= 0) {
-            state.phase = 'PLAYING';
-            setOverlayVisibility();
+            setPhase(GAME_STATE.PLAYING);
           } else {
             const shown = Math.ceil(state.countdownTimer);
             if (shown !== state.lastCountdownShown) {
@@ -1202,24 +3747,43 @@
           return;
         }
 
-        // 結束畫面：更新粒子與 0.5 秒按鈕解鎖延遲
-        if (state.phase === 'GAMEOVER') {
-          updateParticlesAndTexts(dt);
+        // 開始畫面：背景與目前選取的角色保持悠閒慢跑
+        if (state.phase === GAME_STATE.START) {
+          state.totalTime += dt;
+          const idleSpeed = CONFIG.BASE_SPEED * 0.45;
+          state.roadScroll = (state.roadScroll + idleSpeed * dt) % 30;
+          state.player.runPhase += dt * 11;
+          updateGroundDetails(dt, idleSpeed);
+          return;
+        }
+
+        // 遊戲結束畫面：更新震動、粒子與 0.5 秒按鈕解鎖延遲
+        if (state.phase === GAME_STATE.GAME_OVER) {
+          if (state.shakeTimer > 0) {
+            state.shakeTimer = Math.max(0, state.shakeTimer - dt);
+          }
+          updateParticlesAndEffects(dt);
           if (!state.restartEnabled) {
             state.gameoverTimer += dt;
             if (state.gameoverTimer >= CONFIG.GAMEOVER_BUTTON_DELAY) {
               state.restartEnabled = true;
               btnRestart.disabled = false;
+              btnChangeChar.disabled = false;
             }
           }
           return;
         }
 
         // === PLAYING 狀態主更新 ===
+        state.totalTime += dt;
         state.elapsedTime += dt;
         state.speed = getCurrentSpeed();
 
-        // 計分：每秒 +1 分，吃葵花子 +10 分
+        if (state.shakeTimer > 0) {
+          state.shakeTimer = Math.max(0, state.shakeTimer - dt);
+        }
+
+        // 計分：每秒 +1 分，收集得分物 +10 分
         const survivalScore = Math.floor(state.elapsedTime);
         state.score = survivalScore + state.bonusScore;
         if (state.score > state.bestScore) {
@@ -1231,81 +3795,80 @@
         // 捲動背景與車道虛線
         const moveDist = state.speed * dt;
         state.roadScroll = (state.roadScroll + moveDist) % 30;
-        updateSandDetails(dt, state.speed);
+        updateGroundDetails(dt, state.speed);
 
-        // 更新倉鼠平滑切換動畫與跑步腳步
-        const h = state.hamster;
+        // 更新角色平滑切換與跑步節奏（三角色完全一致）
+        const p = state.player;
         const speedRatio = state.speed / CONFIG.BASE_SPEED;
-        h.runPhase += dt * (13 + speedRatio * 5);
+        p.runPhase += dt * (13 + speedRatio * 5);
 
-        if (h.moveProgress < 1) {
-          h.moveProgress = Math.min(1, h.moveProgress + dt / CONFIG.LANE_SWITCH_DURATION);
-          // 平滑減速曲線（ease-out cubic）
-          const eased = 1 - Math.pow(1 - h.moveProgress, 3);
-          h.x = h.fromX + (h.targetX - h.fromX) * eased;
+        if (p.moveProgress < 1) {
+          p.moveProgress = Math.min(1, p.moveProgress + dt / CONFIG.LANE_SWITCH_DURATION);
+          const eased = 1 - Math.pow(1 - p.moveProgress, 3);
+          p.x = p.fromX + (p.targetX - p.fromX) * eased;
         } else {
-          h.x = h.targetX;
+          p.x = p.targetX;
         }
 
-        if (h.bumpTimer > 0) {
-          h.bumpTimer = Math.max(0, h.bumpTimer - dt);
+        if (p.bumpTimer > 0) {
+          p.bumpTimer = Math.max(0, p.bumpTimer - dt);
         }
 
-        // 開心狀態倒數與小星星點綴
-        if (h.happyTimer > 0) {
-          h.happyTimer = Math.max(0, h.happyTimer - dt);
-          h.happySparkleTimer += dt;
-          if (h.happySparkleTimer >= 0.24) {
-            h.happySparkleTimer = 0;
+        // 開心狀態倒數與金色星光點綴
+        if (p.happyTimer > 0) {
+          p.happyTimer = Math.max(0, p.happyTimer - dt);
+          p.happySparkleTimer += dt;
+          if (p.happySparkleTimer >= 0.24) {
+            p.happySparkleTimer = 0;
             addParticle({
-              x: h.x + (Math.random() - 0.5) * 32,
-              y: HAMSTER_Y + 12 + (Math.random() - 0.5) * 14,
+              x: p.x + (Math.random() - 0.5) * 34,
+              y: PLAYER_Y + 12 + (Math.random() - 0.5) * 14,
               vx: (Math.random() - 0.5) * 26,
               vy: 45 + Math.random() * 25,
-              size: 4 + Math.random() * 2.5,
+              size: 0.55 + Math.random() * 0.35,
               rotation: Math.random() * Math.PI,
               rotSpeed: (Math.random() - 0.5) * 5,
               life: 0,
               maxLife: 0.42,
-              color: CONFIG.COLORS.UI_STROKE
+              spriteKey: 'starGold'
             });
           }
         }
 
-        // 生成仙人掌與葵花子
+        // 生成障礙物與得分物
         state.distanceSinceLastRow += moveDist;
-        trySpawnBetweenRowSeed();
+        trySpawnBetweenRowCollectible();
         if (state.distanceSinceLastRow >= state.nextRowDistance) {
           spawnObstacleRow();
         }
 
-        // 移動並即時回收離開畫面的仙人掌與葵花子
+        // 移動並即時回收離開畫面的障礙物與得分物
         const recycleY = Math.max(CONFIG.LOGICAL_HEIGHT + 80, viewport.visibleBottom + 80);
 
-        for (let i = state.cacti.length - 1; i >= 0; i--) {
-          const c = state.cacti[i];
-          c.y += moveDist;
-          if (c.y > recycleY) {
-            state.cacti.splice(i, 1);
+        for (let i = state.obstacles.length - 1; i >= 0; i--) {
+          const ob = state.obstacles[i];
+          ob.y += moveDist;
+          if (ob.y > recycleY) {
+            state.obstacles.splice(i, 1);
           }
         }
 
-        for (let i = state.seeds.length - 1; i >= 0; i--) {
-          const s = state.seeds[i];
-          s.y += moveDist;
-          if (s.y > recycleY) {
-            state.seeds.splice(i, 1);
+        for (let i = state.collectibles.length - 1; i >= 0; i--) {
+          const col = state.collectibles[i];
+          col.y += moveDist;
+          if (col.y > recycleY) {
+            state.collectibles.splice(i, 1);
           }
         }
 
-        updateParticlesAndTexts(dt);
+        updateParticlesAndEffects(dt);
 
-        // 碰撞偵測
+        // 碰撞偵測（僅在 PLAYING 狀態執行）
         checkCollisions();
       }
 
       /* =========================================================
-         8. 碰撞偵測（80% 寬容碰撞盒）
+         9. 碰撞偵測（全角色、障礙物、得分物皆採統一公平碰撞盒）
          ========================================================= */
       function boxIntersects(ax, ay, aw, ah, bx, by, bw, bh) {
         return (
@@ -1315,20 +3878,22 @@
       }
 
       function checkCollisions() {
-        const h = state.hamster;
-        const hx = h.x;
-        const hy = HAMSTER_Y;
-        const hw = CONFIG.HAMSTER_WIDTH * CONFIG.HITBOX_SCALE;
-        const hh = CONFIG.HAMSTER_HEIGHT * CONFIG.HITBOX_SCALE;
+        const ch = getCurrentCharacter();
+        const p = state.player;
+        const px = p.x;
+        const py = PLAYER_Y;
+        const pw = CONFIG.PLAYER_BOX_WIDTH * CONFIG.HITBOX_SCALE;
+        const ph = CONFIG.PLAYER_BOX_HEIGHT * CONFIG.HITBOX_SCALE;
 
-        // 1. 檢查葵花子（吃到 +10 分並進入/重置 3 秒開心狀態）
-        for (let i = state.seeds.length - 1; i >= 0; i--) {
-          const s = state.seeds[i];
-          const sw = s.width * CONFIG.SEED_PICKUP_SCALE;
-          const sh = s.height * CONFIG.SEED_PICKUP_SCALE;
-          if (boxIntersects(hx, hy, hw, hh, s.x, s.y, sw, sh)) {
-            state.seeds.splice(i, 1);
-            state.bonusScore += CONFIG.SEED_POINTS;
+        // 1. 檢查得分物（所有得分物使用完全相同的統一碰撞盒）
+        const colW = CONFIG.COLLECTIBLE_BOX_WIDTH * CONFIG.COLLECTIBLE_PICKUP_SCALE;
+        const colH = CONFIG.COLLECTIBLE_BOX_HEIGHT * CONFIG.COLLECTIBLE_PICKUP_SCALE;
+
+        for (let i = state.collectibles.length - 1; i >= 0; i--) {
+          const col = state.collectibles[i];
+          if (boxIntersects(px, py, pw, ph, col.x, col.y, colW, colH)) {
+            state.collectibles.splice(i, 1);
+            state.bonusScore += CONFIG.COLLECTIBLE_POINTS;
             state.score = Math.floor(state.elapsedTime) + state.bonusScore;
             if (state.score > state.bestScore) {
               state.bestScore = state.score;
@@ -1336,19 +3901,23 @@
             }
             syncScoreUI();
 
-            // 進入或重新計算 3 秒開心狀態
-            h.happyTimer = CONFIG.HAPPY_DURATION;
-            spawnStarBurst(hx, hy - 8, 9);
-            spawnFloatingText(hx, hy - 34, '+' + CONFIG.SEED_POINTS);
+            p.happyTimer = CONFIG.HAPPY_DURATION;
+            playCoinSound();
+            spawnCollectParticles(px, py - 8, ch.particleType);
+            if (ch.collectible.celebrateHop) {
+              spawnGirlCelebrateEffect(col.x, col.y);
+            }
+            spawnFloatingText(px, py - 36, '+' + CONFIG.COLLECTIBLE_POINTS);
           }
         }
 
-        // 2. 檢查仙人掌（80% 碰撞盒，撞到立即 Game Over）
-        for (let i = 0; i < state.cacti.length; i++) {
-          const c = state.cacti[i];
-          const cw = c.width * CONFIG.HITBOX_SCALE;
-          const ch = c.height * CONFIG.HITBOX_SCALE;
-          if (boxIntersects(hx, hy, hw, hh, c.x, c.y, cw, ch)) {
+        // 2. 檢查障礙物（所有障礙物使用完全相同的統一碰撞盒）
+        const obsW = CONFIG.OBSTACLE_BOX_WIDTH * CONFIG.HITBOX_SCALE;
+        const obsH = CONFIG.OBSTACLE_BOX_HEIGHT * CONFIG.HITBOX_SCALE;
+
+        for (let i = 0; i < state.obstacles.length; i++) {
+          const ob = state.obstacles[i];
+          if (boxIntersects(px, py, pw, ph, ob.x, ob.y, obsW, obsH)) {
             triggerGameOver();
             return;
           }
@@ -1356,38 +3925,21 @@
       }
 
       /* =========================================================
-         9. 繪圖系統（扁平卡通向量風：純色、圓潤、無漸層、無黑描邊）
+         10. 繪圖系統（全數使用離屏快取，零每幀漸層、零 shadowBlur）
          ========================================================= */
-      function fillRoundedRect(x, y, w, h, r) {
-        const radius = Math.min(r, w * 0.5, h * 0.5);
-        ctx.beginPath();
-        ctx.moveTo(x + radius, y);
-        ctx.lineTo(x + w - radius, y);
-        ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
-        ctx.lineTo(x + w, y + h - radius);
-        ctx.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
-        ctx.lineTo(x + radius, y + h);
-        ctx.quadraticCurveTo(x, y + h, x, y + h - radius);
-        ctx.lineTo(x, y + radius);
-        ctx.quadraticCurveTo(x, y, x + radius, y);
-        ctx.closePath();
-        ctx.fill();
+      function drawShadow(x, y, width, height, alpha) {
+        const sh = sprites.groundShadow;
+        ctx.save();
+        if (alpha !== 1) ctx.globalAlpha = alpha;
+        ctx.drawImage(sh.canvas, x - width * 0.5, y - height * 0.5, width, height);
+        ctx.restore();
       }
 
-      function drawBackground() {
-        const left = viewport.visibleLeft - 24;
-        const top = viewport.visibleTop - 24;
-        const width = viewport.visibleRight - viewport.visibleLeft + 48;
-        const height = viewport.visibleBottom - viewport.visibleTop + 48;
-
-        // 沙地底色（延伸填滿整個可視區域）
-        ctx.fillStyle = CONFIG.COLORS.SAND_BG;
-        ctx.fillRect(left, top, width, height);
-
-        // 捲動的沙地小點與小石頭（視覺低調，不搶戲）
-        for (let i = 0; i < state.sandDetails.length; i++) {
-          const d = state.sandDetails[i];
-          ctx.fillStyle = d.tone;
+      function drawGroundDetailsAndLanes() {
+        // 捲動的黃昏地面小點與小石頭（視覺低調不搶眼）
+        ctx.fillStyle = COLORS.GROUND_DETAIL;
+        for (let i = 0; i < state.groundDetails.length; i++) {
+          const d = state.groundDetails[i];
           ctx.beginPath();
           if (d.isPebble) {
             ctx.ellipse(d.x, d.y, d.rx, d.ry, d.angle, 0, Math.PI * 2);
@@ -1397,9 +3949,9 @@
           ctx.fill();
         }
 
-        // 車道分隔線（淡色虛線，向下捲動營造前進感）
+        // 車道淡色虛線（向下捲動營造前進感）
         ctx.save();
-        ctx.strokeStyle = CONFIG.COLORS.LANE_LINE;
+        ctx.strokeStyle = COLORS.LANE_LINE;
         ctx.lineWidth = 3;
         ctx.lineCap = 'round';
         ctx.setLineDash([14, 16]);
@@ -1418,316 +3970,180 @@
         ctx.restore();
       }
 
-      function drawCactusArm(trunkHalfW, arm, side) {
-        // side: -1 左側，+1 右側
-        const r = arm.thick * 0.5;
-        const elbowCenterX = side * (trunkHalfW + arm.reach - r);
-        const horizY = arm.yOffset;
-        const topY = horizY - arm.upLen;
+      function drawObstacle(ob) {
+        const variants = sprites.obstacles[ob.type];
+        const variant = variants[ob.variantIdx % variants.length];
+        const drawW = variant.w * ob.scale;
+        const drawH = variant.h * ob.scale;
+        const ax = variant.anchorX * ob.scale;
+        const ay = variant.anchorY * ob.scale;
 
-        // 手臂橫向段
-        ctx.fillStyle = CONFIG.COLORS.CACTUS_MAIN;
-        if (side === -1) {
-          fillRoundedRect(elbowCenterX - r, horizY - r, arm.reach + 4, arm.thick, r);
-        } else {
-          fillRoundedRect(trunkHalfW - 4, horizY - r, arm.reach + 4, arm.thick, r);
-        }
-
-        // 手臂向上段
-        fillRoundedRect(elbowCenterX - r, topY, arm.thick, arm.upLen + r, r);
-
-        // 手臂高光條
-        ctx.fillStyle = CONFIG.COLORS.CACTUS_HIGHLIGHT;
-        const hlW = Math.max(2.5, arm.thick * 0.28);
-        fillRoundedRect(
-          elbowCenterX - r + 2.2,
-          topY + 3,
-          hlW,
-          Math.max(4, arm.upLen - 4),
-          hlW * 0.5
+        // 腳下柔和橢圓地面陰影
+        drawShadow(
+          ob.x + 2,
+          ob.y + variant.shadowYOffset * ob.scale,
+          variant.shadowW * ob.scale,
+          18 * ob.scale,
+          0.92
         );
 
-        // 手臂小刺
-        ctx.strokeStyle = CONFIG.COLORS.CACTUS_SPINE;
-        ctx.lineWidth = 1.6;
-        ctx.lineCap = 'round';
-        const outerX = elbowCenterX + side * r;
-        const tipMidY = topY + arm.upLen * 0.42;
-        ctx.beginPath();
-        ctx.moveTo(outerX, tipMidY);
-        ctx.lineTo(outerX + side * 3.5, tipMidY - 2);
-        ctx.moveTo(elbowCenterX, topY);
-        ctx.lineTo(elbowCenterX, topY - 3.2);
-        ctx.stroke();
+        ctx.drawImage(variant.canvas, ob.x - ax, ob.y - ay, drawW, drawH);
       }
 
-      function drawCactus(c) {
+      function drawCollectible(col) {
+        const bobOffset = Math.sin(state.totalTime * 5.2 + col.bobPhase) * 3.5;
+        const shadowScale = 1 - (bobOffset + 3.5) * 0.035;
+
+        // 腳下柔和橢圓陰影
+        drawShadow(
+          col.x,
+          col.y + 15,
+          24 * shadowScale,
+          9 * shadowScale,
+          0.8
+        );
+
+        const sp = sprites.collectibles[col.type];
         ctx.save();
-        ctx.translate(c.x, c.y);
-
-        const halfW = c.trunkW * 0.5;
-        const halfH = c.height * 0.5;
-
-        // 地面扁平圓形接地點（純沙地深色，無模糊）
-        ctx.fillStyle = CONFIG.COLORS.SAND_DOT;
-        ctx.beginPath();
-        ctx.ellipse(0, halfH - 2, halfW + 7, 6, 0, 0, Math.PI * 2);
-        ctx.fill();
-
-        // 先畫左右手臂
-        if (c.leftArm) drawCactusArm(halfW, c.leftArm, -1);
-        if (c.rightArm) drawCactusArm(halfW, c.rightArm, 1);
-
-        // 主幹（圓角長條）
-        ctx.fillStyle = CONFIG.COLORS.CACTUS_MAIN;
-        fillRoundedRect(-halfW, -halfH, c.trunkW, c.height, halfW);
-
-        // 主幹高光（純色塊，無漸層）
-        const hlW = Math.max(4, c.trunkW * 0.25);
-        ctx.fillStyle = CONFIG.COLORS.CACTUS_HIGHLIGHT;
-        fillRoundedRect(-halfW + 3.5, -halfH + 6, hlW, c.height - 13, hlW * 0.5);
-
-        // 主幹小刺（左右與頂部整齊點綴）
-        ctx.strokeStyle = CONFIG.COLORS.CACTUS_SPINE;
-        ctx.lineWidth = 1.7;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        // 左側刺
-        ctx.moveTo(-halfW, -halfH * 0.45);
-        ctx.lineTo(-halfW - 3.6, -halfH * 0.45 - 2);
-        ctx.moveTo(-halfW, halfH * 0.32);
-        ctx.lineTo(-halfW - 3.6, halfH * 0.32 - 1.5);
-        // 右側刺
-        ctx.moveTo(halfW, -halfH * 0.2);
-        ctx.lineTo(halfW + 3.6, -halfH * 0.2 - 2);
-        ctx.moveTo(halfW, halfH * 0.42);
-        ctx.lineTo(halfW + 3.6, halfH * 0.42 - 1.5);
-        // 頂部小刺
-        ctx.moveTo(-3, -halfH + 1);
-        ctx.lineTo(-5, -halfH - 3);
-        ctx.moveTo(3, -halfH + 1);
-        ctx.lineTo(5, -halfH - 3);
-        ctx.stroke();
-
+        ctx.translate(col.x, col.y + bobOffset);
+        if (col.spin) {
+          ctx.rotate(state.totalTime * col.rotSpeed + col.rotPhase);
+        } else {
+          // 竹筍與小女孩維持直立，帶輕微活潑搖擺
+          ctx.rotate(Math.sin(state.totalTime * 4.5 + col.bobPhase) * 0.08);
+        }
+        ctx.drawImage(sp.canvas, -sp.w * 0.5, -sp.h * 0.5, sp.w, sp.h);
         ctx.restore();
       }
 
-      function drawSunflowerSeed(s) {
-        const bobOffset = Math.sin(state.totalTime * 5.2 + s.bobPhase) * 3.5;
+      function drawCollectEffects() {
+        const sp = sprites.collectibleAlt.girlWave;
+        const starSp = sprites.particles.starGold;
 
-        ctx.save();
-        ctx.translate(s.x, s.y + bobOffset);
+        for (let i = 0; i < state.collectEffects.length; i++) {
+          const ef = state.collectEffects[i];
+          const t = ef.life / ef.maxLife;
+          // 開心向上跳一下、歡樂揮手，再帶著星光淡出
+          const hopY = -Math.sin(Math.min(1, t * 1.35) * Math.PI) * 20 - t * 10;
+          const waveTilt = Math.sin(t * Math.PI * 5) * 0.18;
+          const popScale = 1 + Math.sin(Math.min(1, t * 2) * Math.PI) * 0.16;
+          const alpha = t < 0.45 ? 1 : Math.max(0, 1 - (t - 0.45) / 0.55);
 
-        const rx = s.width * 0.5;
-        const ry = s.height * 0.5;
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.translate(ef.x, ef.y + hopY);
+          ctx.rotate(waveTilt);
+          ctx.scale(popScale, popScale);
+          ctx.drawImage(sp.canvas, -sp.w * 0.5, -sp.h * 0.5, sp.w, sp.h);
 
-        // 地面小圓點投影（隨上下浮動微微縮放）
-        const shadowScale = 1 - (bobOffset + 3.5) * 0.03;
-        ctx.fillStyle = CONFIG.COLORS.SAND_DOT;
-        ctx.beginPath();
-        ctx.ellipse(0, ry + 5 - bobOffset * 0.4, rx * 0.8 * shadowScale, 3.2 * shadowScale, 0, 0, Math.PI * 2);
-        ctx.fill();
-
-        // 水滴形輪廓路徑（上尖下圓）
-        ctx.beginPath();
-        ctx.moveTo(0, -ry);
-        ctx.bezierCurveTo(rx * 1.15, -ry * 0.22, rx * 1.12, ry * 0.92, 0, ry);
-        ctx.bezierCurveTo(-rx * 1.12, ry * 0.92, -rx * 1.15, -ry * 0.22, 0, -ry);
-        ctx.closePath();
-
-        // 黑色基底
-        ctx.fillStyle = CONFIG.COLORS.SEED_DARK;
-        ctx.fill();
-
-        // 裁切水滴區域，繪製黑白交錯條紋
-        ctx.save();
-        ctx.clip();
-
-        ctx.strokeStyle = CONFIG.COLORS.SEED_LIGHT;
-        ctx.lineWidth = 2.6;
-        ctx.lineCap = 'round';
-
-        // 中央白色條紋
-        ctx.beginPath();
-        ctx.moveTo(0, -ry + 1);
-        ctx.lineTo(0, ry - 1);
-        ctx.stroke();
-
-        // 左側白色弧線條紋
-        ctx.lineWidth = 2.2;
-        ctx.beginPath();
-        ctx.moveTo(-1, -ry + 1);
-        ctx.quadraticCurveTo(-rx * 0.8, 0, -rx * 0.48, ry);
-        ctx.stroke();
-
-        // 右側白色弧線條紋
-        ctx.beginPath();
-        ctx.moveTo(1, -ry + 1);
-        ctx.quadraticCurveTo(rx * 0.8, 0, rx * 0.48, ry);
-        ctx.stroke();
-
-        ctx.restore();
-        ctx.restore();
+          // 伴隨柔和星光淡出
+          const starScale = 0.65 + t * 0.45;
+          ctx.drawImage(starSp.canvas, -18 - 12 * starScale, -14 - 12 * starScale, 24 * starScale, 24 * starScale);
+          ctx.drawImage(starSp.canvas, 16 - 10 * starScale, -10 - 10 * starScale, 20 * starScale, 20 * starScale);
+          ctx.restore();
+        }
       }
 
-      function drawHamster() {
-        const h = state.hamster;
-        const isHappy = h.happyTimer > 0;
+      function drawPlayer() {
+        const ch = getCurrentCharacter();
+        const charCache = sprites.characters[ch.id];
+        const p = state.player;
+        const isHappy = p.happyTimer > 0;
 
-        // 邊界晃動偏移與微幅傾斜
+        // 邊界晃動與切換車道往移動方向略傾斜
         let bumpX = 0;
         let tilt = 0;
-        if (h.bumpTimer > 0) {
-          const p = 1 - h.bumpTimer / CONFIG.BUMP_DURATION;
-          bumpX = Math.sin(p * Math.PI * 3) * CONFIG.BUMP_OFFSET * (1 - p) * h.bumpDir;
-          tilt = Math.sin(p * Math.PI * 3) * 0.14 * (1 - p) * h.bumpDir;
-        } else if (h.moveProgress < 1) {
-          const moveDir = h.targetX > h.fromX ? 1 : -1;
-          tilt = Math.sin(h.moveProgress * Math.PI) * 0.16 * moveDir;
+        if (p.bumpTimer > 0) {
+          const prog = 1 - p.bumpTimer / CONFIG.BUMP_DURATION;
+          bumpX = Math.sin(prog * Math.PI * 3) * CONFIG.BUMP_OFFSET * (1 - prog) * p.bumpDir;
+          tilt = Math.sin(prog * Math.PI * 3) * 0.14 * (1 - prog) * p.bumpDir;
+        } else if (p.moveProgress < 1) {
+          const moveDir = p.targetX > p.fromX ? 1 : -1;
+          tilt = Math.sin(p.moveProgress * Math.PI) * 0.18 * moveDir;
         }
 
-        // 跑步輕微律動
-        const runSin = Math.sin(h.runPhase);
-        const bobY = Math.abs(runSin) * -2.5;
+        // 三角色共通動態：前後腳交替擺動 + 輕微上下彈跳 + 壓扁與拉伸
+        const runSin = Math.sin(p.runPhase);
+        const hop = Math.abs(runSin);
+        const bobY = -hop * 3.4;
+        const stretchY = 1 + (hop - 0.5) * 0.085;
+        const squashX = 1 - (hop - 0.5) * 0.075;
         const pawSwing = runSin * 6.5;
 
-        const bodyColor = isHappy
-          ? CONFIG.COLORS.HAMSTER_HAPPY_BODY
-          : CONFIG.COLORS.HAMSTER_BODY;
+        const drawX = p.x + bumpX;
+
+        // 1. 腳下柔和橢圓地面陰影
+        const shadowScale = 1 - hop * 0.1;
+        drawShadow(drawX + 2, PLAYER_Y + 25, 56 * shadowScale, 21 * shadowScale, 0.95);
 
         ctx.save();
-        ctx.translate(h.x + bumpX, HAMSTER_Y + bobY);
+        ctx.translate(drawX, PLAYER_Y + bobY);
         ctx.rotate(tilt);
 
-        // 地面扁平投影（純色無模糊）
-        ctx.fillStyle = CONFIG.COLORS.SAND_DOT;
-        ctx.beginPath();
-        ctx.ellipse(0, 24 - bobY * 0.5, 21, 7, 0, 0, Math.PI * 2);
-        ctx.fill();
-
-        // 四隻小腳（俯視跑步交替擺動）
-        ctx.fillStyle = CONFIG.COLORS.HAMSTER_BELLY;
-        // 左前腳
-        ctx.beginPath();
-        ctx.ellipse(-18, -8 + pawSwing, 6.2, 4.6, -0.35, 0, Math.PI * 2);
-        ctx.fill();
-        // 右前腳
-        ctx.beginPath();
-        ctx.ellipse(18, -8 - pawSwing, 6.2, 4.6, 0.35, 0, Math.PI * 2);
-        ctx.fill();
-        // 左後腳
-        ctx.beginPath();
-        ctx.ellipse(-16, 16 - pawSwing, 6.8, 5, 0.25, 0, Math.PI * 2);
-        ctx.fill();
-        // 右後腳
-        ctx.beginPath();
-        ctx.ellipse(16, 16 + pawSwing, 6.8, 5, -0.25, 0, Math.PI * 2);
-        ctx.fill();
-
-        // 圓潤橢圓身體（不顯示尾巴）
-        ctx.fillStyle = bodyColor;
-        ctx.beginPath();
-        ctx.ellipse(0, 2, 21.5, 26.5, 0, 0, Math.PI * 2);
-        ctx.fill();
-
-        // 頭部兩側可愛小圓耳（外耳同身色自然融合輪廓，耳內淺色清晰可見）
-        const earSides = [-1, 1];
-        for (let i = 0; i < earSides.length; i++) {
-          const s = earSides[i];
-          ctx.fillStyle = bodyColor;
-          ctx.beginPath();
-          ctx.arc(s * 18.5, -15.5, 7.0, 0, Math.PI * 2);
-          ctx.fill();
-
-          ctx.fillStyle = CONFIG.COLORS.HAMSTER_BELLY;
-          ctx.beginPath();
-          ctx.arc(s * 19.2, -15.5, 3.7, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        // 淺色肚子色塊（俯視略帶斜角，呈現圓呼呼質感）
-        ctx.fillStyle = CONFIG.COLORS.HAMSTER_BELLY;
-        ctx.beginPath();
-        ctx.ellipse(0, 9.5, 13.5, 14, 0, 0, Math.PI * 2);
-        ctx.fill();
-
-        // 眼睛（一般狀態：黑色小圓點；開心狀態：彎月形笑眼 + 臉頰腮紅）
+        // 2. 開心狀態柔和金色光暈（離屏快取，不用 shadowBlur）
         if (isHappy) {
-          // 粉紅腮紅
-          ctx.fillStyle = CONFIG.COLORS.HAMSTER_BLUSH;
-          ctx.beginPath();
-          ctx.ellipse(-12.2, -10.5, 4.4, 2.8, 0, 0, Math.PI * 2);
-          ctx.ellipse(12.2, -10.5, 4.4, 2.8, 0, 0, Math.PI * 2);
-          ctx.fill();
-
-          // 彎月形笑眼
-          ctx.strokeStyle = CONFIG.COLORS.HAMSTER_EYE;
-          ctx.lineWidth = 2.6;
-          ctx.lineCap = 'round';
-          ctx.beginPath();
-          ctx.arc(-7.2, -14.8, 3.7, Math.PI * 1.12, Math.PI * 1.88);
-          ctx.stroke();
-          ctx.beginPath();
-          ctx.arc(7.2, -14.8, 3.7, Math.PI * 1.12, Math.PI * 1.88);
-          ctx.stroke();
-        } else {
-          // 黑色小圓點眼睛
-          ctx.fillStyle = CONFIG.COLORS.HAMSTER_EYE;
-          ctx.beginPath();
-          ctx.arc(-7.2, -15.5, 3.1, 0, Math.PI * 2);
-          ctx.arc(7.2, -15.5, 3.1, 0, Math.PI * 2);
-          ctx.fill();
-
-          // 小巧反光亮點
-          ctx.fillStyle = CONFIG.COLORS.UI_STROKE;
-          ctx.beginPath();
-          ctx.arc(-8.1, -16.5, 1.0, 0, Math.PI * 2);
-          ctx.arc(6.3, -16.5, 1.0, 0, Math.PI * 2);
-          ctx.fill();
+          const aura = sprites.happyAura;
+          const pulse = 1 + Math.sin(state.totalTime * 7.5) * 0.06;
+          const aw = aura.w * pulse;
+          const ah = aura.h * pulse;
+          ctx.drawImage(aura.canvas, -aw * 0.5, -ah * 0.5 + 2, aw, ah);
         }
 
-        // 粉紅小鼻子（位於頭頂最前端）
-        ctx.fillStyle = CONFIG.COLORS.HAMSTER_NOSE;
-        ctx.beginPath();
-        ctx.ellipse(0, -22.5, 3.6, 2.5, 0, 0, Math.PI * 2);
-        ctx.fill();
+        // 3. 四隻立體小腳交替擺動
+        const pawSp = isHappy ? charCache.pawHappy : charCache.pawNormal;
+        const pw = pawSp.w;
+        const ph = pawSp.h;
 
-        ctx.restore();
-      }
-
-      function drawStar(x, y, radius, rotation, color, alpha) {
         ctx.save();
-        ctx.globalAlpha = alpha;
-        ctx.translate(x, y);
-        ctx.rotate(rotation);
-        ctx.fillStyle = color;
+        ctx.translate(-17.5, -7.5 + pawSwing);
+        ctx.rotate(-0.35);
+        ctx.drawImage(pawSp.canvas, -pw * 0.45, -ph * 0.45, pw * 0.9, ph * 0.9);
+        ctx.restore();
 
-        const inner = radius * 0.45;
-        ctx.beginPath();
-        for (let i = 0; i < 8; i++) {
-          const r = i % 2 === 0 ? radius : inner;
-          const a = (i * Math.PI) / 4;
-          const px = Math.cos(a) * r;
-          const py = Math.sin(a) * r;
-          if (i === 0) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
-        }
-        ctx.closePath();
-        ctx.fill();
+        ctx.save();
+        ctx.translate(17.5, -7.5 - pawSwing);
+        ctx.rotate(0.35);
+        ctx.drawImage(pawSp.canvas, -pw * 0.45, -ph * 0.45, pw * 0.9, ph * 0.9);
+        ctx.restore();
+
+        ctx.save();
+        ctx.translate(-16.5, 16.5 - pawSwing);
+        ctx.rotate(0.25);
+        ctx.drawImage(pawSp.canvas, -pw * 0.5, -ph * 0.5, pw, ph);
+        ctx.restore();
+
+        ctx.save();
+        ctx.translate(16.5, 16.5 + pawSwing);
+        ctx.rotate(-0.25);
+        ctx.drawImage(pawSp.canvas, -pw * 0.5, -ph * 0.5, pw, ph);
+        ctx.restore();
+
+        // 4. 預渲染的角色本體（套用壓扁與拉伸縮放）
+        ctx.scale(squashX, stretchY);
+        const bodySp = isHappy ? charCache.happy : charCache.normal;
+        ctx.drawImage(bodySp.canvas, -bodySp.w * 0.5, -bodySp.h * 0.5, bodySp.w, bodySp.h);
+
         ctx.restore();
       }
 
       function drawParticlesAndTexts() {
-        // 小星星粒子（數量上限 30）
+        // 粒子繪製（星星／竹葉／愛心離屏快取，上限 30 個）
         for (let i = 0; i < state.particles.length; i++) {
-          const p = state.particles[i];
-          const progress = p.life / p.maxLife;
+          const pt = state.particles[i];
+          const progress = pt.life / pt.maxLife;
           const alpha = Math.max(0, 1 - progress);
-          const scale = 1 - progress * 0.35;
-          drawStar(p.x, p.y, p.size * scale, p.rotation, p.color, alpha);
+          const scale = pt.size * (1 - progress * 0.35);
+          const sp = sprites.particles[pt.spriteKey] || sprites.particles.starGold;
+
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.translate(pt.x, pt.y);
+          ctx.rotate(pt.rotation);
+          ctx.drawImage(sp.canvas, -sp.w * 0.5 * scale, -sp.h * 0.5 * scale, sp.w * scale, sp.h * scale);
+          ctx.restore();
         }
 
-        // 浮動「+10」文字
+        // 浮動「+10」文字（白色配 #4A3F7A 深色粗圓描邊）
         if (state.floatingTexts.length > 0) {
           ctx.save();
           ctx.font = '900 24px "PingFang TC", "Hiragino Sans", "Microsoft JhengHei", ui-rounded, system-ui, sans-serif';
@@ -1735,8 +4151,8 @@
           ctx.textBaseline = 'middle';
           ctx.lineJoin = 'round';
           ctx.lineWidth = 5;
-          ctx.strokeStyle = CONFIG.COLORS.UI_STROKE;
-          ctx.fillStyle = CONFIG.COLORS.UI_TEXT;
+          ctx.strokeStyle = COLORS.UI_STROKE;
+          ctx.fillStyle = COLORS.UI_TEXT;
 
           for (let i = 0; i < state.floatingTexts.length; i++) {
             const ft = state.floatingTexts[i];
@@ -1751,9 +4167,16 @@
 
       function render() {
         ctx.save();
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+
+        // 1. 繪製預先快取的黃昏背景漸層（全畫面延伸填滿）
+        if (sprites.bgCanvas) {
+          ctx.drawImage(sprites.bgCanvas, 0, 0);
+        }
+
         ctx.setTransform(viewport.dpr, 0, 0, viewport.dpr, 0, 0);
 
-        // 撞擊仙人掌時的短暫畫面震動
+        // 撞擊障礙物時的短暫畫面震動
         let shakeX = 0;
         let shakeY = 0;
         if (state.shakeTimer > 0) {
@@ -1763,37 +4186,41 @@
           shakeY = (Math.random() * 2 - 1) * intensity;
         }
 
-        // 套用邏輯座標等比縮放與置中偏移
         ctx.translate(
           viewport.offsetX + shakeX * viewport.scale,
           viewport.offsetY + shakeY * viewport.scale
         );
         ctx.scale(viewport.scale, viewport.scale);
 
-        // 1. 沙地與車道
-        drawBackground();
+        // 2. 地面小點、小石頭與淡色虛線車道
+        drawGroundDetailsAndLanes();
 
-        // 2. 葵花子
-        for (let i = 0; i < state.seeds.length; i++) {
-          drawSunflowerSeed(state.seeds[i]);
+        // 3. 得分物
+        for (let i = 0; i < state.collectibles.length; i++) {
+          drawCollectible(state.collectibles[i]);
         }
 
-        // 3. 仙人掌
-        for (let i = 0; i < state.cacti.length; i++) {
-          drawCactus(state.cacti[i]);
+        // 4. 障礙物
+        for (let i = 0; i < state.obstacles.length; i++) {
+          drawObstacle(state.obstacles[i]);
         }
 
-        // 4. 倉鼠
-        drawHamster();
+        // 5. 玩家角色
+        drawPlayer();
 
-        // 5. 小星星粒子與「+10」浮動文字
+        // 6. 小女孩歡樂跳躍揮手淡出動畫
+        if (state.collectEffects.length > 0) {
+          drawCollectEffects();
+        }
+
+        // 7. 粒子與「+10」浮動文字
         drawParticlesAndTexts();
 
         ctx.restore();
       }
 
       /* =========================================================
-         10. 主迴圈與啟動初始化
+         11. 主迴圈與啟動初始化
          ========================================================= */
       let lastFrameTime = 0;
 
@@ -1801,7 +4228,6 @@
         if (lastFrameTime === 0) {
           lastFrameTime = timestamp;
         }
-        // 計算 deltaTime，限制單次上限為 50ms，避免切分頁回來瞬間位移
         const rawDt = (timestamp - lastFrameTime) * 0.001;
         lastFrameTime = timestamp;
         const dt = Math.min(Math.max(rawDt, 0), CONFIG.MAX_DELTA_TIME);
@@ -1813,10 +4239,13 @@
       }
 
       function init() {
+        initSpriteCaches();
         state.bestScore = loadBestScore();
+        state.selectedCharId = loadSelectedCharacterId();
+        buildCharacterSelectorUI();
         resizeCanvas();
         syncScoreUI();
-        setOverlayVisibility();
+        setPhase(GAME_STATE.START);
         window.requestAnimationFrame(gameLoop);
       }
 
