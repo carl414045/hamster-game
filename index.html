@@ -105,15 +105,15 @@
       justify-content: space-between;
       align-items: flex-start;
       padding-top: calc(env(safe-area-inset-top, 0px) + 12px);
-      padding-left: calc(env(safe-area-inset-left, 0px) + 16px);
-      padding-right: calc(env(safe-area-inset-right, 0px) + 16px);
-      gap: 12px;
+      padding-left: calc(env(safe-area-inset-left, 0px) + 12px);
+      padding-right: calc(env(safe-area-inset-right, 0px) + 12px);
+      gap: 10px;
     }
 
     .hud-scores {
       display: flex;
       align-items: flex-start;
-      gap: 18px;
+      gap: 14px;
       min-width: 0;
     }
 
@@ -590,6 +590,17 @@
 
       <div id="hud-controls" class="hidden">
         <button
+          id="btn-hud-char"
+          class="hud-circle-btn"
+          type="button"
+          aria-label="重新選角色"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8.2" r="3.4" />
+            <path d="M5.5 19c1.2-3.1 3.7-4.6 6.5-4.6s5.3 1.5 6.5 4.6" />
+          </svg>
+        </button>
+        <button
           id="btn-hud-pause"
           class="hud-circle-btn"
           type="button"
@@ -636,16 +647,17 @@
       </div>
       <div class="overlay-bottom">
         <button id="btn-pause-resume" class="action-btn btn-green" type="button">繼續</button>
+        <button id="btn-pause-change-char" class="action-btn" type="button">重新選角色</button>
         <button id="btn-pause-restart" class="action-btn btn-lavender" type="button">重來</button>
       </div>
     </div>
 
-    <!-- 3. 重來確認視窗（CONFIRM_RESTART） -->
+    <!-- 3. 重來／重新選角色確認視窗（CONFIRM_RESTART） -->
     <div id="confirm-restart-screen" class="overlay hidden">
       <div class="overlay-top">
-        <h2 class="pause-title cartoon-text-lg">重新開始</h2>
+        <h2 id="confirm-title" class="pause-title cartoon-text-lg">重新開始</h2>
         <div class="soft-card">
-          <p class="confirm-message">確定要重來嗎？<br />目前分數將不會保留</p>
+          <p id="confirm-message" class="confirm-message">確定要重來嗎？<br />目前分數將不會保留</p>
         </div>
       </div>
       <div class="overlay-bottom">
@@ -661,7 +673,7 @@
       <div id="countdown-value" class="countdown-number cartoon-text-lg">3</div>
     </div>
 
-    <!-- 5. 遊戲結束畫面（GAME_OVER：含「再玩一次」與「換角色」） -->
+    <!-- 5. 遊戲結束畫面（GAME_OVER：含「再玩一次」與「重新選角色」） -->
     <div id="gameover-screen" class="overlay hidden">
       <div class="overlay-top">
         <h2 class="gameover-title cartoon-text-lg">Game Over</h2>
@@ -679,7 +691,7 @@
       </div>
       <div class="overlay-bottom">
         <button id="btn-restart" class="action-btn" type="button" disabled>再玩一次</button>
-        <button id="btn-change-char" class="action-btn btn-lavender" type="button" disabled>換角色</button>
+        <button id="btn-change-char" class="action-btn btn-lavender" type="button" disabled>重新選角色</button>
       </div>
     </div>
   </div>
@@ -1013,6 +1025,8 @@
       const finalScoreEl = document.getElementById('final-score');
       const finalBestEl = document.getElementById('final-best');
       const countdownValueEl = document.getElementById('countdown-value');
+      const confirmTitleEl = document.getElementById('confirm-title');
+      const confirmMessageEl = document.getElementById('confirm-message');
 
       const startScreenEl = document.getElementById('start-screen');
       const pauseScreenEl = document.getElementById('pause-screen');
@@ -1021,9 +1035,11 @@
       const gameoverScreenEl = document.getElementById('gameover-screen');
 
       const btnStart = document.getElementById('btn-start');
+      const btnHudChar = document.getElementById('btn-hud-char');
       const btnHudPause = document.getElementById('btn-hud-pause');
       const btnHudRestart = document.getElementById('btn-hud-restart');
       const btnPauseResume = document.getElementById('btn-pause-resume');
+      const btnPauseChangeChar = document.getElementById('btn-pause-change-char');
       const btnPauseRestart = document.getElementById('btn-pause-restart');
       const btnConfirmRestart = document.getElementById('btn-confirm-restart');
       const btnCancelRestart = document.getElementById('btn-cancel-restart');
@@ -1049,6 +1065,7 @@
       // 遊戲主狀態
       const state = {
         phase: GAME_STATE.START,
+        confirmAction: 'restart', // 'restart' | 'changeChar'
         selectedCharId: CONFIG.DEFAULT_CHARACTER_ID,
         elapsedTime: 0, // 本局存活秒數
         totalTime: 0, // 動畫計時（僅在 START 與 PLAYING 累加）
@@ -3318,9 +3335,36 @@
         });
       }
 
+      function openConfirmDialog(action) {
+        state.confirmAction = action;
+        confirmMessageEl.textContent = '';
+
+        if (action === 'changeChar') {
+          confirmTitleEl.textContent = '重新選角色';
+          confirmMessageEl.appendChild(document.createTextNode('確定要重新選角色嗎？'));
+          confirmMessageEl.appendChild(document.createElement('br'));
+          confirmMessageEl.appendChild(document.createTextNode('目前分數將不會保留'));
+          btnConfirmRestart.textContent = '確定重新選角色';
+        } else {
+          confirmTitleEl.textContent = '重新開始';
+          confirmMessageEl.appendChild(document.createTextNode('確定要重來嗎？'));
+          confirmMessageEl.appendChild(document.createElement('br'));
+          confirmMessageEl.appendChild(document.createTextNode('目前分數將不會保留'));
+          btnConfirmRestart.textContent = '確定重來';
+        }
+
+        setPhase(GAME_STATE.CONFIRM_RESTART);
+      }
+
       bindActionButton(btnStart, function () {
         if (state.phase === GAME_STATE.START) {
           startNewGame();
+        }
+      });
+
+      bindActionButton(btnHudChar, function () {
+        if (state.phase === GAME_STATE.PLAYING) {
+          openConfirmDialog('changeChar');
         }
       });
 
@@ -3332,7 +3376,7 @@
 
       bindActionButton(btnHudRestart, function () {
         if (state.phase === GAME_STATE.PLAYING) {
-          setPhase(GAME_STATE.CONFIRM_RESTART);
+          openConfirmDialog('restart');
         }
       });
 
@@ -3342,15 +3386,25 @@
         }
       });
 
+      bindActionButton(btnPauseChangeChar, function () {
+        if (state.phase === GAME_STATE.PAUSED) {
+          openConfirmDialog('changeChar');
+        }
+      });
+
       bindActionButton(btnPauseRestart, function () {
         if (state.phase === GAME_STATE.PAUSED) {
-          setPhase(GAME_STATE.CONFIRM_RESTART);
+          openConfirmDialog('restart');
         }
       });
 
       bindActionButton(btnConfirmRestart, function () {
         if (state.phase === GAME_STATE.CONFIRM_RESTART) {
-          startNewGame();
+          if (state.confirmAction === 'changeChar') {
+            returnToCharacterSelect();
+          } else {
+            startNewGame();
+          }
         }
       });
 
