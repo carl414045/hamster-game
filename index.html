@@ -631,6 +631,588 @@
       align-items: center;
       gap: 12px;
     }
+
+    /* =========================================================
+       帳號登入／註冊與排行榜疊層介面（風格與既有按鈕／遮罩一致）
+       ========================================================= */
+    .secondary-btn-row {
+      width: 100%;
+      max-width: 332px;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .mini-action-btn {
+      flex: 1 1 0;
+      min-width: 48px;
+      min-height: 48px;
+      padding: 10px 12px;
+      border-radius: 20px;
+      border: 1.5px solid rgba(255, 255, 255, 0.78);
+      background: linear-gradient(180deg, #F6FBF3 0%, #DCECD5 100%);
+      color: #34563B;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      touch-action: none;
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.72),
+        0 2px 7px rgba(34, 62, 38, 0.2),
+        0 1.5px 0 rgba(52, 86, 59, 0.2);
+      transform: translateY(0) scale(1);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, opacity 0.15s ease;
+      overflow: hidden;
+    }
+
+    .mini-action-btn:active:not(:disabled) {
+      transform: translateY(1.5px) scale(0.98);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.45),
+        0 1px 3px rgba(34, 62, 38, 0.16);
+    }
+
+    .mini-action-btn:disabled {
+      opacity: 0.62;
+      cursor: default;
+    }
+
+    .mini-action-btn.is-unavailable {
+      font-size: 12px;
+      letter-spacing: 0;
+      padding: 8px 6px;
+    }
+
+    .mini-action-btn.btn-green {
+      background: linear-gradient(180deg, #74C482 0%, #4E9F5D 100%);
+      color: #FFFFFF;
+      text-shadow: 0 1px 1px rgba(32, 72, 38, 0.36);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.36),
+        0 2px 7px rgba(34, 62, 38, 0.2),
+        0 1.5px 0 rgba(47, 111, 60, 0.28);
+    }
+
+    .mini-action-btn.btn-gold {
+      background: linear-gradient(180deg, #FFE07D 0%, #F4BA41 100%);
+      color: #34563B;
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.55),
+        0 2px 7px rgba(34, 62, 38, 0.2),
+        0 1.5px 0 rgba(52, 86, 59, 0.22);
+    }
+
+    .mini-action-btn.btn-coral {
+      background: linear-gradient(180deg, #F896A7 0%, #E36D83 100%);
+      color: #FFFFFF;
+      text-shadow: 0 1px 1px rgba(130, 42, 60, 0.35);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.36),
+        0 2px 7px rgba(34, 62, 38, 0.2),
+        0 1.5px 0 rgba(130, 42, 60, 0.25);
+    }
+
+    .mini-action-btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      pointer-events: none;
+    }
+
+    .btn-label-ellipsis {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    /* 結束畫面新紀錄標籤與登入／上傳提示 */
+    .score-label-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .new-record-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #FFE685 0%, #F2B129 100%);
+      color: #6B3F00;
+      font-size: 12px;
+      font-weight: 900;
+      line-height: 1.3;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 1px 4px rgba(138, 90, 0, 0.25);
+    }
+
+    .new-record-badge.hidden {
+      display: none;
+    }
+
+    .gameover-cloud-area {
+      width: 100%;
+      max-width: 296px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      min-height: 22px;
+    }
+
+    .gameover-login-hint {
+      min-height: 48px;
+      min-width: 48px;
+      padding: 8px 16px;
+      border-radius: 18px;
+      border: 1.5px solid rgba(255, 255, 255, 0.72);
+      background: rgba(52, 86, 59, 0.62);
+      color: #FFF7D6;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      touch-action: none;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .gameover-login-hint:active {
+      transform: scale(0.98);
+      background: rgba(52, 86, 59, 0.78);
+    }
+
+    .gameover-login-hint.hidden {
+      display: none;
+    }
+
+    .gameover-status-note {
+      font-size: 13px;
+      font-weight: 800;
+      color: #FFF3D4;
+      background: rgba(52, 86, 59, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 12px;
+      padding: 5px 12px;
+      line-height: 1.35;
+    }
+
+    .gameover-status-note.hidden {
+      display: none;
+    }
+
+    /* 可捲動全螢幕彈出疊層（登入／登出／排行榜） */
+    .modal-overlay {
+      z-index: 40;
+      background-color: rgba(32, 58, 36, 0.68);
+      justify-content: flex-start;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+      padding-top: calc(env(safe-area-inset-top, 0px) + 18px);
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 22px);
+      padding-left: calc(env(safe-area-inset-left, 0px) + 14px);
+      padding-right: calc(env(safe-area-inset-right, 0px) + 14px);
+    }
+
+    .modal-shell {
+      width: 100%;
+      max-width: 332px;
+      margin: auto 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .modal-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .modal-header-spacer {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+    }
+
+    .modal-title {
+      font-size: 30px;
+      letter-spacing: 0.05em;
+      line-height: 1.15;
+      flex: 1;
+      text-align: center;
+    }
+
+    .modal-close-btn {
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
+      min-height: 48px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.78);
+      background: linear-gradient(180deg, rgba(114, 174, 118, 0.92) 0%, rgba(76, 134, 84, 0.94) 100%);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: none;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(24, 48, 28, 0.25);
+    }
+
+    .modal-close-btn:active {
+      transform: scale(0.95);
+    }
+
+    .modal-close-btn svg {
+      width: 22px;
+      height: 22px;
+      pointer-events: none;
+    }
+
+    .modal-card {
+      width: 100%;
+      background: linear-gradient(180deg, #FFFDF6 0%, #EFF6EA 100%);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      border-radius: 24px;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.85),
+        0 6px 18px rgba(24, 48, 28, 0.28);
+      color: #34563B;
+      text-align: left;
+    }
+
+    .auth-form {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-label {
+      font-size: 14px;
+      font-weight: 900;
+      color: #34563B;
+      padding-left: 2px;
+    }
+
+    .form-input {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      border: 2px solid #C5DAC0;
+      background-color: #FFFFFF;
+      color: #2B4731;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.3;
+      outline: none;
+      user-select: text;
+      -webkit-user-select: text;
+      touch-action: manipulation;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .form-input:focus {
+      border-color: #5FA96B;
+      box-shadow: 0 0 0 3px rgba(116, 196, 130, 0.25);
+    }
+
+    .form-input:disabled {
+      background-color: #EEF3EC;
+      opacity: 0.72;
+    }
+
+    .field-error {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #C7374F;
+      line-height: 1.35;
+      padding-left: 2px;
+      min-height: 0;
+    }
+
+    .field-error.hidden {
+      display: none;
+    }
+
+    .form-error-banner {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #A8283E;
+      background-color: #FDECEF;
+      border: 1.5px solid #F2B6C1;
+      border-radius: 14px;
+      padding: 9px 12px;
+      line-height: 1.4;
+      text-align: center;
+    }
+
+    .form-error-banner.hidden {
+      display: none;
+    }
+
+    .auth-actions-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .form-safety-note {
+      font-size: 12px;
+      font-weight: 700;
+      color: #5E7B63;
+      text-align: center;
+      line-height: 1.4;
+      margin-top: 2px;
+    }
+
+    /* 排行榜清單樣式 */
+    .lb-state-box {
+      padding: 26px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 800;
+      color: #4A6A50;
+      line-height: 1.5;
+    }
+
+    .lb-state-box.hidden {
+      display: none;
+    }
+
+    .lb-retry-btn {
+      flex: 0 0 auto;
+      min-width: 120px;
+      padding: 10px 22px;
+    }
+
+    .lb-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      width: 100%;
+    }
+
+    .lb-list.hidden {
+      display: none;
+    }
+
+    .lb-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 10px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1.5px solid rgba(196, 218, 190, 0.75);
+    }
+
+    .lb-row.is-me {
+      background: #FFF9E4;
+      border-color: #F2C95A;
+    }
+
+    .lb-rank {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+      background: #E2EFE0;
+      color: #3D5F44;
+    }
+
+    .lb-rank.rank-1 {
+      background: linear-gradient(180deg, #FFE78A 0%, #E7A51E 100%);
+      color: #633B00;
+      box-shadow: 0 1px 3px rgba(150, 96, 8, 0.28);
+    }
+
+    .lb-rank.rank-2 {
+      background: linear-gradient(180deg, #F3F6FA 0%, #B8C4D0 100%);
+      color: #3D4A57;
+      box-shadow: 0 1px 3px rgba(68, 84, 102, 0.24);
+    }
+
+    .lb-rank.rank-3 {
+      background: linear-gradient(180deg, #F4C39A 0%, #C87E43 100%);
+      color: #5C2E0B;
+      box-shadow: 0 1px 3px rgba(120, 62, 16, 0.24);
+    }
+
+    .lb-char-wrap {
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .lb-char-icon {
+      width: 26px;
+      height: 26px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .lb-nick {
+      flex: 1 1 auto;
+      min-width: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: #2E4D34;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .lb-score {
+      font-size: 16px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: #34563B;
+      flex-shrink: 0;
+    }
+
+    .lb-my-record {
+      width: 100%;
+      padding-top: 10px;
+      margin-top: 2px;
+      border-top: 2px dashed #CBE0C4;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .lb-my-record.hidden {
+      display: none;
+    }
+
+    .lb-my-title {
+      font-size: 12.5px;
+      font-weight: 900;
+      color: #56795C;
+      letter-spacing: 0.04em;
+    }
+
+    .lb-my-body {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #FFFDF3 0%, #FFF4D4 100%);
+      border: 1.5px solid #EBD082;
+    }
+
+    .lb-my-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .lb-my-rank-pill {
+      font-size: 12px;
+      font-weight: 900;
+      padding: 3px 8px;
+      border-radius: 10px;
+      background: #E2EFE0;
+      color: #34563B;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .lb-my-rank-pill.in-top {
+      background: linear-gradient(180deg, #FFE48A 0%, #F2B844 100%);
+      color: #5F3800;
+    }
+
+    /* 登出確認卡資訊 */
+    .logout-nick-badge {
+      font-size: 20px;
+      font-weight: 900;
+      color: #2E4D34;
+      text-align: center;
+      word-break: break-all;
+    }
+
+    .logout-sub-info {
+      font-size: 14px;
+      font-weight: 700;
+      color: #56795C;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    /* 頂部非阻斷式通知條（例如登入過期提醒） */
+    #auth-toast {
+      position: absolute;
+      top: calc(env(safe-area-inset-top, 0px) + 12px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 55;
+      max-width: min(332px, calc(100% - 28px));
+      padding: 10px 16px;
+      border-radius: 18px;
+      background: rgba(45, 74, 51, 0.94);
+      border: 1.5px solid rgba(255, 232, 160, 0.85);
+      color: #FFFDF5;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.4;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(18, 38, 22, 0.32);
+      cursor: pointer;
+      touch-action: none;
+    }
+
+    #auth-toast.hidden {
+      display: none;
+    }
   </style>
 </head>
 <body>
@@ -698,6 +1280,25 @@
       <div class="overlay-bottom">
         <div id="char-selector" role="radiogroup" aria-label="選擇角色"></div>
         <button id="btn-start" class="action-btn" type="button">開始遊戲</button>
+        <div class="secondary-btn-row">
+          <button id="btn-start-auth" class="mini-action-btn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="8.2" r="3.4" />
+              <path d="M5.5 19c1.2-3.1 3.7-4.6 6.5-4.6s5.3 1.5 6.5 4.6" />
+            </svg>
+            <span id="btn-start-auth-text" class="btn-label-ellipsis">登入/註冊</span>
+          </button>
+          <button id="btn-start-leaderboard" class="mini-action-btn btn-green" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 5h10v6a5 5 0 0 1-10 0V5Z" />
+              <path d="M7 7H4.5a2 2 0 0 0 0 4H7" />
+              <path d="M17 7h2.5a2 2 0 0 1 0 4H17" />
+              <path d="M12 16v4" />
+              <path d="M8.5 20h7" />
+            </svg>
+            <span id="btn-start-leaderboard-text" class="btn-label-ellipsis">排行榜</span>
+          </button>
+        </div>
       </div>
     </div>
 
@@ -735,7 +1336,7 @@
       <div id="countdown-value" class="countdown-number cartoon-text-lg">3</div>
     </div>
 
-    <!-- 5. 遊戲結束畫面（GAME_OVER：獎台、獎盃、「你很棒！」標題、再玩一次與重新選角色） -->
+    <!-- 5. 遊戲結束畫面（GAME_OVER：獎台、獎盃、「你很棒！」標題、分數、再玩一次、重新選角色與排行榜） -->
     <div id="gameover-screen" class="overlay hidden">
       <div class="overlay-top">
         <h2 class="gameover-title cartoon-text-lg">你很棒！</h2>
@@ -765,7 +1366,10 @@
         </div>
         <div class="soft-card">
           <div class="score-row">
-            <span class="score-row-label">本次分數</span>
+            <span class="score-label-wrap">
+              <span class="score-row-label">本次分數</span>
+              <span id="new-record-badge" class="new-record-badge hidden">新紀錄！</span>
+            </span>
             <span id="final-score" class="score-row-value">0</span>
           </div>
           <div class="score-divider"></div>
@@ -774,15 +1378,153 @@
             <span id="final-best" class="score-row-value">0</span>
           </div>
         </div>
+        <div class="gameover-cloud-area">
+          <button id="btn-gameover-login-hint" class="gameover-login-hint hidden" type="button">登入後分數可以上榜</button>
+          <p id="gameover-upload-status" class="gameover-status-note hidden"></p>
+        </div>
       </div>
       <div class="overlay-bottom">
         <button id="btn-restart" class="action-btn" type="button" disabled>再玩一次</button>
-        <button id="btn-change-char" class="action-btn btn-lavender" type="button" disabled>重新選角色</button>
+        <div class="secondary-btn-row">
+          <button id="btn-change-char" class="mini-action-btn" type="button" disabled>重新選角色</button>
+          <button id="btn-gameover-leaderboard" class="mini-action-btn btn-green" type="button" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 5h10v6a5 5 0 0 1-10 0V5Z" />
+              <path d="M7 7H4.5a2 2 0 0 0 0 4H7" />
+              <path d="M17 7h2.5a2 2 0 0 1 0 4H17" />
+              <path d="M12 16v4" />
+              <path d="M8.5 20h7" />
+            </svg>
+            <span id="btn-gameover-leaderboard-text" class="btn-label-ellipsis">排行榜</span>
+          </button>
+        </div>
       </div>
     </div>
+
+    <!-- 6. 登入／註冊表單疊層（單一表單，不切換頁面，支援捲動避開手機鍵盤） -->
+    <div id="auth-screen" class="overlay modal-overlay scrollable-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+      <div class="modal-shell">
+        <div class="modal-header">
+          <span class="modal-header-spacer" aria-hidden="true"></span>
+          <h2 id="auth-modal-title" class="modal-title cartoon-text-lg">登入 / 註冊</h2>
+          <button id="btn-auth-close" class="modal-close-btn" type="button" aria-label="關閉">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-card">
+          <form id="auth-form" class="auth-form" novalidate>
+            <div class="form-field">
+              <label class="form-label" for="input-nickname">暱稱（2～12 字，中英文與數字）</label>
+              <input
+                id="input-nickname"
+                class="form-input"
+                type="text"
+                maxlength="12"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                placeholder="例如：小明"
+              />
+              <p id="error-nickname" class="field-error hidden"></p>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="input-pin">4 位數字密碼</label>
+              <input
+                id="input-pin"
+                class="form-input"
+                type="password"
+                inputmode="numeric"
+                maxlength="4"
+                autocomplete="off"
+                placeholder="請輸入 4 位數字"
+              />
+              <p id="error-pin" class="field-error hidden"></p>
+            </div>
+
+            <div id="auth-error-banner" class="form-error-banner hidden" role="alert"></div>
+
+            <div class="auth-actions-row">
+              <button id="btn-auth-login" class="mini-action-btn btn-green" type="button">登入</button>
+              <button id="btn-auth-register" class="mini-action-btn btn-gold" type="button">註冊</button>
+            </div>
+
+            <p class="form-safety-note">請不要使用你平常的密碼</p>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. 帳號資訊／登出確認疊層 -->
+    <div id="logout-screen" class="overlay modal-overlay scrollable-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="logout-modal-title">
+      <div class="modal-shell">
+        <div class="modal-header">
+          <span class="modal-header-spacer" aria-hidden="true"></span>
+          <h2 id="logout-modal-title" class="modal-title cartoon-text-lg">玩家帳號</h2>
+          <button id="btn-logout-close" class="modal-close-btn" type="button" aria-label="關閉">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-card">
+          <p id="logout-nick-display" class="logout-nick-badge"></p>
+          <p id="logout-best-display" class="logout-sub-info"></p>
+          <div class="auth-actions-row">
+            <button id="btn-do-logout" class="mini-action-btn btn-coral" type="button">登出</button>
+            <button id="btn-cancel-logout" class="mini-action-btn" type="button">取消</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. 排行榜全螢幕疊層 -->
+    <div id="leaderboard-screen" class="overlay modal-overlay scrollable-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="lb-modal-title">
+      <div class="modal-shell">
+        <div class="modal-header">
+          <span class="modal-header-spacer" aria-hidden="true"></span>
+          <h2 id="lb-modal-title" class="modal-title cartoon-text-lg">排行榜</h2>
+          <button id="btn-lb-close-top" class="modal-close-btn" type="button" aria-label="關閉">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-card">
+          <div id="lb-loading" class="lb-state-box hidden">載入中...</div>
+          <div id="lb-error" class="lb-state-box hidden">
+            <span>排行榜暫時無法載入</span>
+            <button id="btn-lb-retry" class="mini-action-btn btn-gold lb-retry-btn" type="button">重試</button>
+          </div>
+          <div id="lb-empty" class="lb-state-box hidden">還沒有人上榜，成為第一名吧！</div>
+          <ol id="lb-list" class="lb-list hidden"></ol>
+
+          <div id="lb-my-record" class="lb-my-record hidden">
+            <span class="lb-my-title">你的成績</span>
+            <div class="lb-my-body">
+              <div class="lb-my-left">
+                <span id="lb-my-rank" class="lb-my-rank-pill">未進榜</span>
+                <span id="lb-my-nick" class="lb-nick"></span>
+              </div>
+              <span id="lb-my-score" class="lb-score">0</span>
+            </div>
+          </div>
+        </div>
+
+        <button id="btn-lb-close-bottom" class="action-btn btn-lavender" type="button">關閉</button>
+      </div>
+    </div>
+
+    <!-- 非阻斷式提示條（登入過期或系統提示） -->
+    <div id="auth-toast" class="hidden" role="status" aria-live="polite"></div>
   </div>
 
-  <script>
+  <script type="module">
     (function () {
       'use strict';
 
@@ -1026,12 +1768,24 @@
         // localStorage 鍵名
         STORAGE_KEY: 'hamster_run_high_score_v1',
         CHARACTER_STORAGE_KEY: 'hamster_run_selected_char_v1',
+        BEST_CHAR_STORAGE_KEY: 'hamster_run_best_char_v1',
+        AUTH_NICKNAME_STORAGE_KEY: 'hamster_run_auth_nickname_v1',
+        AUTH_TOKEN_STORAGE_KEY: 'hamster_run_auth_token_v1',
+        AUTH_CLOUD_BEST_STORAGE_KEY: 'hamster_run_auth_cloud_best_v1',
         DEFAULT_CHARACTER_ID: 'hamster',
+
+        // 玩家帳號、雲端分數 API 與排行榜設定（集中管理）
+        NICKNAME_MIN_LENGTH: 2,
+        NICKNAME_MAX_LENGTH: 12,
+        PIN_LENGTH: 4,
+        API_TIMEOUT_SECONDS: 12,
+        LEADERBOARD_CACHE_SECONDS: 30,
+        LEADERBOARD_LIMIT: 10,
 
         // 集中色盤
         COLORS: COLORS,
 
-        // 角色資料登錄表（日後新增角色只需在此新增一筆資料）
+        // 角色資料登錄表（id 與後端 character 欄位一致：hamster、panda、polarbear）
         CHARACTERS: [
           {
             id: 'hamster',
@@ -1092,7 +1846,7 @@
             particleType: 'leaf'
           },
           {
-            id: 'polarBear',
+            id: 'polarbear',
             name: '小白熊',
             palette: {
               normalBody: COLORS.POLAR_WHITE,
@@ -1101,9 +1855,9 @@
               happyAccent: COLORS.HAPPY_WARM_WHITE_SHADE
             },
             drawConfig: {
-              kind: 'polarBear',
+              kind: 'polarbear',
               normalHappyTint: 'warmWhite',
-              pawStyle: 'polarBear'
+              pawStyle: 'polarbear'
             },
             obstacle: {
               type: 'strongman',
@@ -1175,6 +1929,64 @@
       const btnCancelRestart = document.getElementById('btn-cancel-restart');
       const btnRestart = document.getElementById('btn-restart');
       const btnChangeChar = document.getElementById('btn-change-char');
+      const btnStartAuth = document.getElementById('btn-start-auth');
+      const btnStartAuthText = document.getElementById('btn-start-auth-text');
+      const btnStartLeaderboard = document.getElementById('btn-start-leaderboard');
+      const btnStartLeaderboardText = document.getElementById('btn-start-leaderboard-text');
+      const btnGameoverLeaderboard = document.getElementById('btn-gameover-leaderboard');
+      const btnGameoverLeaderboardText = document.getElementById('btn-gameover-leaderboard-text');
+      const btnGameoverLoginHint = document.getElementById('btn-gameover-login-hint');
+      const newRecordBadgeEl = document.getElementById('new-record-badge');
+      const gameoverUploadStatusEl = document.getElementById('gameover-upload-status');
+
+      // 帳號與排行榜疊層 DOM 參照
+      const authScreenEl = document.getElementById('auth-screen');
+      const authFormEl = document.getElementById('auth-form');
+      const btnAuthClose = document.getElementById('btn-auth-close');
+      const inputNicknameEl = document.getElementById('input-nickname');
+      const inputPinEl = document.getElementById('input-pin');
+      const errorNicknameEl = document.getElementById('error-nickname');
+      const errorPinEl = document.getElementById('error-pin');
+      const authErrorBannerEl = document.getElementById('auth-error-banner');
+      const btnAuthLogin = document.getElementById('btn-auth-login');
+      const btnAuthRegister = document.getElementById('btn-auth-register');
+
+      const logoutScreenEl = document.getElementById('logout-screen');
+      const btnLogoutClose = document.getElementById('btn-logout-close');
+      const logoutNickDisplayEl = document.getElementById('logout-nick-display');
+      const logoutBestDisplayEl = document.getElementById('logout-best-display');
+      const btnDoLogout = document.getElementById('btn-do-logout');
+      const btnCancelLogout = document.getElementById('btn-cancel-logout');
+
+      const leaderboardScreenEl = document.getElementById('leaderboard-screen');
+      const btnLbCloseTop = document.getElementById('btn-lb-close-top');
+      const btnLbCloseBottom = document.getElementById('btn-lb-close-bottom');
+      const lbLoadingEl = document.getElementById('lb-loading');
+      const lbErrorEl = document.getElementById('lb-error');
+      const btnLbRetry = document.getElementById('btn-lb-retry');
+      const lbEmptyEl = document.getElementById('lb-empty');
+      const lbListEl = document.getElementById('lb-list');
+      const lbMyRecordEl = document.getElementById('lb-my-record');
+      const lbMyRankEl = document.getElementById('lb-my-rank');
+      const lbMyNickEl = document.getElementById('lb-my-nick');
+      const lbMyScoreEl = document.getElementById('lb-my-score');
+      const authToastEl = document.getElementById('auth-toast');
+
+      // 從 Vite 環境變數讀取雲端分數 API 網址（不寫死、驗證協定安全）
+      const SCORE_API_URL = (function () {
+        try {
+          const raw = import.meta.env && typeof import.meta.env.VITE_SCORE_API_URL === 'string'
+            ? import.meta.env.VITE_SCORE_API_URL.trim()
+            : '';
+          if (!raw) return '';
+          const parsed = new URL(raw);
+          if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return '';
+          return parsed.href;
+        } catch (err) {
+          return '';
+        }
+      })();
+      const IS_SCORE_API_AVAILABLE = Boolean(SCORE_API_URL);
 
       const charCardEls = {};
 
@@ -1195,8 +2007,10 @@
       // 遊戲主狀態
       const state = {
         phase: GAME_STATE.START,
+        activeModal: null, // null | 'auth' | 'logout' | 'leaderboard'
         confirmAction: 'restart', // 'restart' | 'changeChar'
         selectedCharId: CONFIG.DEFAULT_CHARACTER_ID,
+        bestScoreCharId: CONFIG.DEFAULT_CHARACTER_ID,
         elapsedTime: 0, // 本局存活秒數
         totalTime: 0, // 動畫計時（僅在 START 與 PLAYING 累加）
         score: 0,
@@ -1204,6 +2018,23 @@
         bestScore: 0,
         lastDisplayedScore: -1,
         lastDisplayedBest: -1,
+        gameOverSeq: 0,
+
+        // 帳號與雲端分數同步狀態
+        auth: {
+          nickname: '',
+          token: '',
+          cloudBest: 0,
+          isSubmitting: false,
+          pendingRetryUpload: false
+        },
+
+        // 排行榜前端快取（30 秒內重複開啟沿用）
+        leaderboard: {
+          items: null,
+          fetchedAt: 0,
+          requestSeq: 0
+        },
 
         // 速度與捲動
         speed: CONFIG.BASE_SPEED,
@@ -1409,7 +2240,7 @@
           g.beginPath();
           g.ellipse(0, 0, 6.7, 4.7, 0, Math.PI * 0.9, Math.PI * 1.9);
           g.stroke();
-        } else if (style === 'polarBear') {
+        } else if (style === 'polarbear') {
           // 小白熊白色／暖金白小腳掌
           const grad = g.createRadialGradient(-2, -2, 1, 0, 0, 8.5);
           grad.addColorStop(0, isHappy ? COLORS.HAPPY_WARM_WHITE : COLORS.POLAR_WHITE);
@@ -3321,7 +4152,7 @@
 
       function buildCharacterSpriteByKind(kind, isHappy) {
         if (kind === 'panda') return buildPandaSprite(isHappy);
-        if (kind === 'polarBear') return buildPolarBearSprite(isHappy);
+        if (kind === 'polarbear') return buildPolarBearSprite(isHappy);
         return buildHamsterSprite(isHappy);
       }
 
@@ -3434,9 +4265,34 @@
         }
       }
 
+      function loadBestScoreCharId() {
+        try {
+          let raw = window.localStorage.getItem(CONFIG.BEST_CHAR_STORAGE_KEY);
+          if (raw === 'polarBear') raw = 'polarbear';
+          if (raw && CHARACTER_MAP[raw]) {
+            return raw;
+          }
+        } catch (err) {
+          // 無法讀取時使用預設角色
+        }
+        return CONFIG.DEFAULT_CHARACTER_ID;
+      }
+
+      function saveBestScoreCharId(charId) {
+        try {
+          window.localStorage.setItem(CONFIG.BEST_CHAR_STORAGE_KEY, String(charId));
+        } catch (err) {
+          // 無法寫入時靜默忽略
+        }
+      }
+
       function loadSelectedCharacterId() {
         try {
-          const raw = window.localStorage.getItem(CONFIG.CHARACTER_STORAGE_KEY);
+          let raw = window.localStorage.getItem(CONFIG.CHARACTER_STORAGE_KEY);
+          if (raw === 'polarBear') {
+            raw = 'polarbear';
+            saveSelectedCharacterId(raw);
+          }
           if (raw && CHARACTER_MAP[raw]) {
             return raw;
           }
@@ -3454,6 +4310,42 @@
         }
       }
 
+      function loadAuthSession() {
+        try {
+          const nick = window.localStorage.getItem(CONFIG.AUTH_NICKNAME_STORAGE_KEY);
+          const token = window.localStorage.getItem(CONFIG.AUTH_TOKEN_STORAGE_KEY);
+          const cloudBestRaw = window.localStorage.getItem(CONFIG.AUTH_CLOUD_BEST_STORAGE_KEY);
+          if (nick && token) {
+            state.auth.nickname = nick;
+            state.auth.token = token;
+            const parsedBest = cloudBestRaw !== null ? parseInt(cloudBestRaw, 10) : 0;
+            state.auth.cloudBest = !Number.isNaN(parsedBest) && parsedBest >= 0 ? parsedBest : 0;
+          }
+        } catch (err) {
+          // 無痕模式或 localStorage 停用時仍可在本次遊玩中登入
+        }
+      }
+
+      function saveAuthSession(nickname, token, cloudBest) {
+        try {
+          window.localStorage.setItem(CONFIG.AUTH_NICKNAME_STORAGE_KEY, String(nickname));
+          window.localStorage.setItem(CONFIG.AUTH_TOKEN_STORAGE_KEY, String(token));
+          window.localStorage.setItem(CONFIG.AUTH_CLOUD_BEST_STORAGE_KEY, String(Math.max(0, Math.floor(cloudBest || 0))));
+        } catch (err) {
+          // 無痕模式無法寫入時，仍於記憶體保持本次登入狀態
+        }
+      }
+
+      function clearAuthSessionStorage() {
+        try {
+          window.localStorage.removeItem(CONFIG.AUTH_NICKNAME_STORAGE_KEY);
+          window.localStorage.removeItem(CONFIG.AUTH_TOKEN_STORAGE_KEY);
+          window.localStorage.removeItem(CONFIG.AUTH_CLOUD_BEST_STORAGE_KEY);
+        } catch (err) {
+          // 靜默容錯
+        }
+      }
+
       function syncScoreUI() {
         if (state.score !== state.lastDisplayedScore) {
           state.lastDisplayedScore = state.score;
@@ -3464,6 +4356,577 @@
           hudBestEl.textContent = String(state.bestScore);
           startBestEl.textContent = '最高分：' + state.bestScore;
         }
+      }
+
+      /* =========================================================
+         4.7 玩家帳號、雲端分數 API 與排行榜模組
+         ========================================================= */
+      let toastTimerId = null;
+
+      function isLoggedIn() {
+        return Boolean(state.auth.nickname && state.auth.token);
+      }
+
+      function showToast(message) {
+        if (!authToastEl) return;
+        authToastEl.textContent = message;
+        authToastEl.classList.remove('hidden');
+        if (toastTimerId !== null) {
+          clearTimeout(toastTimerId);
+        }
+        toastTimerId = setTimeout(function () {
+          authToastEl.classList.add('hidden');
+          toastTimerId = null;
+        }, 4500);
+      }
+
+      function hideToast() {
+        if (!authToastEl) return;
+        authToastEl.classList.add('hidden');
+        if (toastTimerId !== null) {
+          clearTimeout(toastTimerId);
+          toastTimerId = null;
+        }
+      }
+
+      function blurActiveInput() {
+        try {
+          if (document.activeElement && typeof document.activeElement.blur === 'function') {
+            document.activeElement.blur();
+          }
+        } catch (err) {
+          // 靜默忽略
+        }
+      }
+
+      function validateNickname(raw) {
+        const value = String(raw || '');
+        const minLen = CONFIG.NICKNAME_MIN_LENGTH;
+        const maxLen = CONFIG.NICKNAME_MAX_LENGTH;
+        const re = new RegExp('^[\\u4e00-\\u9fff\\u3400-\\u4dbfA-Za-z0-9]{' + minLen + ',' + maxLen + '}$');
+        if (!re.test(value)) {
+          return '暱稱須為 ' + minLen + '～' + maxLen + ' 字，僅限中英文與數字，不可含空白與符號';
+        }
+        return '';
+      }
+
+      function validatePin(raw) {
+        const value = String(raw || '');
+        const re = new RegExp('^\\d{' + CONFIG.PIN_LENGTH + '}$');
+        if (!re.test(value)) {
+          return '密碼必須是 ' + CONFIG.PIN_LENGTH + ' 位數字';
+        }
+        return '';
+      }
+
+      function mapApiErrorMessage(code, data) {
+        switch (code) {
+          case 'nick_taken':
+            return '這個暱稱已被使用';
+          case 'wrong_login':
+            return '暱稱或密碼錯誤';
+          case 'locked': {
+            const mins = Math.max(1, Math.ceil(Number(data && data.minutes) || 1));
+            return '錯誤次數過多，請 ' + mins + ' 分鐘後再試';
+          }
+          case 'invalid_nick':
+            return '暱稱格式不正確';
+          case 'invalid_pin':
+            return '密碼必須是 ' + CONFIG.PIN_LENGTH + ' 位數字';
+          case 'token_invalid':
+            return '登入已過期，請重新登入';
+          case 'busy':
+          case 'server_error':
+            return '系統忙碌，請稍後再試';
+          default:
+            return '連線失敗，請稍後再試';
+        }
+      }
+
+      // 統一封裝 fetch：POST 一律使用 text/plain;charset=utf-8、不帶自訂標頭、credentials: omit、12 秒逾時
+      async function requestScoreApi(method, payload) {
+        if (!IS_SCORE_API_AVAILABLE) {
+          return { ok: false, networkError: true, error: 'api_unavailable' };
+        }
+
+        const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timeoutMs = CONFIG.API_TIMEOUT_SECONDS * 1000;
+        const timerId = setTimeout(function () {
+          if (controller) {
+            controller.abort();
+          }
+        }, timeoutMs);
+
+        try {
+          let url = SCORE_API_URL;
+          const options = {
+            method: method,
+            credentials: 'omit'
+          };
+          if (controller) {
+            options.signal = controller.signal;
+          }
+
+          if (method === 'GET') {
+            url = SCORE_API_URL + (SCORE_API_URL.indexOf('?') >= 0 ? '&' : '?') + 'action=top';
+          } else {
+            options.headers = {
+              'Content-Type': 'text/plain;charset=utf-8'
+            };
+            options.body = JSON.stringify(payload);
+          }
+
+          const response = await fetch(url, options);
+          if (!response.ok) {
+            return { ok: false, networkError: true, error: 'network_error' };
+          }
+
+          const text = await response.text();
+          let data = null;
+          try {
+            data = JSON.parse(text);
+          } catch (parseErr) {
+            return { ok: false, networkError: true, error: 'network_error' };
+          }
+
+          if (!data || typeof data !== 'object') {
+            return { ok: false, networkError: true, error: 'network_error' };
+          }
+          return data;
+        } catch (err) {
+          return { ok: false, networkError: true, error: 'network_error' };
+        } finally {
+          clearTimeout(timerId);
+        }
+      }
+
+      function clearAuthFormErrors() {
+        errorNicknameEl.textContent = '';
+        errorNicknameEl.classList.add('hidden');
+        errorPinEl.textContent = '';
+        errorPinEl.classList.add('hidden');
+        authErrorBannerEl.textContent = '';
+        authErrorBannerEl.classList.add('hidden');
+      }
+
+      function setAuthFormBusy(isBusy, activeAction) {
+        state.auth.isSubmitting = isBusy;
+        inputNicknameEl.disabled = isBusy;
+        inputPinEl.disabled = isBusy;
+        btnAuthLogin.disabled = isBusy;
+        btnAuthRegister.disabled = isBusy;
+        btnAuthLogin.textContent = isBusy && activeAction === 'login' ? '處理中...' : '登入';
+        btnAuthRegister.textContent = isBusy && activeAction === 'register' ? '處理中...' : '註冊';
+      }
+
+      function syncAuthUI() {
+        if (!IS_SCORE_API_AVAILABLE) {
+          btnStartAuth.disabled = true;
+          btnStartAuth.classList.add('is-unavailable');
+          btnStartAuthText.textContent = '登入（暫時無法使用）';
+
+          btnStartLeaderboard.disabled = true;
+          btnStartLeaderboard.classList.add('is-unavailable');
+          btnStartLeaderboardText.textContent = '排行榜（暫時無法使用）';
+
+          btnGameoverLeaderboard.disabled = true;
+          btnGameoverLeaderboard.classList.add('is-unavailable');
+          btnGameoverLeaderboardText.textContent = '排行榜（暫時無法使用）';
+
+          btnGameoverLoginHint.classList.add('hidden');
+          return;
+        }
+
+        btnStartAuth.disabled = false;
+        btnStartAuth.classList.remove('is-unavailable');
+        btnStartAuthText.textContent = isLoggedIn() ? state.auth.nickname : '登入/註冊';
+
+        btnStartLeaderboard.disabled = false;
+        btnStartLeaderboard.classList.remove('is-unavailable');
+        btnStartLeaderboardText.textContent = '排行榜';
+
+        btnGameoverLeaderboard.classList.remove('is-unavailable');
+        btnGameoverLeaderboardText.textContent = '排行榜';
+        btnGameoverLeaderboard.disabled = !(state.phase === GAME_STATE.GAME_OVER && state.restartEnabled);
+
+        if (state.phase === GAME_STATE.GAME_OVER) {
+          btnGameoverLoginHint.classList.toggle('hidden', isLoggedIn());
+        } else {
+          btnGameoverLoginHint.classList.add('hidden');
+        }
+      }
+
+      function openModal(modalName) {
+        if (state.phase !== GAME_STATE.START && state.phase !== GAME_STATE.GAME_OVER) {
+          return;
+        }
+        state.activeModal = modalName;
+        authScreenEl.classList.toggle('hidden', modalName !== 'auth');
+        logoutScreenEl.classList.toggle('hidden', modalName !== 'logout');
+        leaderboardScreenEl.classList.toggle('hidden', modalName !== 'leaderboard');
+
+        if (modalName === 'auth') {
+          authScreenEl.scrollTop = 0;
+        } else if (modalName === 'logout') {
+          logoutScreenEl.scrollTop = 0;
+        } else if (modalName === 'leaderboard') {
+          leaderboardScreenEl.scrollTop = 0;
+        }
+      }
+
+      function closeModal() {
+        blurActiveInput();
+        state.activeModal = null;
+        authScreenEl.classList.add('hidden');
+        logoutScreenEl.classList.add('hidden');
+        leaderboardScreenEl.classList.add('hidden');
+      }
+
+      function openAuthModal() {
+        if (!IS_SCORE_API_AVAILABLE) return;
+        clearAuthFormErrors();
+        setAuthFormBusy(false, '');
+        inputPinEl.value = '';
+        openModal('auth');
+      }
+
+      function openLogoutModal() {
+        if (!isLoggedIn()) return;
+        logoutNickDisplayEl.textContent = state.auth.nickname;
+        logoutBestDisplayEl.textContent = '雲端最高分：' + state.auth.cloudBest + ' 分';
+        openModal('logout');
+      }
+
+      function performLogout(expiredMessage) {
+        state.auth.nickname = '';
+        state.auth.token = '';
+        state.auth.cloudBest = 0;
+        state.auth.pendingRetryUpload = false;
+        clearAuthSessionStorage();
+        syncAuthUI();
+
+        if (state.activeModal === 'logout') {
+          closeModal();
+        }
+        if (state.activeModal === 'leaderboard') {
+          updateLeaderboardMyRecord(state.leaderboard.items || []);
+        }
+
+        if (expiredMessage) {
+          showToast(expiredMessage);
+          if (state.phase === GAME_STATE.GAME_OVER) {
+            gameoverUploadStatusEl.textContent = expiredMessage;
+            gameoverUploadStatusEl.classList.remove('hidden');
+          }
+        }
+      }
+
+      function handleTokenExpired() {
+        performLogout('登入已過期，請重新登入');
+      }
+
+      async function handleAuthSubmit(action) {
+        if (!IS_SCORE_API_AVAILABLE || state.auth.isSubmitting) return;
+        blurActiveInput();
+        clearAuthFormErrors();
+
+        const nickname = inputNicknameEl.value;
+        const pin = inputPinEl.value;
+
+        const nickErr = validateNickname(nickname);
+        const pinErr = validatePin(pin);
+
+        if (nickErr) {
+          errorNicknameEl.textContent = nickErr;
+          errorNicknameEl.classList.remove('hidden');
+        }
+        if (pinErr) {
+          errorPinEl.textContent = pinErr;
+          errorPinEl.classList.remove('hidden');
+        }
+        if (nickErr || pinErr) {
+          return;
+        }
+
+        setAuthFormBusy(true, action);
+        const data = await requestScoreApi('POST', {
+          action: action,
+          nickname: nickname,
+          pin: pin
+        });
+        setAuthFormBusy(false, '');
+
+        if (data && data.ok === true && typeof data.token === 'string' && data.token) {
+          const resolvedNick = typeof data.nickname === 'string' && data.nickname ? data.nickname : nickname;
+          const cloudScore = Math.max(0, Math.floor(Number(data.score) || 0));
+
+          state.auth.nickname = resolvedNick;
+          state.auth.token = data.token;
+          state.auth.cloudBest = cloudScore;
+          state.auth.pendingRetryUpload = false;
+          saveAuthSession(resolvedNick, data.token, cloudScore);
+
+          inputPinEl.value = '';
+          closeModal();
+
+          if (state.phase === GAME_STATE.GAME_OVER) {
+            gameoverUploadStatusEl.textContent = '';
+            gameoverUploadStatusEl.classList.add('hidden');
+          }
+          syncAuthUI();
+
+          // 登入成功後，若本機最高分高於雲端 score，立即上傳一次本機最高分
+          if (state.bestScore > state.auth.cloudBest) {
+            const charForBest = state.bestScoreCharId || state.selectedCharId;
+            const seq = state.phase === GAME_STATE.GAME_OVER ? state.gameOverSeq : -1;
+            submitScoreToCloud(state.bestScore, charForBest, seq);
+          }
+          return;
+        }
+
+        if (data && data.error === 'token_invalid') {
+          handleTokenExpired();
+          return;
+        }
+
+        const msg = data && !data.networkError
+          ? mapApiErrorMessage(data.error, data)
+          : '連線失敗，請稍後再試';
+        authErrorBannerEl.textContent = msg;
+        authErrorBannerEl.classList.remove('hidden');
+      }
+
+      async function submitScoreToCloud(scoreValue, charId, targetGameOverSeq) {
+        if (!IS_SCORE_API_AVAILABLE || !isLoggedIn()) return;
+
+        const scoreInt = Math.max(0, Math.floor(Number(scoreValue) || 0));
+        const normalizedChar = CHARACTER_MAP[charId] ? charId : CONFIG.DEFAULT_CHARACTER_ID;
+        const tokenAtSend = state.auth.token;
+        const nickAtSend = state.auth.nickname;
+
+        const data = await requestScoreApi('POST', {
+          action: 'submit',
+          nickname: nickAtSend,
+          token: tokenAtSend,
+          score: scoreInt,
+          character: normalizedChar
+        });
+
+        // 若送出期間使用者已登出或切換帳號，忽略過期回應
+        if (state.auth.token !== tokenAtSend || state.auth.nickname !== nickAtSend) {
+          return;
+        }
+
+        if (data && data.ok === true) {
+          state.auth.pendingRetryUpload = false;
+          const serverBest = Math.max(state.auth.cloudBest, Math.floor(Number(data.best) || 0));
+          state.auth.cloudBest = serverBest;
+          saveAuthSession(state.auth.nickname, state.auth.token, serverBest);
+
+          if (data.improved === true) {
+            // 新紀錄誕生時清除排行榜前端快取，確保重新打開即顯示最新名次
+            state.leaderboard.fetchedAt = 0;
+            if (targetGameOverSeq === state.gameOverSeq && state.phase === GAME_STATE.GAME_OVER) {
+              newRecordBadgeEl.classList.remove('hidden');
+              gameoverUploadStatusEl.textContent = '';
+              gameoverUploadStatusEl.classList.add('hidden');
+            }
+          }
+          return;
+        }
+
+        if (data && data.error === 'token_invalid') {
+          handleTokenExpired();
+          return;
+        }
+
+        // 上傳失敗（含 too_fast、連線失敗等）：不阻擋流程，記住於下次結束時重試本機最高分
+        state.auth.pendingRetryUpload = true;
+        if (targetGameOverSeq === state.gameOverSeq && state.phase === GAME_STATE.GAME_OVER) {
+          gameoverUploadStatusEl.textContent = '分數暫時無法上傳';
+          gameoverUploadStatusEl.classList.remove('hidden');
+        }
+      }
+
+      // 建立未知角色的通用安全 inline SVG 圖示（不使用 innerHTML）
+      function createGenericCharacterSvg() {
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(svgNS, 'svg');
+        svg.setAttribute('viewBox', '0 0 28 28');
+        svg.setAttribute('class', 'lb-char-icon');
+        svg.setAttribute('aria-hidden', 'true');
+
+        const bg = document.createElementNS(svgNS, 'circle');
+        bg.setAttribute('cx', '14');
+        bg.setAttribute('cy', '14');
+        bg.setAttribute('r', '12');
+        bg.setAttribute('fill', '#D7E8D2');
+        bg.setAttribute('stroke', '#6DA372');
+        bg.setAttribute('stroke-width', '1.8');
+        svg.appendChild(bg);
+
+        const star = document.createElementNS(svgNS, 'path');
+        star.setAttribute('d', 'M14 6.8l2.1 4.3 4.7.7-3.4 3.3.8 4.7L14 17.5l-4.2 2.3.8-4.7-3.4-3.3 4.7-.7L14 6.8z');
+        star.setAttribute('fill', '#F4BA41');
+        star.setAttribute('stroke', '#9A6808');
+        star.setAttribute('stroke-width', '1');
+        star.setAttribute('stroke-linejoin', 'round');
+        svg.appendChild(star);
+
+        return svg;
+      }
+
+      function createLeaderboardCharIcon(charCode) {
+        const key = typeof charCode === 'string' ? charCode.trim().toLowerCase() : '';
+        const cache = sprites.characters[key];
+        if (cache && cache.previewUrl) {
+          const img = document.createElement('img');
+          img.className = 'lb-char-icon';
+          img.src = cache.previewUrl;
+          img.alt = CHARACTER_MAP[key] ? CHARACTER_MAP[key].name : '';
+          img.draggable = false;
+          return img;
+        }
+        return createGenericCharacterSvg();
+      }
+
+      function updateLeaderboardMyRecord(items) {
+        if (!isLoggedIn()) {
+          lbMyRecordEl.classList.add('hidden');
+          return;
+        }
+
+        const myNickLower = state.auth.nickname.toLowerCase();
+        let myRank = -1;
+        for (let i = 0; i < items.length; i++) {
+          const entryNick = String(items[i].nickname || '');
+          if (entryNick.toLowerCase() === myNickLower) {
+            myRank = i + 1;
+            const entryScore = Math.max(0, Math.floor(Number(items[i].score) || 0));
+            if (entryScore > state.auth.cloudBest) {
+              state.auth.cloudBest = entryScore;
+              saveAuthSession(state.auth.nickname, state.auth.token, state.auth.cloudBest);
+            }
+            break;
+          }
+        }
+
+        lbMyRecordEl.classList.remove('hidden');
+        lbMyNickEl.textContent = state.auth.nickname;
+        lbMyScoreEl.textContent = String(state.auth.cloudBest);
+
+        if (myRank > 0) {
+          lbMyRankEl.textContent = '第 ' + myRank + ' 名';
+          lbMyRankEl.classList.add('in-top');
+        } else {
+          lbMyRankEl.textContent = '未進榜';
+          lbMyRankEl.classList.remove('in-top');
+        }
+      }
+
+      function renderLeaderboardItems(items) {
+        lbLoadingEl.classList.add('hidden');
+        lbErrorEl.classList.add('hidden');
+        lbListEl.textContent = '';
+
+        const limited = items.slice(0, CONFIG.LEADERBOARD_LIMIT);
+        updateLeaderboardMyRecord(limited);
+
+        if (limited.length === 0) {
+          lbListEl.classList.add('hidden');
+          lbEmptyEl.classList.remove('hidden');
+          return;
+        }
+
+        lbEmptyEl.classList.add('hidden');
+        lbListEl.classList.remove('hidden');
+
+        const myNickLower = isLoggedIn() ? state.auth.nickname.toLowerCase() : '';
+
+        for (let i = 0; i < limited.length; i++) {
+          const item = limited[i];
+          const rank = i + 1;
+          const entryNick = String(item.nickname || '');
+          const entryScore = Math.max(0, Math.floor(Number(item.score) || 0));
+
+          const row = document.createElement('li');
+          row.className = 'lb-row';
+          if (myNickLower && entryNick.toLowerCase() === myNickLower) {
+            row.classList.add('is-me');
+          }
+
+          const rankBadge = document.createElement('span');
+          rankBadge.className = 'lb-rank' + (rank <= 3 ? ' rank-' + rank : '');
+          rankBadge.textContent = String(rank);
+          row.appendChild(rankBadge);
+
+          const iconWrap = document.createElement('span');
+          iconWrap.className = 'lb-char-wrap';
+          iconWrap.appendChild(createLeaderboardCharIcon(item.character));
+          row.appendChild(iconWrap);
+
+          const nickEl = document.createElement('span');
+          nickEl.className = 'lb-nick';
+          nickEl.textContent = entryNick;
+          row.appendChild(nickEl);
+
+          const scoreEl = document.createElement('span');
+          scoreEl.className = 'lb-score';
+          scoreEl.textContent = String(entryScore);
+          row.appendChild(scoreEl);
+
+          lbListEl.appendChild(row);
+        }
+      }
+
+      async function fetchAndShowLeaderboard(forceRefresh) {
+        if (!IS_SCORE_API_AVAILABLE) return;
+
+        const cacheAgeMs = Date.now() - state.leaderboard.fetchedAt;
+        const cacheValid =
+          !forceRefresh &&
+          Array.isArray(state.leaderboard.items) &&
+          cacheAgeMs >= 0 &&
+          cacheAgeMs < CONFIG.LEADERBOARD_CACHE_SECONDS * 1000;
+
+        if (cacheValid) {
+          renderLeaderboardItems(state.leaderboard.items);
+          return;
+        }
+
+        const reqSeq = ++state.leaderboard.requestSeq;
+        lbLoadingEl.classList.remove('hidden');
+        lbErrorEl.classList.add('hidden');
+        lbEmptyEl.classList.add('hidden');
+        lbListEl.classList.add('hidden');
+        updateLeaderboardMyRecord(Array.isArray(state.leaderboard.items) ? state.leaderboard.items : []);
+
+        const data = await requestScoreApi('GET', null);
+        if (reqSeq !== state.leaderboard.requestSeq) {
+          return;
+        }
+
+        if (data && data.ok === true && Array.isArray(data.top)) {
+          state.leaderboard.items = data.top.slice(0, CONFIG.LEADERBOARD_LIMIT);
+          state.leaderboard.fetchedAt = Date.now();
+          renderLeaderboardItems(state.leaderboard.items);
+          return;
+        }
+
+        if (data && data.error === 'token_invalid') {
+          handleTokenExpired();
+        }
+
+        lbLoadingEl.classList.add('hidden');
+        lbEmptyEl.classList.add('hidden');
+        lbListEl.classList.add('hidden');
+        lbErrorEl.classList.remove('hidden');
+      }
+
+      function openLeaderboardModal() {
+        if (!IS_SCORE_API_AVAILABLE) return;
+        openModal('leaderboard');
+        fetchAndShowLeaderboard(false);
       }
 
       /* =========================================================
@@ -3803,11 +5266,13 @@
 
       function isInteractiveUIElement(target) {
         if (!target || typeof target.closest !== 'function') return false;
-        return Boolean(target.closest('button, #hud-controls, #char-selector, .overlay'));
+        return Boolean(
+          target.closest('button, input, label, form, #hud-controls, #char-selector, .overlay, .modal-overlay, #auth-toast')
+        );
       }
 
       function movePlayerBy(dir) {
-        if (state.phase !== GAME_STATE.PLAYING) return;
+        if (state.phase !== GAME_STATE.PLAYING || state.activeModal !== null) return;
         const p = state.player;
         const targetLane = p.lane + dir;
 
@@ -3825,7 +5290,7 @@
       }
 
       function movePlayerToLane(targetLane, fallbackDir) {
-        if (state.phase !== GAME_STATE.PLAYING) return;
+        if (state.phase !== GAME_STATE.PLAYING || state.activeModal !== null) return;
         const p = state.player;
 
         if (targetLane < 0 || targetLane >= CONFIG.LANE_COUNT) {
@@ -3849,7 +5314,7 @@
       }
 
       canvas.addEventListener('pointerdown', function (e) {
-        if (isInteractiveUIElement(e.target)) return;
+        if (state.activeModal !== null || isInteractiveUIElement(e.target)) return;
         e.preventDefault();
         unlockAudio();
         if (state.phase !== GAME_STATE.PLAYING) return;
@@ -3875,7 +5340,7 @@
       });
 
       canvas.addEventListener('pointermove', function (e) {
-        if (state.phase !== GAME_STATE.PLAYING) return;
+        if (state.phase !== GAME_STATE.PLAYING || state.activeModal !== null) return;
         if (activePointer.id !== e.pointerId || activePointer.swipeHandled) return;
 
         const dx = e.clientX - activePointer.startX;
@@ -3899,7 +5364,7 @@
       canvas.addEventListener('pointerup', clearPointer);
       canvas.addEventListener('pointercancel', clearPointer);
 
-      // 防止手機下拉重新整理、雙擊放大、長按選取與手勢縮放
+      // 防止手機下拉重新整理、雙擊放大、長按選取與手勢縮放（保留可捲動疊層內的捲動）
       function preventTouchDefault(e) {
         e.preventDefault();
       }
@@ -3908,20 +5373,53 @@
       canvas.addEventListener('touchend', preventTouchDefault, { passive: false });
       canvas.addEventListener('touchcancel', preventTouchDefault, { passive: false });
 
-      appEl.addEventListener('touchmove', preventTouchDefault, { passive: false });
+      appEl.addEventListener('touchmove', function (e) {
+        if (e.target && typeof e.target.closest === 'function' && e.target.closest('.scrollable-overlay')) {
+          return;
+        }
+        e.preventDefault();
+      }, { passive: false });
       document.addEventListener('gesturestart', preventTouchDefault, { passive: false });
       document.addEventListener('gesturechange', preventTouchDefault, { passive: false });
-      document.addEventListener('contextmenu', preventTouchDefault);
+      document.addEventListener('contextmenu', function (e) {
+        if (e.target && typeof e.target.closest === 'function' && e.target.closest('input')) {
+          return;
+        }
+        e.preventDefault();
+      });
 
-      // 阻止 HUD 按鈕與角色卡片容器上的觸碰事件傳遞至畫布
-      hudControlsEl.addEventListener('pointerdown', function (e) {
+      // 阻止 HUD 按鈕、角色卡片與彈出疊層上的觸碰事件傳遞至畫布
+      function stopPropagationOnly(e) {
+        e.stopPropagation();
+      }
+      hudControlsEl.addEventListener('pointerdown', stopPropagationOnly);
+      hudControlsEl.addEventListener('touchstart', stopPropagationOnly, { passive: true });
+      charSelectorEl.addEventListener('pointerdown', stopPropagationOnly);
+
+      const modalOverlayEls = [authScreenEl, logoutScreenEl, leaderboardScreenEl];
+      for (let i = 0; i < modalOverlayEls.length; i++) {
+        modalOverlayEls[i].addEventListener('pointerdown', stopPropagationOnly);
+        modalOverlayEls[i].addEventListener('touchstart', stopPropagationOnly, { passive: true });
+      }
+
+      // 避免手機鍵盤按下送出時重新載入頁面
+      authFormEl.addEventListener('submit', function (e) {
+        e.preventDefault();
         e.stopPropagation();
       });
-      hudControlsEl.addEventListener('touchstart', function (e) {
-        e.stopPropagation();
-      }, { passive: true });
-      charSelectorEl.addEventListener('pointerdown', function (e) {
-        e.stopPropagation();
+
+      // 輸入欄位變更時即時清除該欄錯誤提示
+      inputNicknameEl.addEventListener('input', function () {
+        errorNicknameEl.textContent = '';
+        errorNicknameEl.classList.add('hidden');
+        authErrorBannerEl.textContent = '';
+        authErrorBannerEl.classList.add('hidden');
+      });
+      inputPinEl.addEventListener('input', function () {
+        errorPinEl.textContent = '';
+        errorPinEl.classList.add('hidden');
+        authErrorBannerEl.textContent = '';
+        authErrorBannerEl.classList.add('hidden');
       });
 
       // 所有按鈕統一使用 pointerdown 立即回應（不使用 click），並 stopPropagation
@@ -3929,6 +5427,7 @@
         buttonEl.addEventListener('pointerdown', function (e) {
           e.preventDefault();
           e.stopPropagation();
+          if (buttonEl.disabled) return;
           unlockAudio();
           handler();
         });
@@ -4025,6 +5524,75 @@
         }
       });
 
+      // 帳號與排行榜相關按鈕綁定（僅於開始畫面與結束畫面出現）
+      bindActionButton(btnStartAuth, function () {
+        if (state.phase !== GAME_STATE.START || !IS_SCORE_API_AVAILABLE) return;
+        if (isLoggedIn()) {
+          openLogoutModal();
+        } else {
+          openAuthModal();
+        }
+      });
+
+      bindActionButton(btnStartLeaderboard, function () {
+        if (state.phase !== GAME_STATE.START || !IS_SCORE_API_AVAILABLE) return;
+        openLeaderboardModal();
+      });
+
+      bindActionButton(btnGameoverLeaderboard, function () {
+        if (state.phase !== GAME_STATE.GAME_OVER || !state.restartEnabled || !IS_SCORE_API_AVAILABLE) return;
+        openLeaderboardModal();
+      });
+
+      bindActionButton(btnGameoverLoginHint, function () {
+        if (state.phase !== GAME_STATE.GAME_OVER || !IS_SCORE_API_AVAILABLE || isLoggedIn()) return;
+        openAuthModal();
+      });
+
+      bindActionButton(btnAuthClose, function () {
+        closeModal();
+      });
+
+      bindActionButton(btnAuthLogin, function () {
+        handleAuthSubmit('login');
+      });
+
+      bindActionButton(btnAuthRegister, function () {
+        handleAuthSubmit('register');
+      });
+
+      bindActionButton(btnLogoutClose, function () {
+        closeModal();
+      });
+
+      bindActionButton(btnCancelLogout, function () {
+        closeModal();
+      });
+
+      bindActionButton(btnDoLogout, function () {
+        performLogout('');
+      });
+
+      bindActionButton(btnLbCloseTop, function () {
+        closeModal();
+      });
+
+      bindActionButton(btnLbCloseBottom, function () {
+        closeModal();
+      });
+
+      bindActionButton(btnLbRetry, function () {
+        if (state.activeModal === 'leaderboard') {
+          fetchAndShowLeaderboard(true);
+        }
+      });
+
+      authToastEl.addEventListener('pointerdown', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        hideToast();
+      });
+
       // 分頁切背景或來電自動進入暫停狀態並顯示暫停選單
       document.addEventListener('visibilitychange', function () {
         if (document.hidden) {
@@ -4043,6 +5611,11 @@
       function setPhase(nextPhase) {
         state.phase = nextPhase;
 
+        // 進入遊戲進行／暫停／倒數／確認狀態時，確保關閉所有帳號與排行榜疊層
+        if (nextPhase !== GAME_STATE.START && nextPhase !== GAME_STATE.GAME_OVER) {
+          closeModal();
+        }
+
         if (nextPhase !== GAME_STATE.PLAYING) {
           activePointer.id = null;
           activePointer.swipeHandled = false;
@@ -4056,6 +5629,8 @@
         confirmRestartScreenEl.classList.toggle('hidden', nextPhase !== GAME_STATE.CONFIRM_RESTART);
         countdownScreenEl.classList.toggle('hidden', nextPhase !== GAME_STATE.COUNTDOWN);
         gameoverScreenEl.classList.toggle('hidden', nextPhase !== GAME_STATE.GAME_OVER);
+
+        syncAuthUI();
       }
 
       function resetEntitiesAndPlayer() {
@@ -4115,10 +5690,14 @@
         state.shakeTimer = CONFIG.SHAKE_DURATION;
         state.gameoverTimer = 0;
         state.restartEnabled = false;
+        state.gameOverSeq += 1;
+        const currentSeq = state.gameOverSeq;
 
         if (state.score > state.bestScore) {
           state.bestScore = state.score;
+          state.bestScoreCharId = state.selectedCharId;
           saveBestScore(state.bestScore);
+          saveBestScoreCharId(state.bestScoreCharId);
         }
         syncScoreUI();
 
@@ -4132,8 +5711,13 @@
 
         finalScoreEl.textContent = String(state.score);
         finalBestEl.textContent = String(state.bestScore);
+        newRecordBadgeEl.classList.add('hidden');
+        gameoverUploadStatusEl.textContent = '';
+        gameoverUploadStatusEl.classList.add('hidden');
+
         btnRestart.disabled = true;
         btnChangeChar.disabled = true;
+        btnGameoverLeaderboard.disabled = true;
 
         if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
           try {
@@ -4144,6 +5728,23 @@
         }
 
         setPhase(GAME_STATE.GAME_OVER);
+
+        // 雲端分數上傳判定：已登入且分數大於已知雲端最高分，或上次上傳失敗需重試本機最高分
+        if (IS_SCORE_API_AVAILABLE && isLoggedIn()) {
+          if (state.auth.pendingRetryUpload) {
+            const retryScore = Math.max(state.score, state.bestScore);
+            const retryChar = state.score >= state.bestScore
+              ? state.selectedCharId
+              : (state.bestScoreCharId || state.selectedCharId);
+            if (retryScore > state.auth.cloudBest) {
+              submitScoreToCloud(retryScore, retryChar, currentSeq);
+            } else {
+              state.auth.pendingRetryUpload = false;
+            }
+          } else if (state.score > state.auth.cloudBest) {
+            submitScoreToCloud(state.score, state.selectedCharId, currentSeq);
+          }
+        }
       }
 
       /* =========================================================
@@ -4454,10 +6055,11 @@
       }
 
       function updateGame(dt) {
-        // 暫停與確認視窗期間：完全凍結
+        // 暫停、確認視窗，或任何彈出疊層開啟時：遊戲不得進行
         if (
           state.phase === GAME_STATE.PAUSED ||
-          state.phase === GAME_STATE.CONFIRM_RESTART
+          state.phase === GAME_STATE.CONFIRM_RESTART ||
+          (state.activeModal !== null && state.phase === GAME_STATE.PLAYING)
         ) {
           return;
         }
@@ -4499,6 +6101,9 @@
               state.restartEnabled = true;
               btnRestart.disabled = false;
               btnChangeChar.disabled = false;
+              if (IS_SCORE_API_AVAILABLE) {
+                btnGameoverLeaderboard.disabled = false;
+              }
             }
           }
           return;
@@ -4518,7 +6123,9 @@
         state.score = survivalScore + state.bonusScore;
         if (state.score > state.bestScore) {
           state.bestScore = state.score;
+          state.bestScoreCharId = state.selectedCharId;
           saveBestScore(state.bestScore);
+          saveBestScoreCharId(state.bestScoreCharId);
         }
         syncScoreUI();
 
@@ -4628,7 +6235,9 @@
             state.score = Math.floor(state.elapsedTime) + state.bonusScore;
             if (state.score > state.bestScore) {
               state.bestScore = state.score;
+              state.bestScoreCharId = state.selectedCharId;
               saveBestScore(state.bestScore);
+              saveBestScoreCharId(state.bestScoreCharId);
             }
             syncScoreUI();
 
@@ -5072,9 +6681,12 @@
         initSpriteCaches();
         state.bestScore = loadBestScore();
         state.selectedCharId = loadSelectedCharacterId();
+        state.bestScoreCharId = loadBestScoreCharId();
+        loadAuthSession();
         buildCharacterSelectorUI();
         resizeCanvas();
         syncScoreUI();
+        syncAuthUI();
         setPhase(GAME_STATE.START);
         window.requestAnimationFrame(gameLoop);
       }
